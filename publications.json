@@ -1,5 +1,5 @@
 {
-  "luLe": "2026-12-02T12:36:16+01:00",
+  "luLe": "2026-12-03T12:36:03+01:00",
   "publications": [
     {
       "plateforme": "instagram",
@@ -11,6 +11,17 @@
         "impots",
         "bourse",
         "taux"
+      ]
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "DgfB8l5CnVM",
+      "titre": "Ton avis d'impôt : 3 lignes et un seuil à 23 028 €",
+      "date": "2026-12-03",
+      "themes": [
+        "impots",
+        "matelas"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "luLe": "2026-12-06T12:35:46+01:00",
+  "luLe": "2026-12-07T12:35:55+01:00",
   "publications": [
     {
       "plateforme": "youtube",
@@ -124,6 +124,18 @@
       "date": "2026-12-06",
       "themes": [
         "budget"
+      ]
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "DgpVHriDbPn",
+      "titre": "Budget, impôts locaux, retraite : ce qui bouge",
+      "date": "2026-12-07",
+      "themes": [
+        "impots",
+        "seuil",
+        "bourse"
       ]
     }
   ]

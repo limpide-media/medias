@@ -1,5 +1,5 @@
 {
-  "luLe": "2026-12-07T12:35:55+01:00",
+  "luLe": "2026-12-08T12:35:35+01:00",
   "publications": [
     {
       "plateforme": "youtube",
@@ -136,6 +136,16 @@
         "impots",
         "seuil",
         "bourse"
+      ]
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "Dgr5_TcjQqa",
+      "titre": "Livret A : environ 80 € d'intérêts sur 5 000 € en 2026",
+      "date": "2026-12-08",
+      "themes": [
+        "matelas"
       ]
     }
   ]

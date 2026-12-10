@@ -1,6 +1,7 @@
 {
-  "luLe": "2026-12-10T12:35:52+01:00",
+  "luLe": "2026-12-10T20:15:04+01:00",
   "publications": [
+    {"plateforme": "youtube", "format": "short", "id": "y7Ds8W3b8WM", "titre": "Obligations : pourquoi leur prix baisse quand les taux montent", "date": "2026-12-10T17:12:28+00:00"},
     {"plateforme": "instagram", "format": "carrousel", "id": "DgxDd5wF9K0", "titre": "Même revenu, 3 336 € d'impôt en moins", "date": "2026-12-10", "themes": ["impots"]},
     {"plateforme": "instagram", "format": "carrousel", "id": "Dgueqg-kUYD", "titre": "Retraités, Sécu, Bourse : ce qui bouge", "date": "2026-12-09", "themes": ["impots", "matelas", "bourse"]},
     {"plateforme": "youtube", "format": "short", "id": "XCK0Wwx0vHc", "titre": "Dividendes : 300 € touchés, qui est le plus riche ?", "date": "2026-12-08T17:11:33+00:00"},

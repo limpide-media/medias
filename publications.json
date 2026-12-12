@@ -1,5 +1,5 @@
 {
-  "luLe": "2026-12-11T12:35:33+01:00",
+  "luLe": "2026-12-12T12:35:52+01:00",
   "publications": [
     {
       "plateforme": "youtube",
@@ -192,6 +192,16 @@
       "date": "2026-12-11",
       "themes": [
         "taux",
+        "bourse"
+      ]
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "Dg2M9b6EcJf",
+      "titre": "Bitcoin : 21 millions maximum, comment ça marche ?",
+      "date": "2026-12-12",
+      "themes": [
         "bourse"
       ]
     }

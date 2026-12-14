@@ -1,5 +1,5 @@
 {
-  "luLe": "2026-12-13T12:36:05+01:00",
+  "luLe": "2026-12-14T12:36:06+01:00",
   "publications": [
     {
       "plateforme": "youtube",
@@ -220,6 +220,18 @@
       "date": "2026-12-13",
       "themes": [
         "budget"
+      ]
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "Dg7WjPhl2AA",
+      "titre": "Gaz, crédit, prix : ce qui bouge",
+      "date": "2026-12-14",
+      "themes": [
+        "taux",
+        "budget",
+        "immobilier"
       ]
     }
   ]

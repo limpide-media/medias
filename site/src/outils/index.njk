@@ -1,0 +1,22 @@
+---
+layout: base.njk
+rubrique: outils
+titre: Les outils
+description: "Trois outils gratuits pour comprendre ton argent : règle 50-30-20, capacité d’emprunt immobilier et âge de départ à la retraite."
+---
+<div class="conteneur section">
+  <div class="texte-long">
+    <p class="surtitre">Outils</p>
+    <h1>Les outils</h1>
+    <p class="chapo">Des calculs simples, fondés sur des règles publiques et sourcées. Ils restent sur ton appareil.</p>
+  </div>
+  <ul class="grille-outils apres-grille">
+    {%- for o in collections.outil | sort(false, false, "data.ordre") %}
+    <li><a href="{{ o.url }}"><span class="signe" aria-hidden="true">{{ o.data.signe }}</span><strong>{{ o.data.titreCourt }}</strong><span>{{ o.data.resume }}</span></a></li>
+    {%- endfor %}
+  </ul>
+  <div class="encadre texte-long">
+    <p>{{ site.mention }}</p>
+    <p class="note">Les montants saisis ne sont ni envoyés ni enregistrés.</p>
+  </div>
+</div>

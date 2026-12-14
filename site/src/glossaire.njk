@@ -1,0 +1,33 @@
+---
+layout: base.njk
+rubrique: glossaire
+titre: Glossaire
+description: "Les mots de l’argent expliqués en deux ou trois phrases : Livret A, PEA, ETF, inflation, quotient familial et d’autres."
+---
+<div class="conteneur section texte-long">
+  <p class="surtitre">Glossaire</p>
+  <h1>Les mots de l’argent, en clair</h1>
+  <p class="chapo">Chaque terme est expliqué en deux ou trois phrases, avec sa source et son mois.</p>
+  {%- if mode != "production" %}
+  <p class="encadre">Les termes marqués « brouillon » attendent la vérification de la chaîne. Ils ne partent pas en ligne avant.</p>
+  {%- endif %}
+  <ul class="index-glossaire" aria-label="Index des termes">
+    {%- for t in termes | sort(false, false, "terme") %}
+    <li><a href="#{{ t.slug }}">{{ t.terme }}</a></li>
+    {%- endfor %}
+  </ul>
+  <ul class="termes">
+    {%- for t in termes | sort(false, false, "terme") %}
+    <li class="terme" id="{{ t.slug }}">
+      <h2>{{ t.terme | typo }}</h2>
+      {%- if not t.valide %}<p><span class="badge">Brouillon</span></p>{% endif %}
+      <p>{{ t.definition | typo }}</p>
+      <p class="note">Sources : {{ t.sources }} · {{ (t.mois ~ "-01") | moisAnnee }}</p>
+      {%- for f in filtres %}{% if f.theme == t.theme %}
+      <p><a href="/bibliotheque/{{ f.chemin }}/">Voir les publications : {{ f.titre | lower }}</a></p>
+      {%- endif %}{% endfor %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="encadre">{{ site.mention }}</p>
+</div>

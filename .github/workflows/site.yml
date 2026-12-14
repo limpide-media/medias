@@ -1,0 +1,113 @@
+# Construit le site Limpide à chaque mise à jour de publications.json ou du dossier site/,
+# puis le publie sur GitHub Pages quand la variable LIMPIDE_SITE_EN_LIGNE vaut « oui ».
+# Sur une pull request, le site est seulement construit et contrôlé en aperçu : aucune publication,
+# aucune variable du dépôt transmise (coordonnées et formulaires restent vides).
+# Aucun secret n'est utilisé : la publication passe par le jeton temporaire fourni par GitHub.
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - publications.json
+      - archive.json
+      - "20*/**"
+      - "reels/*-couverture.jpg"
+      - "site/**"
+      - ".github/workflows/site.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+  schedule:
+    # Filet de sécurité quotidien, 13 h 17 UTC (14 h 17 à Paris en hiver)
+    - cron: "17 13 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('site-pr-{0}', github.event.number) || 'site-limpide' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  construire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer le site, les listes, les slides et les couvertures (sans les vidéos)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /site/
+            /publications.json
+            /archive.json
+            /20*/*.png
+            /20*/alt.txt
+            /20*/legende.txt
+            /20*/contenu.json
+            /reels/*-couverture.jpg
+
+      - name: Installer Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Lire l'adresse GitHub Pages
+        id: pages
+        if: vars.LIMPIDE_SITE_EN_LIGNE == 'oui' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Installer les dépendances
+        working-directory: site
+        run: npm ci --ignore-scripts
+
+      - name: Préparer les données, construire et contrôler
+        working-directory: site
+        env:
+          LIMPIDE_MODE: ${{ vars.LIMPIDE_SITE_EN_LIGNE == 'oui' && github.event_name != 'pull_request' && 'production' || 'apercu' }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}
+          # Coordonnées de l'éditeur et adresses des formulaires : variables du dépôt, jamais dans un fichier.
+          LIMPIDE_EDITEUR_NOM: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_EDITEUR_NOM || '' }}
+          LIMPIDE_EDITEUR_ADRESSE: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_EDITEUR_ADRESSE || '' }}
+          LIMPIDE_EDITEUR_TELEPHONE: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_EDITEUR_TELEPHONE || '' }}
+          LIMPIDE_EDITEUR_SIREN: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_EDITEUR_SIREN || '' }}
+          LIMPIDE_DIRECTEUR_PUBLICATION: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_DIRECTEUR_PUBLICATION || '' }}
+          LIMPIDE_CONTACT_EMAIL: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_CONTACT_EMAIL || '' }}
+          LIMPIDE_FORMULAIRE_NEWSLETTER: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_FORMULAIRE_NEWSLETTER || '' }}
+          LIMPIDE_FORMULAIRE_APPLICATION: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_FORMULAIRE_APPLICATION || '' }}
+        run: |
+          npm run donnees -- --local ..
+          npm run construire
+          npm run verifier
+
+      - name: Préparer l'envoi vers GitHub Pages
+        if: vars.LIMPIDE_SITE_EN_LIGNE == 'oui' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site/_site
+
+  publier:
+    if: vars.LIMPIDE_SITE_EN_LIGNE == 'oui' && github.event_name != 'pull_request'
+    needs: construire
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Publier
+        id: deploiement
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

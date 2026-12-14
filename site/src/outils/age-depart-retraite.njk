@@ -1,0 +1,61 @@
+---
+layout: base.njk
+rubrique: outils
+outil: true
+tags: outil
+ordre: 3
+signe: "62–64"
+titreCourt: Âge de départ à la retraite
+resume: "Ton âge légal et tes trimestres selon ta date de naissance."
+titre: "Âge de départ à la retraite et trimestres requis"
+description: "Ton âge légal de départ à la retraite et le nombre de trimestres pour le taux plein, selon ta date de naissance. Règles en vigueur en décembre 2026."
+---
+<div class="conteneur section">
+  <div class="texte-long">
+    <p class="surtitre">Outil · Retraite</p>
+    <h1>Âge de départ à la retraite</h1>
+    <p class="chapo">Indique ton mois et ton année de naissance. L’outil affiche ton âge légal et les trimestres requis pour le taux plein.</p>
+  </div>
+  <div class="outil apres-grille" data-outil="retraite">
+    <form class="formulaire">
+      <label class="titre-champ" for="mois-naissance">Mois de naissance</label>
+      <select id="mois-naissance">
+        <option value="">Choisis un mois</option>
+        {%- for m in ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"] %}
+        <option value="{{ loop.index }}">{{ m }}</option>
+        {%- endfor %}
+      </select>
+      <label class="titre-champ" for="annee-naissance">Année de naissance</label>
+      <input id="annee-naissance" type="text" inputmode="numeric" autocomplete="off" maxlength="4">
+      <p class="aide" data-sans-script>Le calcul demande JavaScript. Le tableau plus bas donne les mêmes règles.</p>
+    </form>
+    <div class="resultat" aria-live="polite">
+      <p class="surtitre">Âge légal de départ</p>
+      <output class="grand" data-sortie="age">—</output>
+      <p><output data-sortie="date-age">—</output></p>
+      <p class="surtitre">Trimestres requis pour le taux plein</p>
+      <output class="grand" data-sortie="trimestres">—</output>
+      <p><output data-sortie="date-plein">—</output></p>
+      <p class="note" data-message hidden></p>
+    </div>
+  </div>
+  <div class="texte-long section">
+    <h2>Les règles utilisées</h2>
+    <p>Elles concernent le régime général, pour une retraite qui débute à partir du 1er septembre 2026. Elles tiennent compte de la suspension de la réforme de 2023.</p>
+    <dl>
+      <dt>1963 à mars 1965</dt><dd>62 ans et 9 mois, 170 trimestres</dd>
+      <dt>Avril à décembre 1965</dt><dd>63 ans, 171 trimestres</dd>
+      <dt>1966</dt><dd>63 ans et 3 mois, 172 trimestres</dd>
+      <dt>1967</dt><dd>63 ans et 6 mois, 172 trimestres</dd>
+      <dt>1968</dt><dd>63 ans et 9 mois, 172 trimestres</dd>
+      <dt>1969 et après</dt><dd>64 ans, 172 trimestres</dd>
+    </dl>
+    <p>Le taux plein devient automatique à 67 ans, quel que soit le nombre de trimestres.</p>
+    <p>Carrière longue, handicap, fonction publique : d’autres règles existent. Ces règles peuvent encore évoluer.</p>
+    <p>Pour estimer le montant de ta retraite, utilise le simulateur officiel sur <a href="https://www.info-retraite.fr/" rel="noopener">info-retraite.fr</a>.</p>
+    <div class="encadre">
+      <p>{{ site.mention }}</p>
+      <p class="note">Sources : Service-public, l’Assurance retraite · décembre 2026.</p>
+    </div>
+  </div>
+</div>

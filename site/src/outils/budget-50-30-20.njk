@@ -1,0 +1,45 @@
+---
+layout: base.njk
+rubrique: outils
+outil: true
+tags: outil
+ordre: 1
+signe: "50·30·20"
+titreCourt: Répartir son budget
+resume: "Besoins, envies, épargne : la règle appliquée à ton revenu."
+titre: "La règle 50-30-20 pour répartir ton budget"
+description: "Répartis ton revenu mensuel net entre besoins, envies et épargne avec la règle 50-30-20. Calcul gratuit, sans inscription."
+---
+<div class="conteneur section">
+  <div class="texte-long">
+    <p class="surtitre">Outil · Budget</p>
+    <h1>La règle 50-30-20</h1>
+    <p class="chapo">Répartis ton revenu mensuel net en trois parts : besoins, envies, épargne.</p>
+  </div>
+  <div class="outil apres-grille" data-outil="budget">
+    <form class="formulaire">
+      <label class="titre-champ" for="revenu">Ton revenu mensuel net, après impôt (€)</label>
+      <input id="revenu" name="revenu" type="text" inputmode="decimal" autocomplete="off">
+      <p class="aide">Salaire, revenus d’activité et aides régulières, après prélèvement à la source.</p>
+      <p class="aide" data-sans-script>Sans JavaScript, multiplie ton revenu par 0,5, 0,3 et 0,2.</p>
+    </form>
+    <div class="resultat" aria-live="polite">
+      <ul class="repartition">
+        <li><span class="ligne"><span>Besoins · 50 %</span><output data-sortie="besoins">—</output></span><span class="jauge jauge-50"><span></span></span><span class="note">Logement, courses, transports, factures.</span></li>
+        <li><span class="ligne"><span>Envies · 30 %</span><output data-sortie="envies">—</output></span><span class="jauge jauge-30"><span></span></span><span class="note">Loisirs, sorties, achats plaisir.</span></li>
+        <li><span class="ligne"><span>Épargne · 20 %</span><output data-sortie="epargne">—</output></span><span class="jauge jauge-20"><span></span></span><span class="note">Épargne de précaution et projets.</span></li>
+      </ul>
+      <p class="note" data-message hidden></p>
+    </div>
+  </div>
+  <div class="texte-long section">
+    <h2>Comment lire ce résultat</h2>
+    <p>Cette règle sert de repère. Elle a été proposée aux États-Unis en 2005, dans un guide de gestion budgétaire.</p>
+    <p>Un loyer élevé peut dépasser la part des besoins. Les parts s’adaptent alors à ta situation.</p>
+    <p>Les besoins couvrent les dépenses difficiles à éviter. Les envies regroupent ce qui peut attendre ou disparaître.</p>
+    <div class="encadre">
+      <p>{{ site.mention }}</p>
+      <p class="note">Source : La finance pour tous · décembre 2026. Les montants saisis restent sur ton appareil.</p>
+    </div>
+  </div>
+</div>

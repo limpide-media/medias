@@ -1,0 +1,24 @@
+---
+layout: base.njk
+titre: La newsletter du dimanche
+description: "Chaque dimanche, les carrousels de la semaine et le mémo à retenir, dans ta boîte mail. Inscription gratuite, désinscription en un clic."
+---
+{%- from "formulaire.njk" import inscription with context %}
+<div class="conteneur section texte-long">
+  <p class="surtitre">Newsletter · le dimanche</p>
+  <h1>La newsletter du dimanche</h1>
+  <p class="chapo">Chaque dimanche, les carrousels de la semaine et le mémo à retenir, dans ta boîte mail.</p>
+  <h2>Ce que tu reçois</h2>
+  <ul>
+    <li>Les carrousels publiés pendant la semaine, avec un lien vers chacun.</li>
+    <li>Le mémo à retenir de la semaine.</li>
+    <li>Une seule lettre par semaine, le dimanche.</li>
+  </ul>
+  <div class="bloc-panneau">
+    {{ inscription("newsletter") }}
+  </div>
+  <h2>Tes données</h2>
+  <p>Seule ton adresse e-mail est demandée. Elle sert uniquement à t’envoyer la newsletter.</p>
+  <p>Brevo, prestataire français, gère les envois. Le détail figure dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+  <p class="encadre">{{ site.mention }}</p>
+</div>

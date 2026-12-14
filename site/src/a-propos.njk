@@ -1,0 +1,46 @@
+---
+layout: base.njk
+rubrique: a-propos
+titre: À propos
+description: "Limpide, média français d’éducation financière : ce que tu trouves ici, comment les contenus sont faits, et leurs limites."
+---
+<div class="conteneur section texte-long">
+  <p class="surtitre">À propos</p>
+  <h1>À propos de Limpide</h1>
+  <p class="chapo">Limpide est un média français d’éducation financière. Il explique l’argent du quotidien en formats courts.</p>
+
+  <h2>Ce que tu trouves ici</h2>
+  <ul>
+    <li>Un carrousel chaque jour sur Instagram : l’actualité de l’argent certains jours, une notion expliquée pas à pas les autres.</li>
+    <li>Des vidéos courtes sur YouTube, Instagram et TikTok, avec une notion par vidéo.</li>
+    <li>La <a href="/bibliotheque/">bibliothèque</a> de ce site rassemble ces publications par thème.</li>
+  </ul>
+
+  <h2>Une seule voix</h2>
+  <p>Limpide ne met personne en avant. Aucun visage, aucun « je » : le média parle d’une seule voix.</p>
+  <p>Tu juges chaque information sur ses sources, affichées avec leur mois.</p>
+
+  <h2>Comment les contenus sont faits</h2>
+  <p>Les contenus sont préparés avec des outils d’intelligence artificielle : recherche, rédaction, visuels.</p>
+  <p>Des contrôles séparés vérifient chaque fait et le respect des règles. Une personne relit et valide chaque publication avant sa sortie.</p>
+  <p>Le détail des règles se trouve sur la page <a href="/methode/">Méthode</a>.</p>
+
+  <h2>Les limites de Limpide</h2>
+  <ul>
+    <li>Aucun conseil personnalisé.</li>
+    <li>Aucune recommandation sur un produit financier.</li>
+    <li>Aucun lien d’affiliation, aucun contenu sponsorisé.</li>
+  </ul>
+  <p>Pour ta situation personnelle, consulte un conseiller en investissements financiers inscrit à l’Orias.</p>
+
+  <h2>Écrire à Limpide</h2>
+  <p>Le plus simple : un message privé sur <a href="https://www.instagram.com/limpide.finance/" rel="noopener">Instagram</a>.</p>
+  {%- if site.contact %}
+  <p>Par e-mail : <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.</p>
+  {%- elif mode != "production" %}
+  <p class="a-completer">À compléter : adresse e-mail publique du média, variable LIMPIDE_CONTACT_EMAIL.</p>
+  {%- endif %}
+  <p>Pour suivre l’actualité de Limpide chaque semaine, inscris-toi à la <a href="/newsletter/">newsletter du dimanche</a>.</p>
+
+  <p class="encadre">{{ site.mention }}</p>
+</div>

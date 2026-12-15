@@ -1,5 +1,5 @@
 {
-  "luLe": "2026-12-14T12:36:06+01:00",
+  "luLe": "2026-12-15T12:35:54+01:00",
   "publications": [
     {
       "plateforme": "youtube",
@@ -232,6 +232,16 @@
         "taux",
         "budget",
         "immobilier"
+      ]
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "Dg97dA9DVk4",
+      "titre": "1 000 € de prime : 4 endroits où les ranger",
+      "date": "2026-12-15",
+      "themes": [
+        "matelas"
       ]
     }
   ]

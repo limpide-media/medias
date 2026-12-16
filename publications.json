@@ -1,6 +1,7 @@
 {
-  "luLe": "2026-12-15T20:15:51+01:00",
+  "luLe": "2026-12-16T12:35:47+01:00",
   "publications": [
+    {"plateforme": "instagram", "format": "carrousel", "id": "DhAgHcTDUCs", "titre": "Impôt, chèque énergie, loyer : ce qui bouge", "date": "2026-12-16", "themes": ["impots", "budget", "bourse"]},
     {"plateforme": "youtube", "format": "short", "id": "TYsAt9loxbc", "titre": "Unités de compte : 10 000 € placés, 13 000 € ou 8 700 € cinq ans plus tard", "date": "2026-12-15T17:11:51+00:00"},
     {"plateforme": "instagram", "format": "carrousel", "id": "Dg97dA9DVk4", "titre": "1 000 € de prime : 4 endroits où les ranger", "date": "2026-12-15", "themes": ["matelas"]},
     {"plateforme": "instagram", "format": "carrousel", "id": "Dg7WjPhl2AA", "titre": "Gaz, crédit, prix : ce qui bouge", "date": "2026-12-14", "themes": ["taux", "budget", "immobilier"]},

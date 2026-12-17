@@ -1,6 +1,7 @@
 {
-  "luLe": "2026-12-16T12:35:47+01:00",
+  "luLe": "2026-12-17T12:35:37+01:00",
   "publications": [
+    {"plateforme": "instagram", "format": "carrousel", "id": "DhDE8uyl38U", "titre": "PER : verser d'ici le 31 déc., ça change quoi ?", "date": "2026-12-17", "themes": ["impots", "enveloppes", "seuil"]},
     {"plateforme": "instagram", "format": "carrousel", "id": "DhAgHcTDUCs", "titre": "Impôt, chèque énergie, loyer : ce qui bouge", "date": "2026-12-16", "themes": ["impots", "budget", "bourse"]},
     {"plateforme": "youtube", "format": "short", "id": "TYsAt9loxbc", "titre": "Unités de compte : 10 000 € placés, 13 000 € ou 8 700 € cinq ans plus tard", "date": "2026-12-15T17:11:51+00:00"},
     {"plateforme": "instagram", "format": "carrousel", "id": "Dg97dA9DVk4", "titre": "1 000 € de prime : 4 endroits où les ranger", "date": "2026-12-15", "themes": ["matelas"]},

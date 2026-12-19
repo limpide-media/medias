@@ -1,0 +1,77 @@
+---
+layout: base.njk
+rubrique: bibliotheque
+pagination:
+  data: pagesCarrousels
+  size: 1
+  alias: pub
+permalink: "{{ pub.page }}"
+eleventyComputed:
+  titre: "{{ pub.titre }}"
+  description: "Carrousel Limpide du {{ pub.jour | dateCourte }} : {{ pub.titre }}. Sept slides pour comprendre ce que ça change pour toi."
+  donneesStructurees:
+    "@context": "https://schema.org"
+    "@type": "Article"
+    headline: "{{ pub.titre }}"
+    datePublished: "{{ pub.jour }}"
+    inLanguage: "fr-FR"
+    image: "{{ site.url }}{{ pub.couverture.src if pub.couverture else '/assets/img/partage.png' }}"
+    publisher:
+      "@type": "Organization"
+      name: "Limpide"
+      url: "{{ site.url }}/"
+---
+{%- from "carte.njk" import carte with context %}
+<article class="conteneur section">
+  <nav aria-label="Fil d’Ariane">
+    <ol class="fil">
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/bibliotheque/">Bibliothèque</a></li>
+      <li aria-current="page">Carrousel du {{ pub.jour | dateCourte }}</li>
+    </ol>
+  </nav>
+  <div class="texte-long">
+    <p class="surtitre">Carrousel · {{ pub.jour | dateCourte }}{% for t in pub.themes %}{{ " · " if loop.first else ", " }}{{ t | themeLibelle }}{% endfor %}</p>
+    <h1>{{ pub.titre | typo }}</h1>
+  </div>
+
+  <ul class="slides" tabindex="0" aria-label="Les {{ pub.slides.length }} slides du carrousel, à faire défiler">
+    {%- for s in pub.slides %}
+    <li>
+      <img src="{{ s.src }}" srcset="{{ s.srcset }}" sizes="(min-width: 600px) 420px, 82vw" width="720" height="900"
+        alt="{{ s.alt if s.alt else ('Slide ' ~ loop.index ~ ' sur ' ~ pub.slides.length ~ ' : ' ~ pub.titre) }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async">
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <div class="texte-long">
+    {%- if pub.contenu.length or pub.legende.length %}
+    <section class="texte-publication" aria-labelledby="titre-texte">
+      <h2 id="titre-texte">Le texte de la publication</h2>
+      {%- for t in pub.contenu %}<p>{{ t | typo }}</p>{% endfor %}
+      {%- for t in pub.legende %}<p>{{ t | typo }}</p>{% endfor %}
+    </section>
+    {%- elif mode != "production" %}
+    <p class="a-completer">À compléter : texte des slides (contenu.json, legende.txt, alt.txt) déposé par l’agent de publication.</p>
+    {%- endif %}
+    {%- if pub.crypto %}
+    <p class="encadre">{{ site.risqueCrypto }}</p>
+    {%- endif %}
+    <div class="encadre">
+      <p>{{ site.mention }}</p>
+      <p class="note">Sources et mois : indiqués sur chaque slide.</p>
+    </div>
+    <p><a class="bouton" href="{{ pub.url }}" rel="noopener">Voir sur Instagram</a></p>
+  </div>
+
+  {%- if pub.proches.length %}
+  <section class="section" aria-labelledby="titre-proches">
+    <h2 id="titre-proches" class="tete-section">Sur le même sujet</h2>
+    <ul class="grille-cartes">
+      {%- for p in pub.proches %}
+      {{ carte(p) }}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</article>

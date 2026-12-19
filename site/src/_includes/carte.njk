@@ -1,0 +1,46 @@
+{#- Carte d'une publication. Le titre vient de publications.json : Nunjucks l'échappe automatiquement. -#}
+{%- macro carte(p) -%}
+<li class="carte">
+  <a href="{{ p.page or p.url }}"{% if not p.page %} rel="noopener"{% endif %}>
+    {%- if p.couverture %}
+    <img src="{{ p.couverture.src }}" srcset="{{ p.couverture.srcset }}" sizes="(min-width: 1200px) 180px, (min-width: 700px) 30vw, 45vw" width="400" height="500" alt="" loading="lazy" decoding="async">
+    {%- elif p.format == "carrousel" %}
+    <span class="carte-video carte-sans-image" aria-hidden="true"><span class="surtitre">Carrousel · Instagram</span><strong>{{ p.titre | typo }}</strong><span class="lecture">Voir le carrousel</span></span>
+    {%- else %}
+    <span class="carte-video" aria-hidden="true">
+      <span class="surtitre">Vidéo · YouTube</span>
+      <strong>{{ p.titre | typo }}</strong>
+      <span class="lecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>Voir la vidéo</span>
+    </span>
+    {%- endif %}
+    <span class="carte-meta">{{ "Carrousel" if p.format == "carrousel" else "Vidéo" }} · {{ p.jour | dateCourte(false) }}{% for t in p.themes %}{{ " · " if loop.first else ", " }}{{ t | themeLibelle }}{% endfor %}</span>
+    <span class="carte-titre">{{ p.titre | typo }}{% if not p.page %}<span class="visuellement-cache"> (sur {{ "Instagram" if p.plateforme == "instagram" else "YouTube" }})</span>{% endif %}</span>
+  </a>
+  {%- if p.crypto %}
+  <p class="carte-risque">{{ site.risqueCrypto }}</p>
+  {%- endif %}
+</li>
+{%- endmacro %}
+
+
+{#- Carte d'une vidéo, couverture entière au format vertical 9:16 (option C). -#}
+{%- macro carteVideo(p) -%}
+<li class="carte carte-verticale">
+  <a href="{{ p.url }}" rel="noopener">
+    {%- if p.couverture %}
+    <img src="{{ p.couverture.src }}" srcset="{{ p.couverture.srcset }}" sizes="(min-width: 1200px) 190px, (min-width: 700px) 22vw, 42vw" width="360" height="640" alt="" loading="lazy" decoding="async">
+    {%- else %}
+    <span class="carte-video" aria-hidden="true">
+      <span class="surtitre">Vidéo · YouTube</span>
+      <strong>{{ p.titre | typo }}</strong>
+      <span class="lecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>Voir la vidéo</span>
+    </span>
+    {%- endif %}
+    <span class="carte-meta">Vidéo · {{ p.jour | dateCourte(false) }}</span>
+    <span class="carte-titre">{{ p.titre | typo }}<span class="visuellement-cache"> (sur YouTube)</span></span>
+  </a>
+  {%- if p.crypto %}
+  <p class="carte-risque">{{ site.risqueCrypto }}</p>
+  {%- endif %}
+</li>
+{%- endmacro %}

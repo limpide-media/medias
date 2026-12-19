@@ -1,0 +1,69 @@
+---
+layout: base.njk
+titre: Confidentialité et cookies
+description: "Le site Limpide ne dépose aucun cookie et ne mesure pas l’audience. Ton adresse e-mail sert uniquement à la newsletter ou à la liste d’attente."
+---
+{#- Contenu à faire valider avant la mise en ligne (validations.json → confidentialite). -#}
+<div class="conteneur section texte-long">
+  <p class="surtitre">Conformité</p>
+  <h1>Confidentialité et cookies</h1>
+  <p class="chapo">Ce site ne dépose aucun cookie et ne mesure pas ton audience. Il collecte ton adresse e-mail seulement si tu t’inscris.</p>
+
+  <h2>Responsable du traitement</h2>
+  <p>L’éditeur de Limpide, identifié sur la page <a href="/mentions-legales/">Mentions légales</a>.</p>
+  <p>Pour toute question sur tes données : {% if site.contact %}<a href="mailto:{{ site.contact }}">{{ site.contact }}</a>{% else %}message privé sur <a href="https://www.instagram.com/limpide.finance/" rel="noopener">Instagram</a>{% endif %}.</p>
+  {%- if not site.contact and mode != "production" %}
+  <p class="a-completer">À compléter : adresse e-mail de contact, variable LIMPIDE_CONTACT_EMAIL.</p>
+  {%- endif %}
+
+  <h2>Newsletter et liste d’attente</h2>
+  <dl>
+    <dt>Données</dt><dd>Ton adresse e-mail, la date de ton inscription et celle de ta confirmation.</dd>
+    <dt>Finalités</dt><dd>T’envoyer la newsletter du dimanche. Te prévenir de l’ouverture de l’application.</dd>
+    <dt>Base légale</dt><dd>Ton consentement, que tu peux retirer à tout moment.</dd>
+    <dt>Destinataire</dt><dd>Brevo (Sendinblue SAS, Paris, RCS Paris 498 019 298), prestataire d’envoi des e-mails.</dd>
+    <dt>Newsletter</dt><dd>Adresse gardée jusqu’à ta désinscription. Sans aucune ouverture pendant trois ans, elle est supprimée.</dd>
+    <dt>Liste d’attente</dt><dd>Adresse gardée jusqu’à l’annonce de l’ouverture, puis supprimée dans les trois mois.</dd>
+  </dl>
+  <p>Chaque envoi contient un lien de désinscription. Les deux listes sont séparées : t’inscrire à l’une ne t’inscrit pas à l’autre.</p>
+  <p>Brevo mesure l’ouverture des e-mails et les clics sur leurs liens. Ces statistiques servent seulement à suivre la diffusion.</p>
+  {%- if mode != "production" %}
+  <div class="encadre">
+    <p class="a-completer">À valider avant la mise en ligne.</p>
+    <p>Durées de conservation proposées. Réglage du suivi des ouvertures dans Brevo, au regard des recommandations de la CNIL sur les pixels de suivi.</p>
+  </div>
+  {%- endif %}
+
+  <h2>Ce que le site évite</h2>
+  <ul>
+    <li>Aucun cookie, aucun outil de mesure d’audience, aucun pixel publicitaire.</li>
+    <li>Aucun bouton de partage et aucun contenu d’une autre plateforme intégré dans les pages.</li>
+    <li>La police et les images viennent du site lui-même.</li>
+  </ul>
+
+  <h2>Les outils de calcul</h2>
+  <p>Les montants saisis dans les outils restent dans ton navigateur. Ils ne sont ni envoyés ni enregistrés.</p>
+
+  <h2>Ton choix de thème</h2>
+  <p>Le bouton de thème enregistre ton choix sur ton appareil, dans le stockage local du navigateur.</p>
+  <p>Cette donnée n’est envoyée à personne. Tu peux l’effacer depuis les réglages de ton navigateur.</p>
+  <p>La CNIL dispense de consentement les traceurs qui personnalisent l’interface à la demande de l’utilisateur.</p>
+
+  <h2>L’hébergeur</h2>
+  <p>Le site est hébergé par GitHub Pages, un service de GitHub, Inc., aux États-Unis.</p>
+  <p>Selon sa documentation, GitHub enregistre l’adresse IP des visiteurs à des fins de sécurité.</p>
+  <p>Pour ses transferts hors de l’Union européenne, GitHub indique s’appuyer sur les clauses contractuelles types de la Commission européenne.</p>
+  <p>Sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité</a> s’applique à ces données. L’éditeur n’a pas accès à ces journaux.</p>
+
+  <h2>Les liens vers les réseaux</h2>
+  <p>Les liens vers Instagram, YouTube et TikTok ouvrent ces plateformes. Leurs propres règles de confidentialité s’appliquent alors.</p>
+
+  <h2>Tes droits</h2>
+  <p>Tu peux accéder à tes données, les corriger, les effacer ou retirer ton consentement.</p>
+  <p>Le lien de désinscription suffit pour quitter une liste. Pour le reste, écris à l’adresse de contact ci-dessus.</p>
+  <p>Tu peux aussi adresser une réclamation à la CNIL, sur cnil.fr.</p>
+
+  <div class="encadre">
+    <p class="note">Sources : CNIL, « Cookies et traceurs : que dit la loi ? » ; documentation de GitHub Pages ; politique de confidentialité de Brevo · décembre 2026.</p>
+  </div>
+</div>

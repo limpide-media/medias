@@ -1,0 +1,65 @@
+---
+layout: base.njk
+rubrique: bibliotheque
+pagination:
+  data: filtres
+  size: 1
+  alias: filtre
+permalink: "/bibliotheque/{% if filtre.chemin %}{{ filtre.chemin }}/{% endif %}"
+eleventyComputed:
+  titre: "{% if filtre.chemin %}{{ filtre.titre }} · Bibliothèque{% else %}Bibliothèque{% endif %}"
+  description: "{% if filtre.theme %}Les publications de Limpide sur le thème {{ filtre.titre | lower }}, avec ce que ça change pour toi.{% else %}Toutes les publications de Limpide : carrousels et vidéos courtes sur l’argent du quotidien.{% endif %}"
+---
+{%- from "carte.njk" import carte, carteVideo with context %}
+<div class="conteneur section">
+  <div class="tete-section">
+    <div>
+      <p class="surtitre">Bibliothèque</p>
+      <h1>{{ filtre.titre }}</h1>
+    </div>
+  </div>
+
+  <nav class="filtres" aria-label="Filtrer la bibliothèque">
+    <ul>
+      {%- for f in filtres %}{% if not f.theme %}
+      <li><a href="/bibliotheque/{% if f.chemin %}{{ f.chemin }}/{% endif %}"{% if f.chemin == filtre.chemin %} aria-current="page"{% endif %}>{{ f.titre }} ({{ f.items.length }})</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+    {%- for fam in famillesComptees %}{% if fam.themesPresents.length %}
+    <p class="surtitre">{{ fam.nom }}</p>
+    <ul>
+      {%- for t in fam.themesPresents %}{% for f in filtres %}{% if f.theme == t %}
+      <li><a href="/bibliotheque/{{ f.chemin }}/"{% if f.chemin == filtre.chemin %} aria-current="page"{% endif %}>{{ f.titre }} ({{ f.items.length }})</a></li>
+      {%- endif %}{% endfor %}{% endfor %}
+    </ul>
+    {%- endif %}{% endfor %}
+  </nav>
+
+  {%- set lesCarrousels = filtre.items | carrouselsDe %}
+  {%- set lesVideos = filtre.items | videosDe %}
+  {%- set deuxTypes = lesCarrousels.length and lesVideos.length %}
+  {%- if lesCarrousels.length %}
+  <h2 class="{{ 'sous-titre-biblio' if deuxTypes else 'visuellement-cache' }}">Carrousels ({{ lesCarrousels.length }})</h2>
+  <ul class="grille-cartes">
+    {%- for p in lesCarrousels %}
+    {{ carte(p) }}
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- if lesVideos.length %}
+  <h2 class="{{ 'sous-titre-biblio' if deuxTypes else 'visuellement-cache' }}">Vidéos ({{ lesVideos.length }})</h2>
+  <ul class="grille-videos">
+    {%- for p in lesVideos %}
+    {{ carteVideo(p) }}
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  <div class="encadre apres-grille">
+    <p>{{ site.mention }} Chiffres et sources : dans chaque publication.</p>
+    {%- if filtre.items | contientVideo %}
+    <p class="note">{{ site.mentionIA }}</p>
+    {%- endif %}
+    <p class="note">{{ filtre.items.length }} publication{{ "s" if filtre.items.length > 1 }}. Source : liste des publications de Limpide · {{ bibliotheque.luLe | moisAnnee }}. Mise à jour le {{ bibliotheque.luLe | dateCourte }}.</p>
+  </div>
+</div>

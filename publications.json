@@ -1,5 +1,5 @@
 {
-  "luLe": "2026-12-18T12:35:35+01:00",
+  "luLe": "2026-12-19T12:35:53+01:00",
   "publications": [
     {
       "plateforme": "instagram",
@@ -284,6 +284,18 @@
       "themes": [
         "taux",
         "bourse"
+      ]
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "DhIOgRODbfo",
+      "titre": "BCE à 2,75 % : ce qui change pour ton crédit",
+      "date": "2026-12-19",
+      "themes": [
+        "taux",
+        "immobilier",
+        "matelas"
       ]
     }
   ]

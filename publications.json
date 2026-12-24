@@ -1,5 +1,5 @@
 {
-  "luLe": "2026-12-23T12:35:41+01:00",
+  "luLe": "2026-12-24T12:35:51+01:00",
   "publications": [
     {
       "plateforme": "youtube",
@@ -346,6 +346,16 @@
         "seuil",
         "impots",
         "bourse"
+      ]
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "DhVGhQVkcJI",
+      "titre": "60 % de certains crédits d'impôt versés mi-janvier",
+      "date": "2026-12-24",
+      "themes": [
+        "impots"
       ]
     }
   ]

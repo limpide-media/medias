@@ -36,9 +36,9 @@ async function fichiers(dossier, exclus = []) {
 }
 
 // Termes privés (noms de personnes, comptes personnels, outils internes), en empreintes SHA-256 tronquées.
+// Les personnages fictifs des vidéos (Léa, Tom) n'y figurent pas : ils apparaissent dans les titres des Shorts.
 const EMPREINTES_PRIVEES = new Set([
   "8fe9c2c44847ab572a08f2c5", "7ba9c76a09b769a7587857a2", "80191872404d4ed37deb5554",
-  "f3a80feff512a68f766f90d9", "020dc2295b4ca69a44356c86", "e1608f75c5d7813f3d4031cb",
   "7c2cbeef90dfb1ca80e775d8", "7f909b6b8f9ca6cd7a593574", "867714c871ab0b4266bce181",
 ]);
 const empreinte = (s) => createHash("sha256").update(s.normalize("NFC").toLowerCase()).digest("hex").slice(0, 24);

@@ -1,0 +1,62 @@
+---
+layout: base.njk
+rubrique: outils
+outil: true
+tags: outil
+ordre: 2
+signe: "35 %"
+titreCourt: Capacité d’emprunt
+resume: "Le montant d’un crédit immobilier selon la règle d’endettement."
+titre: "Capacité d’emprunt immobilier : la règle des 35 %"
+description: "Estime le montant d’un crédit immobilier selon la règle des 35 % d’endettement fixée par le Haut Conseil de stabilité financière."
+---
+<div class="conteneur section">
+  <div class="texte-long">
+    <p class="surtitre">Outil · Crédit immobilier</p>
+    <h1>Capacité d’emprunt immobilier</h1>
+    <p class="chapo">Estime le montant d’un crédit immobilier selon la règle d’endettement du Haut Conseil de stabilité financière.</p>
+  </div>
+  <div class="outil apres-grille" data-outil="emprunt">
+    <form class="formulaire">
+      <label class="titre-champ" for="revenus">Revenus nets mensuels du foyer, avant impôt (€)</label>
+      <input id="revenus" type="text" inputmode="decimal" autocomplete="off">
+      <label class="titre-champ" for="encours">Mensualités de crédits déjà en cours (€)</label>
+      <input id="encours" type="text" inputmode="decimal" autocomplete="off" value="0">
+      <label class="titre-champ" for="duree">Durée du crédit</label>
+      <select id="duree">
+        <option value="10">10 ans</option>
+        <option value="15">15 ans</option>
+        <option value="20">20 ans</option>
+        <option value="25" selected>25 ans</option>
+      </select>
+      <label class="titre-champ" for="taux">Taux du crédit, par an (%)</label>
+      <input id="taux" type="text" inputmode="decimal" autocomplete="off">
+      <p class="aide">Le taux nominal proposé par ta banque, hors assurance.</p>
+      <label class="titre-champ" for="assurance">Taux de l’assurance emprunteur, par an (%)</label>
+      <input id="assurance" type="text" inputmode="decimal" autocomplete="off" value="0">
+      <p class="aide">À 0, le montant affiché est surestimé.</p>
+      <p class="aide" data-sans-script>Le calcul demande JavaScript. La règle reste expliquée plus bas.</p>
+    </form>
+    <div class="resultat" aria-live="polite">
+      <p class="surtitre">Mensualité maximale, assurance comprise</p>
+      <output class="grand" data-sortie="mensualite">—</output>
+      <p class="surtitre">Montant empruntable estimé</p>
+      <output class="grand" data-sortie="capital">—</output>
+      <p>Coût des intérêts sur la durée : <output data-sortie="interets">—</output></p>
+      <p class="note" data-message hidden></p>
+    </div>
+  </div>
+  <div class="texte-long section">
+    <h2>La règle appliquée</h2>
+    <ul>
+      <li>Les charges de crédit restent sous 35 % des revenus nets avant impôt, assurance comprise.</li>
+      <li>La durée d’un crédit immobilier est limitée à 25 ans dans le cas général.</li>
+      <li>Les banques peuvent déroger à ces règles pour 20 % de leurs dossiers.</li>
+    </ul>
+    <p>L’apport, le reste à vivre et la stabilité des revenus comptent aussi. Ce calcul ne vaut pas accord de ta banque.</p>
+    <div class="encadre">
+      <p>{{ site.mention }}</p>
+      <p class="note">Sources : Haut Conseil de stabilité financière (décision D-HCSF-2021-7), Assemblée nationale · décembre 2026.</p>
+    </div>
+  </div>
+</div>

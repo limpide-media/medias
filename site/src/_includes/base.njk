@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action {{ site.formAction | safe }}; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{%- set titreComplet = (titre ~ " · limpide.") if titre else "limpide. · L’argent, expliqué en moins d’une minute" %}
+<title>{{ titreComplet }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- if mode != "production" or indexer == false %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Limpide">
+<meta property="og:title" content="{{ titre or 'L’argent, expliqué en moins d’une minute' }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="limpide. L’argent, expliqué en moins d’une minute.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/polices/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/limpide.css">
+<script src="/assets/js/theme.js"></script>
+{%- if outil %}
+<script src="/assets/js/outils.js" defer></script>
+{%- endif %}
+{%- if donneesStructurees %}
+<script type="application/ld+json">{{ donneesStructurees | jsonld | safe }}</script>
+{%- endif %}
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+{%- if mode != "production" %}
+<p class="bandeau-apercu">Aperçu de travail. Ce site n’est pas encore publié.</p>
+{%- endif %}
+<header class="conteneur entete">
+  <a class="logo" href="/" aria-label="limpide., accueil">limpide<span>.</span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="/bibliotheque/"{% if rubrique == "bibliotheque" %} aria-current="page"{% endif %}>Bibliothèque</a>
+    <a href="/outils/"{% if rubrique == "outils" %} aria-current="page"{% endif %}>Outils</a>
+    <a href="/application/"{% if rubrique == "application" %} aria-current="page"{% endif %}>Application</a>
+    {%- if pagesVisibles.glossaire %}
+    <a href="/glossaire/"{% if rubrique == "glossaire" %} aria-current="page"{% endif %}>Glossaire</a>
+    {%- endif %}
+    <a href="/a-propos/"{% if rubrique == "a-propos" %} aria-current="page"{% endif %}>À propos</a>
+    <button type="button" class="bouton-theme" id="bouton-theme" aria-label="Thème nuit" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span aria-hidden="true">Nuit</span>
+    </button>
+  </nav>
+</header>
+
+<main id="contenu">
+{{ content | safe }}
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied-marque">
+      <a class="logo" href="/">limpide<span>.</span></a>
+      <p class="mention">{{ site.mention }}</p>
+      <p class="note">Aucun lien d’affiliation. Aucun contenu sponsorisé.</p>
+    </div>
+    <nav aria-label="Pied de page">
+      <ul>
+        <li><a href="/newsletter/">Newsletter</a></li>
+        <li><a href="/methode/">Méthode</a></li>
+        <li><a href="/mentions-legales/">Mentions légales</a></li>
+        <li><a href="/confidentialite/">Confidentialité</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

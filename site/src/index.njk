@@ -1,0 +1,167 @@
+---
+layout: base.njk
+description: "Limpide, média français d’éducation financière. Épargne, impôts, crédit, retraite et marchés, avec ce que ça change pour toi."
+eleventyComputed:
+  donneesStructurees:
+    "@context": "https://schema.org"
+    "@graph":
+      - "@type": "Organization"
+        "@id": "{{ site.url }}/#limpide"
+        name: "Limpide"
+        url: "{{ site.url }}/"
+        logo: "{{ site.url }}/assets/img/partage.png"
+        sameAs:
+          - "https://www.instagram.com/limpide.finance/"
+          - "https://www.youtube.com/@limpide.finance"
+          - "https://www.tiktok.com/@limpide.finance"
+      - "@type": "WebSite"
+        name: "Limpide"
+        url: "{{ site.url }}/"
+        inLanguage: "fr-FR"
+        publisher:
+          "@id": "{{ site.url }}/#limpide"
+---
+{%- from "carte.njk" import carte, carteVideo with context %}
+{%- from "formulaire.njk" import inscription with context %}
+{%- set pubs = bibliotheque.publications %}
+{%- set carrousels = pubs | avecCouverture(3) %}
+
+<section class="conteneur section ouverture">
+  <div class="ouverture-texte">
+    <p class="surtitre">Média d’éducation financière</p>
+    <h1>{{ site.promesse }}</h1>
+    <p class="chapo">Épargne, impôts, crédit, retraite, marchés. Chaque publication te montre ce que ça change pour toi.</p>
+    <div class="boutons">
+      <a class="bouton bouton-principal" href="/bibliotheque/">Explorer la bibliothèque</a>
+      <a class="bouton" href="#titre-newsletter">Recevoir la newsletter</a>
+    </div>
+    <p class="note">{{ site.mention }}</p>
+  </div>
+  {%- if carrousels.length == 3 %}
+  <div class="ouverture-visuel" aria-hidden="true">
+    <div class="eventail">
+      <img src="{{ carrousels[1].couverture.src }}" width="400" height="500" alt="">
+      <img src="{{ carrousels[2].couverture.src }}" width="400" height="500" alt="">
+      <img src="{{ carrousels[0].couverture.src }}" width="400" height="500" alt="" fetchpriority="high">
+    </div>
+    <div class="progression"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  {%- endif %}
+</section>
+
+{%- set carrouselsRecents = bibliotheque.publications | carrouselsDe %}
+{%- set videosRecentes = bibliotheque.publications | videosDe %}
+{%- if carrouselsRecents.length %}
+<section class="conteneur section" aria-labelledby="titre-dernieres">
+  <div class="tete-section">
+    <h2 id="titre-dernieres">Les derniers carrousels</h2>
+    <a href="/bibliotheque/carrousels/">Tous les carrousels ({{ carrouselsRecents.length }})</a>
+  </div>
+  <ul class="grille-cartes">
+    {%- for p in carrouselsRecents | premiers(6) %}
+    {{ carte(p) }}
+    {%- endfor %}
+  </ul>
+  <p class="note apres-grille">Chiffres et sources : dans chaque publication. Liste mise à jour le {{ bibliotheque.luLe | dateCourte }}.</p>
+</section>
+{%- endif %}
+
+{%- if videosRecentes.length %}
+<section class="conteneur section" aria-labelledby="titre-videos">
+  <div class="tete-section">
+    <h2 id="titre-videos">Les dernières vidéos</h2>
+    <a href="/bibliotheque/videos/">Toutes les vidéos ({{ videosRecentes.length }})</a>
+  </div>
+  <ul class="rangee-videos" tabindex="0" aria-label="Les dernières vidéos, à faire défiler">
+    {%- for p in videosRecentes | premiers(8) %}
+    {{ carteVideo(p) }}
+    {%- endfor %}
+  </ul>
+  <p class="note">{{ site.mentionIA }}</p>
+</section>
+{%- endif %}
+
+<section class="conteneur section" aria-labelledby="titre-newsletter">
+  <div class="bloc-panneau">
+    <div class="texte-long">
+      <p class="surtitre">Newsletter · le dimanche</p>
+      <h2 id="titre-newsletter">La semaine de l’argent, dans ta boîte mail.</h2>
+      <p>Chaque dimanche, les carrousels de la semaine et le mémo à retenir.</p>
+    </div>
+    {{ inscription("newsletter") }}
+  </div>
+</section>
+
+<section class="conteneur section" aria-labelledby="titre-sujets">
+  <h2 id="titre-sujets" class="tete-section">Par sujet</h2>
+  <ul class="grille-familles">
+    {%- for f in famillesComptees %}
+    <li class="famille">
+      <span class="chiffre">{{ f.total }}</span>
+      <h3>{{ f.nom }}</h3>
+      {%- if f.themesPresents.length %}
+      <ul>
+        {%- for t in f.themesPresents %}
+        <li><a href="/bibliotheque/{{ t }}/">{{ t | themeLibelle }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- else %}
+      <p class="vide">Premiers contenus à venir.</p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="note">Nombre de carrousels par famille. Source : liste des publications de Limpide · {{ bibliotheque.luLe | moisAnnee }}.</p>
+</section>
+
+<section class="conteneur section" aria-labelledby="titre-outils">
+  <div class="tete-section">
+    <h2 id="titre-outils">Les outils</h2>
+    <a href="/outils/">Tous les outils</a>
+  </div>
+  <ul class="grille-outils">
+    {%- for o in collections.outil | sort(false, false, "data.ordre") %}
+    <li><a href="{{ o.url }}"><span class="signe" aria-hidden="true">{{ o.data.signe }}</span><strong>{{ o.data.titreCourt }}</strong><span>{{ o.data.resume }}</span></a></li>
+    {%- endfor %}
+  </ul>
+  <p class="note">Les calculs restent sur ton appareil.</p>
+</section>
+
+<section class="conteneur section" aria-labelledby="titre-application">
+  <div class="app-accueil">
+    <div>
+      <p class="surtitre">Application · en préparation</p>
+      <h2 id="titre-application">Tes finances au même endroit, avec la même clarté.</h2>
+      <p class="chapo">Limpide prépare une application Android. Elle n’est pas encore distribuée.</p>
+      <p><a class="bouton" href="/application/#liste-attente">Rejoindre la liste d’attente</a></p>
+    </div>
+    <figure class="capture">
+      <img src="/assets/img/application/synthese-400.webp" srcset="/assets/img/application/synthese-400.webp 400w, /assets/img/application/synthese-800.webp 800w" sizes="300px" width="400" height="590" alt="Écran Synthèse de l’application, avec des données fictives." loading="lazy">
+      <figcaption>Capture avec des données fictives.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="conteneur section principes" aria-label="Comment Limpide travaille">
+  <div>
+    <h3>Une source pour chaque chiffre</h3>
+    <p>Chaque chiffre affiche sa source et son mois. Une mesure en discussion porte la mention « en projet ».</p>
+  </div>
+  <div>
+    <h3>Les mots expliqués sur place</h3>
+    <p>Un terme technique est défini là où il apparaît.{% if pagesVisibles.glossaire %} Le <a href="/glossaire/">glossaire</a> rassemble ces définitions.{% endif %}</p>
+  </div>
+  <div>
+    <h3>De l’information générale</h3>
+    <p>Limpide explique les règles qui s’appliquent à tous. Pour ta situation, consulte un conseiller inscrit à l’Orias.</p>
+  </div>
+</section>
+
+<section class="conteneur section" aria-labelledby="titre-suivre">
+  <h2 id="titre-suivre" class="tete-section">Suivre Limpide</h2>
+  <ul class="reseaux">
+    {%- for r in site.reseaux %}
+    <li><a href="{{ r.url }}" rel="noopener"><strong>{{ r.nom }}</strong><span>{{ r.detail }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</section>

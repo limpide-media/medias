@@ -1,0 +1,83 @@
+[
+  {
+    "slug": "livret-a",
+    "terme": "Livret A",
+    "theme": "matelas",
+    "definition": "Le Livret A est un livret d’épargne réglementé. Chaque personne peut en ouvrir un seul. Les intérêts ne sont pas imposés et l’argent reste disponible à tout moment.",
+    "sources": "Service-public",
+    "mois": "2026-12",
+    "valide": false
+  },
+  {
+    "slug": "pea",
+    "terme": "PEA (plan d’épargne en actions)",
+    "theme": "enveloppes",
+    "definition": "Le PEA est une enveloppe pour investir en actions d’entreprises européennes. Après cinq ans, les gains échappent à l’impôt sur le revenu. Les prélèvements sociaux restent dus.",
+    "sources": "Service-public · AMF",
+    "mois": "2026-12",
+    "valide": false
+  },
+  {
+    "slug": "assurance-vie",
+    "terme": "Assurance vie",
+    "theme": "enveloppes",
+    "definition": "L’assurance vie est un contrat d’épargne ouvert auprès d’un assureur. L’argent est placé sur un fonds en euros, sur des unités de compte, ou les deux. Sa fiscalité devient plus favorable après huit ans.",
+    "sources": "Service-public · AMF",
+    "mois": "2026-12",
+    "valide": false
+  },
+  {
+    "slug": "per",
+    "terme": "PER (plan d’épargne retraite)",
+    "theme": "enveloppes",
+    "definition": "Le PER sert à épargner pour la retraite. L’argent reste bloqué jusqu’au départ en retraite, sauf cas de déblocage prévus par la loi. Les versements volontaires peuvent réduire le revenu imposable, dans une limite.",
+    "sources": "Service-public · impots.gouv.fr",
+    "mois": "2026-12",
+    "valide": false
+  },
+  {
+    "slug": "etf",
+    "terme": "ETF (fonds indiciel coté)",
+    "theme": "bourse",
+    "definition": "Un ETF est un fonds qui reproduit un indice boursier, comme le CAC 40. Il s’échange en Bourse comme une action. Sa valeur suit celle de l’indice, à la hausse comme à la baisse.",
+    "sources": "AMF",
+    "mois": "2026-12",
+    "valide": false
+  },
+  {
+    "slug": "dividende",
+    "terme": "Dividende",
+    "theme": "bourse",
+    "definition": "Un dividende est une part du bénéfice qu’une entreprise verse à ses actionnaires. Son montant n’est jamais garanti. L’entreprise peut le réduire ou le supprimer.",
+    "sources": "AMF",
+    "mois": "2026-12",
+    "valide": false
+  },
+  {
+    "slug": "inflation",
+    "terme": "Inflation",
+    "theme": "taux",
+    "definition": "L’inflation est une hausse générale et durable des prix. Elle réduit le pouvoir d’achat d’une même somme. En France, l’Insee la mesure avec l’indice des prix à la consommation.",
+    "sources": "Insee",
+    "mois": "2026-12",
+    "valide": false
+  },
+  {
+    "slug": "taux-directeur",
+    "terme": "Taux directeur",
+    "theme": "taux",
+    "definition": "Le taux directeur est fixé par une banque centrale, comme la BCE pour la zone euro. Il influence le coût des crédits et la rémunération de l’épargne.",
+    "sources": "Banque de France · BCE",
+    "mois": "2026-12",
+    "valide": false
+  },
+  {
+    "slug": "quotient-familial",
+    "terme": "Quotient familial",
+    "theme": "impots",
+    "definition": "Le quotient familial divise le revenu imposable en parts selon la composition du foyer. L’impôt est calculé sur une part, puis multiplié par le nombre de parts. L’avantage obtenu est plafonné.",
+    "sources": "Service-public · impots.gouv.fr",
+    "mois": "2026-12",
+    "valide": false
+  }
+]

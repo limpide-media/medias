@@ -1,0 +1,55 @@
+---
+layout: base.njk
+rubrique: application
+titre: L’application Limpide
+description: "Limpide prépare une application Android pour suivre ses finances au même endroit. Elle n’est pas encore distribuée : inscris-toi à la liste d’attente."
+---
+{%- from "formulaire.njk" import inscription with context %}
+<div class="conteneur section texte-long">
+  <p class="surtitre">Application · en préparation</p>
+  <h1>L’application Limpide</h1>
+  <p class="chapo">Limpide prépare une application Android pour suivre ses finances au même endroit. Elle reprend la charte du média, en thème clair et en thème nuit.</p>
+  <div class="encadre">
+    <p><strong>L’application n’est pas encore distribuée.</strong> Aucun téléchargement n’est proposé sur ce site.</p>
+    <p class="note">Les captures de cette page utilisent un jeu de données fictives.</p>
+  </div>
+</div>
+
+<div class="conteneur">
+  <div class="captures">
+    <figure class="capture">
+      <img src="/assets/img/application/synthese-400.webp" srcset="/assets/img/application/synthese-400.webp 400w, /assets/img/application/synthese-800.webp 800w" sizes="(min-width: 900px) 300px, 90vw" width="400" height="590" alt="Écran Synthèse : un patrimoine net fictif, son évolution et le capital qui travaille." loading="lazy">
+      <figcaption>Synthèse : la vue d’ensemble.</figcaption>
+    </figure>
+    <figure class="capture">
+      <img src="/assets/img/application/bilan-400.webp" srcset="/assets/img/application/bilan-400.webp 400w, /assets/img/application/bilan-800.webp 800w" sizes="(min-width: 900px) 300px, 90vw" width="400" height="691" alt="Écran Bilan : la répartition fictive de l’actif par poche, de l’immobilier aux comptes courants." loading="lazy">
+      <figcaption>Bilan : ce que tu possèdes.</figcaption>
+    </figure>
+    <figure class="capture">
+      <img src="/assets/img/application/trajectoire-400.webp" srcset="/assets/img/application/trajectoire-400.webp 400w, /assets/img/application/trajectoire-800.webp 800w" sizes="(min-width: 900px) 300px, 90vw" width="400" height="647" alt="Écran Trajectoire : une projection fictive du patrimoine selon des hypothèses choisies." loading="lazy">
+      <figcaption>Trajectoire : une projection selon tes hypothèses.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="conteneur section texte-long">
+  <h2>Ce qu’elle affiche</h2>
+  <dl>
+    <dt>Synthèse</dt><dd>Une vue d’ensemble de ton patrimoine net.</dd>
+    <dt>Bilan</dt><dd>Ce que tu possèdes, poche par poche.</dd>
+    <dt>Trajectoire</dt><dd>L’évolution possible de ton patrimoine selon les hypothèses que tu choisis.</dd>
+    <dt>Garde-fous</dt><dd>Les règles que tu t’es fixées, et leur respect.</dd>
+    <dt>Revue du mois</dt><dd>Un point régulier sur ce qui a bougé.</dd>
+  </dl>
+
+  <h2 id="liste-attente">Être prévenu de l’ouverture</h2>
+  <div class="bloc-panneau">
+    {{ inscription("application") }}
+  </div>
+
+  <div class="encadre">
+    <p>L’application affiche tes propres chiffres et les hypothèses que tu choisis. Elle ne formule aucune recommandation personnelle.</p>
+    <p>Une projection dépend de ses hypothèses : la réalité peut s’en écarter.</p>
+    <p class="note">{{ site.mention }}</p>
+  </div>
+</div>

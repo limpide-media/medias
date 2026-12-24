@@ -1,0 +1,6 @@
+[
+  { "slug": "epargne-budget", "nom": "Épargne et budget", "themes": ["matelas", "budget"] },
+  { "slug": "fiscalite-enveloppes", "nom": "Fiscalité et enveloppes", "themes": ["impots", "enveloppes"] },
+  { "slug": "marches", "nom": "Comprendre les marchés", "themes": ["bourse", "taux", "crowdfunding"] },
+  { "slug": "vie-pratique", "nom": "Vie pratique", "themes": ["seuil", "immobilier", "arnaques"] }
+]

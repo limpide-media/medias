@@ -1,0 +1,48 @@
+---
+layout: base.njk
+titre: Mentions légales
+description: "Mentions légales du site Limpide : éditeur, directeur de la publication, hébergeur et propriété intellectuelle."
+---
+{#- Coordonnées de l'éditeur lues dans les variables du dépôt (jamais dans un fichier).
+    Contenu à faire valider par un juriste avant la mise en ligne (validations.json → mentionsLegales). -#}
+{%- macro valeur(v, variable) -%}{% if v %}{{ v }}{% else %}<span class="a-completer">À renseigner : variable {{ variable }}</span>{% endif %}{%- endmacro %}
+<div class="conteneur section texte-long">
+  <p class="surtitre">Conformité</p>
+  <h1>Mentions légales</h1>
+  <p class="chapo">Cette page identifie l’éditeur et l’hébergeur du site, comme le prévoit la loi.</p>
+  {%- if mode != "production" %}
+  <p class="encadre a-completer">À valider par un juriste avant la mise en ligne.</p>
+  {%- endif %}
+
+  <h2>Éditeur</h2>
+  <dl>
+    <dt>Nom du média</dt><dd>Limpide</dd>
+    <dt>Éditeur</dt><dd>{{ valeur(site.editeur.nom, "LIMPIDE_EDITEUR_NOM") }}, entrepreneur individuel</dd>
+    <dt>Adresse</dt><dd>{{ valeur(site.editeur.adresse, "LIMPIDE_EDITEUR_ADRESSE") }}</dd>
+    <dt>Téléphone</dt><dd>{{ valeur(site.editeur.telephone, "LIMPIDE_EDITEUR_TELEPHONE") }}</dd>
+    <dt>Numéro SIREN</dt><dd>{{ valeur(site.editeur.siren, "LIMPIDE_EDITEUR_SIREN") }}, registre national des entreprises</dd>
+    <dt>Directeur de la publication</dt><dd>{{ valeur(site.editeur.directeur, "LIMPIDE_DIRECTEUR_PUBLICATION") }}</dd>
+    <dt>Contact</dt><dd>{% if site.contact %}<a href="mailto:{{ site.contact }}">{{ site.contact }}</a>{% else %}Message privé sur <a href="https://www.instagram.com/limpide.finance/" rel="noopener">Instagram</a>{% endif %}</dd>
+  </dl>
+
+  <h2>Hébergeur</h2>
+  <dl>
+    <dt>Raison sociale</dt><dd>GitHub, Inc.</dd>
+    <dt>Service</dt><dd>GitHub Pages</dd>
+    <dt>Adresse</dt><dd>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</dd>
+    <dt>Téléphone</dt><dd>+1 877 448 4820</dd>
+  </dl>
+  {%- if mode != "production" %}
+  <p class="a-completer">À confirmer : numéro de téléphone de l’hébergeur, relevé dans une base publique.</p>
+  {%- endif %}
+
+  <h2>Propriété intellectuelle</h2>
+  <p>Les textes, visuels et vidéos de Limpide sont protégés par le droit d’auteur. Leur reproduction demande un accord préalable.</p>
+  <p>Une courte citation reste possible avec la mention de la source et un lien vers la publication.</p>
+  <p>La police Inter est utilisée sous licence SIL Open Font License 1.1.</p>
+
+  <div class="encadre">
+    <p>{{ site.mention }}</p>
+    <p class="note">Sources : Légifrance (loi pour la confiance dans l’économie numérique, version en vigueur), economie.gouv.fr · décembre 2026.</p>
+  </div>
+</div>

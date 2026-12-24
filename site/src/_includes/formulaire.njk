@@ -1,0 +1,30 @@
+{#- Formulaire d'inscription relié à Brevo. L'adresse d'envoi vient d'une variable du dépôt, jamais d'un fichier.
+    Les noms de champs suivent le code « HTML simple » de Brevo : à vérifier à la création du formulaire. -#}
+{%- macro inscription(liste) -%}
+{%- set cible = site.formulaires[liste] %}
+{%- set idChamp = "email-" ~ liste %}
+<form class="formulaire" method="post"{% if cible %} action="{{ cible.action }}"{% endif %}>
+  <fieldset{% if not cible %} disabled{% endif %}>
+    <legend class="visuellement-cache">{{ "Inscription à la newsletter" if liste == "newsletter" else "Inscription à la liste d’attente de l’application" }}</legend>
+    <label class="titre-champ" for="{{ idChamp }}">Ton adresse e-mail</label>
+    <div class="ligne-champ">
+      <input id="{{ idChamp }}" name="EMAIL" type="email" autocomplete="email" inputmode="email" required maxlength="254">
+      <button type="submit" class="bouton-encre">{{ "M’inscrire" if liste == "newsletter" else "Me prévenir" }}</button>
+    </div>
+    <label class="consentement">
+      <input type="checkbox" name="OPT_IN" value="1" required>
+      <span>{% if liste == "newsletter" %}Tu acceptes de recevoir la newsletter de Limpide, chaque dimanche.{% else %}Tu acceptes que Limpide t’écrive à l’ouverture de l’application.{% endif %} Tes données sont traitées selon la <a href="/confidentialite/">politique de confidentialité</a>.</span>
+    </label>
+    <div class="champ-piege" aria-hidden="true">
+      <label for="{{ idChamp }}-verif">Laisse ce champ vide</label>
+      <input id="{{ idChamp }}-verif" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="locale" value="fr">
+    <input type="hidden" name="html_type" value="simple">
+    <p class="note">Tu reçois un e-mail pour confirmer. Désinscription en un clic, dans chaque envoi.</p>
+  </fieldset>
+  {%- if not cible and mode != "production" %}
+  <p class="a-completer">À relier : adresse du formulaire Brevo dans la variable {{ "LIMPIDE_FORMULAIRE_NEWSLETTER" if liste == "newsletter" else "LIMPIDE_FORMULAIRE_APPLICATION" }}.</p>
+  {%- endif %}
+</form>
+{%- endmacro %}

@@ -1,0 +1,12 @@
+{
+  "matelas": { "libelle": "Épargne de précaution", "description": "Livrets réglementés et argent mis de côté pour les imprévus." },
+  "budget": { "libelle": "Budget", "description": "Dépenses, crédit à la consommation, frais du quotidien." },
+  "impots": { "libelle": "Impôts", "description": "Impôt sur le revenu, prélèvements, taxes locales." },
+  "enveloppes": { "libelle": "Enveloppes", "description": "PEA, assurance vie, PER, compte-titres." },
+  "bourse": { "libelle": "Bourse", "description": "Actions, ETF, indices et marchés." },
+  "taux": { "libelle": "Taux et inflation", "description": "Banques centrales, taux d’intérêt, hausse des prix." },
+  "crowdfunding": { "libelle": "Financement participatif", "description": "Prêts et investissements via des plateformes." },
+  "seuil": { "libelle": "Indépendance financière et retraite", "description": "Préparer la retraite, vivre de son épargne." },
+  "immobilier": { "libelle": "Immobilier", "description": "Logement, crédit immobilier, frais d’achat." },
+  "arnaques": { "libelle": "Arnaques", "description": "Repérer les fraudes et s’en protéger." }
+}

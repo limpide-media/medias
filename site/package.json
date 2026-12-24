@@ -1,0 +1,22 @@
+{
+  "name": "limpide-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site statique du média Limpide",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "donnees": "node scripts/recuperer-publications.mjs",
+    "construire": "eleventy",
+    "apercu": "eleventy --serve",
+    "verifier": "node scripts/verifier-site.mjs",
+    "tout": "npm run donnees && npm run construire && npm run verifier"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@fontsource-variable/inter": "5.3.1",
+    "sharp": "0.35.6"
+  }
+}

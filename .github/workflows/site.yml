@@ -24,6 +24,8 @@ on:
   schedule:
     # Filet de sécurité quotidien, 13 h 17 UTC (14 h 17 à Paris en hiver)
     - cron: "17 13 * * *"
+    # Après la sortie d'un Reel, 17 h 47 UTC : l'épisode du jour apparaît sur le site
+    - cron: "47 17 * * 2,4,6"
 
 permissions:
   contents: read
@@ -50,7 +52,6 @@ jobs:
             /archive.json
             /20*/*.png
             /20*/alt.txt
-            /20*/legende.txt
             /20*/contenu.json
             /reels/*-couverture.jpg
 
@@ -85,8 +86,12 @@ jobs:
           LIMPIDE_CONTACT_EMAIL: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_CONTACT_EMAIL || '' }}
           LIMPIDE_FORMULAIRE_NEWSLETTER: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_FORMULAIRE_NEWSLETTER || '' }}
           LIMPIDE_FORMULAIRE_APPLICATION: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_FORMULAIRE_APPLICATION || '' }}
+          LIMPIDE_FORMULAIRE_RAPPELS: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_FORMULAIRE_RAPPELS || '' }}
+          LIMPIDE_MESURE_AUDIENCE: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_MESURE_AUDIENCE || '' }}
+          LIMPIDE_HEBERGEUR: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_HEBERGEUR || '' }}
         run: |
           npm run donnees -- --local ..
+          npm run images
           npm run construire
           npm run verifier
 

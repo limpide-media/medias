@@ -1,4 +1,5 @@
 node_modules/
 _site/
 src/_data/generees/
-src/assets/couvertures/
+src/assets/publications/
+src/assets/partage/

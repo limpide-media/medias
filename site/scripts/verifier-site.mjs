@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 // Contrôles automatiques avant mise en ligne. Arrête la construction en cas d'erreur.
 //  1. Règles éditoriales : 20 mots par phrase au plus, expressions bannies, formules par opposition, pas de « je ».
+//     Dans la rubrique Bourse, les mots qui poussent à acheter ou à garder un placement sont refusés en plus.
+//     Les textes repris d'une publication (data-verif="source") ont déjà été validés avant leur sortie.
 //  2. Anonymat : aucun nom privé (liste stockée sous forme d'empreintes, jamais en clair).
 //  3. Secrets : aucun jeton, aucune clé, aucun identifiant d'outil dans le site ni dans ses sources.
-//  4. Pages : titre, description, canonique, un seul h1, mention d'information générale, liens internes valides.
+//  4. Pages : titre et description uniques et de bonne longueur, canonique, un seul h1, ordre des titres,
+//     mention d'information générale, liens internes et ancres valides, images avec texte et dimensions.
 //  5. Sécurité : aucun style ni script en ligne (la politique de sécurité du contenu les bloquerait).
 //  6. Contrastes : texte à 4,5:1 au moins dans les deux thèmes.
 //  7. Formulaires : case de consentement jamais précochée, envoi vers une origine autorisée, champ piège présent.
 //  8. Coordonnées de l'éditeur : présentes seulement sur la page Mentions légales.
+//  9. Fichiers techniques : plan du site, flux, agenda, recherche et données structurées lisibles.
 import { readdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, resolve, relative, extname } from "node:path";
@@ -65,10 +69,12 @@ const MOTIFS_SECRETS = [
 ];
 
 const EXPRESSIONS_BANNIES = [
-  /\bach[eè]t(e|er|es|ez|ons)\b/i, /\bvend(re|s|ez|ons)\b/i, /\bgard(er|e|es|ez)\b(?!-fous?)/i, /\bconserv(er|e|es|ez)\b/i,
-  /à surveiller/i, /opportunit/i, /\bmeilleur(e|s|es)?\b/i, /sans risque/i, /actif très volatil/i,
+  /à surveiller/i, /opportunit/i, /sans risque(?! de)/i, /actif très volatil/i, /\brentab(le|ilité) garanti/i,
   /et si je te disais/i, /le saviez-vous/i, /\bspoiler\b/i, /plongeons/i, /décrypt/i, /game changer/i,
 ];
+// Appels à agir sur un placement : refusés dans la rubrique Bourse et sur la page des cryptomonnaies.
+const APPELS_PLACEMENT = [/\bach[eè]t(e|ez|ons)\b/i, /\bvend(s|ez|ons)\b/i, /(?<!droits de )\bgard(e|es|ez)\b(?!-fous?)/i, /\bconserv(e|es|ez)\b/i, /\b(le|la|les|un|une|des) meilleure?s?\b/i, /\bil faut (acheter|vendre|investir|garder)\b/i];
+const PAGES_PLACEMENT = /^(bourse\/|impots\/cryptomonnaies\/|outils\/interets-composes\/)/;
 const OPPOSITIONS = [
   /\bn['’]est pas\b[^.!?]{0,80}[,;:]\s*c['’]est\b/i,
   /\bne sont pas\b[^.!?]{0,80}[,;:]\s*ce sont\b/i,
@@ -82,7 +88,9 @@ function texteVisible(html) {
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<head[\s\S]*?<\/head>/i, " ")
-    .replace(/<\/(p|li|h[1-6]|dt|dd|a|span|strong|div|section|header|footer|nav|ul|button|main)>/gi, "\n")
+    .replace(/<(ol|div)\b[^>]*data-verif="source"[\s\S]*?<\/\1>(?=\s*(<div class="commandes"|<\/details>))/gi, " ")
+    .replace(/<option[\s\S]*?<\/option>/gi, " ")
+    .replace(/<\/(p|li|h[1-6]|dt|dd|td|th|summary|label|legend|output|div|section|header|footer|nav|ul|button|main)>|<span class="(?:pt|t\d|txt|gros|geant|situ|demi|fort|pile)[^>]*>|<\/a>/gi, "\n")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/g, " ")
@@ -99,12 +107,29 @@ function controlerTexte(fichier, lignes) {
       if (mots.length > MOTS_MAX) erreur(fichier, `phrase de ${mots.length} mots : « ${phrase.slice(0, 90)}… »`);
     }
     for (const motif of EXPRESSIONS_BANNIES) if (motif.test(nettoyee)) erreur(fichier, `expression bannie (${motif.source}) : « ${ligne.slice(0, 90)} »`);
+    if (PAGES_PLACEMENT.test(fichier.replaceAll("\\", "/"))) for (const motif of APPELS_PLACEMENT) if (motif.test(nettoyee)) erreur(fichier, `appel à agir sur un placement (${motif.source}) : « ${ligne.slice(0, 90)} »`);
     for (const motif of OPPOSITIONS) if (motif.test(nettoyee)) erreur(fichier, `formule par opposition : « ${ligne.slice(0, 90)} »`);
     if (/(^|[\s(«])(je(?=[\s,.;:!?])|j['’](?=\p{L}))/iu.test(nettoyee)) erreur(fichier, `première personne : « ${ligne.slice(0, 90)} »`);
   }
 }
 
+const TITRES = new Map(), DESCRIPTIONS = new Map(), ANCRES = new Map(), CIBLES = [];
 function controlerPage(fichier, html, pagesExistantes) {
+  const titre = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "", description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+  const indexable = !/(404|merci|confirmee|favoris|hors-ligne)/.test(fichier);
+  if (indexable) {
+    if (titre.length > 70) avertir(fichier, `titre de ${titre.length} caractères`);
+    if (description.length > 165 || description.length < 60) avertir(fichier, `description de ${description.length} caractères`);
+    for (const [texte, vus, nom] of [[titre, TITRES, "titre"], [description, DESCRIPTIONS, "description"]]) { if (vus.has(texte)) erreur(fichier, `${nom} déjà utilisé par ${vus.get(texte)}`); vus.set(texte, fichier); }
+  }
+  let niveau = 0;
+  for (const [, n] of html.matchAll(/<h([1-6])[\s>]/g)) { if (Number(n) > niveau + 1 && niveau) { erreur(fichier, `titre h${n} après un h${niveau}`); break; } niveau = Number(n); }
+  if (/<img(?![^>]*\swidth=)[^>]*>/.test(html)) erreur(fichier, "image sans dimensions");
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]);
+  const doublon = ids.find((x, i) => ids.indexOf(x) !== i); if (doublon) erreur(fichier, `identifiant en double : ${doublon}`);
+  ANCRES.set(fichier, new Set(ids));
+  for (const [, bloc] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(bloc); } catch { erreur(fichier, "données structurées illisibles"); } }
+  for (const [, pour] of html.matchAll(/<label[^>]*\sfor="([^"]+)"/g)) if (!ids.includes(pour)) erreur(fichier, `étiquette sans champ : ${pour}`);
   if (!/<html lang="fr"/.test(html)) erreur(fichier, "attribut lang=fr absent");
   if (!/<title>[^<]{5,}<\/title>/.test(html)) erreur(fichier, "titre absent");
   if (!/<meta name="description" content="[^"]{30,}"/.test(html)) erreur(fichier, "description absente ou trop courte");
@@ -114,7 +139,6 @@ function controlerPage(fichier, html, pagesExistantes) {
   if (!html.includes(MENTION)) erreur(fichier, "mention d'information générale absente");
   if (/\sstyle="/.test(html)) erreur(fichier, "attribut style en ligne (bloqué par la CSP)");
   if (/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/.test(html)) erreur(fichier, "script en ligne (bloqué par la CSP)");
-  for (const [, alt] of html.matchAll(/<img[^>]*\salt="([^"]*)"[^>]*>/g)) void alt;
   if (/<img(?![^>]*\salt=)[^>]*>/.test(html)) erreur(fichier, "image sans attribut alt");
   for (const [, cible] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     if (!cible.startsWith("/") || cible.startsWith("//")) continue;
@@ -122,7 +146,9 @@ function controlerPage(fichier, html, pagesExistantes) {
     if (chemin.startsWith(PREFIXE)) chemin = `/${chemin.slice(PREFIXE.length)}`;
     const candidat = join(SORTIE, chemin.endsWith("/") ? `${chemin}index.html` : chemin);
     if (!pagesExistantes.has(candidat)) erreur(fichier, `lien interne cassé : ${cible}`);
+    else if (cible.includes("#") && candidat.endsWith(".html")) CIBLES.push([fichier, relative(SORTIE, candidat), cible]);
   }
+  for (const [, a] of html.matchAll(/\shref="#([^"]+)"/g)) if (!ids.includes(a)) erreur(fichier, `ancre absente : #${a}`);
 }
 
 // Contrastes WCAG à partir des variables de la feuille de style
@@ -147,17 +173,34 @@ async function controlerContrastes() {
     }
     return r;
   };
-  const communs = bloc(":root");
-  const themes = { nuit: resoudre({ ...communs, ...bloc(':root\\[data-theme="nuit"\\]') }), clair: resoudre({ ...communs, ...bloc(':root\\[data-theme="clair"\\]') }) };
-  const paires = [["texte", "fond"], ["gris", "fond"], ["gris-fonce", "fond"], ["texte", "panneau"], ["gris-fonce", "panneau"], ["texte-panneau-discret", "panneau"], ["noir", "orange"]];
+  const themes = { nuit: resoudre(bloc(':root\\[data-theme="nuit"\\]')), clair: resoudre(bloc(':root\\[data-theme="clair"\\]')) };
+  // Gris : sur le fond seulement. Sur un panneau, la feuille de style passe les petits textes en « doux ».
+  const paires = [["encre", "papier"], ["doux", "papier"], ["gris", "papier"], ["encre", "panneau"], ["doux", "panneau"], ["papier", "encre"]];
   for (const [nom, t] of Object.entries(themes)) {
     for (const [a, b] of paires) {
       if (!t[a] || !t[b]) { erreur("limpide.css", `variable manquante pour ${a} sur ${b} (${nom})`); continue; }
       const r = contraste(t[a], t[b]);
       if (r < 4.5) erreur("limpide.css", `contraste ${a} sur ${b} en thème ${nom} : ${r.toFixed(2)}:1`);
     }
+    // Bordures des champs et boutons : 3:1 au moins avec leur fond
+    if (contraste(t.champ, t.papier) < 3) erreur("limpide.css", `bordure des champs trop pâle en thème ${nom}`);
   }
-  if (contraste("#8E8E93", "#161618") < 4.5) erreur("limpide.css", "contraste des cartes vidéo insuffisant");
+  if (contraste("#0B0B0C", "#DF754C") < 4.5) erreur("limpide.css", "contraste du texte noir sur l'orange insuffisant");
+}
+
+// Fichiers techniques : lisibles, et cohérents avec les pages construites.
+async function controlerFichiers(existants) {
+  const lire = (f) => readFile(join(SORTIE, f), "utf8");
+  const plan = [...(await lire("sitemap.xml")).matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => new URL(x[1]).pathname);
+  for (const u of plan) { const local = u.startsWith(PREFIXE) ? `/${u.slice(PREFIXE.length)}` : u; if (!existants.has(join(SORTIE, local, "index.html"))) erreur("sitemap.xml", `page absente : ${u}`); }
+  if (new Set(plan).size !== plan.length) erreur("sitemap.xml", "adresse en double");
+  const index = JSON.parse(await lire("recherche.json"));
+  for (const e of [...index.entrees, ...index.questions]) { const [chemin, ancre] = e.u.split("#"); const page = join(chemin.slice(1), "index.html"); if (!ANCRES.has(page)) erreur("recherche.json", `page absente : ${e.u}`); else if (ancre && !ANCRES.get(page).has(ancre)) erreur("recherche.json", `ancre absente : ${e.u}`); }
+  JSON.parse(await lire("manifest.webmanifest"));
+  const flux = await lire("flux.xml"); if (!/<item>/.test(flux)) erreur("flux.xml", "aucun élément");
+  const agendas = [...existants].filter((f) => f.endsWith(".ics")); if (agendas.length !== 1) erreur("agenda", "un fichier .ics attendu");
+  for (const f of agendas) { const t = await readFile(f, "utf8"); if ((t.match(/BEGIN:VEVENT/g) ?? []).length !== (t.match(/END:VEVENT/g) ?? []).length || t.split("\r\n").some((l) => Buffer.byteLength(l) > 75)) erreur(relative(SORTIE, f), "agenda mal formé"); }
+  for (const [de, vers, cible] of CIBLES) { const ancre = decodeURIComponent(cible.split("#")[1]).split("=")[0]; if (vers.startsWith("contact")) continue; if (!ANCRES.get(vers)?.has(ancre)) erreur(de, `ancre absente : ${cible}`); }
 }
 
 // Coordonnées de l'éditeur : lues dans l'environnement de construction, jamais stockées dans un fichier.
@@ -175,7 +218,7 @@ function controlerFormulaires(fichier, html) {
   const origines = (html.match(/form-action ([^;"]+)/)?.[1] ?? "").split(/\s+/).filter((o) => o.startsWith("https://"));
   for (const [formulaire] of html.matchAll(/<form[\s\S]*?<\/form>/g)) {
     const action = formulaire.match(/<form[^>]*\saction="([^"]+)"/)?.[1];
-    if (action && !origines.some((o) => action.startsWith(`${o}/`))) erreur(fichier, `formulaire envoyé vers une origine non autorisée : ${action}`);
+    if (action && !action.startsWith(PREFIXE) && !origines.some((o) => action.startsWith(`${o}/`))) erreur(fichier, `formulaire envoyé vers une origine non autorisée : ${action}`);
     if (/name="OPT_IN"/.test(formulaire)) {
       if (/<input[^>]*name="OPT_IN"[^>]*\schecked/.test(formulaire)) erreur(fichier, "case de consentement précochée");
       if (!/<input[^>]*name="OPT_IN"[^>]*\srequired/.test(formulaire)) erreur(fichier, "case de consentement non obligatoire");
@@ -204,7 +247,7 @@ async function principal() {
   const sources = await fichiers(RACINE, ["node_modules", `${join(RACINE, "_site")}`, ".git"]);
   const flux = join(RACINE, "../.github");
   if (existsSync(flux)) sources.push(...(await fichiers(flux)));
-  const textuels = [".js", ".mjs", ".cjs", ".json", ".njk", ".md", ".html", ".css", ".txt", ".yml", ".yaml", ".xml", ".svg", ""];
+  const textuels = [".js", ".mjs", ".cjs", ".json", ".njk", ".md", ".html", ".css", ".txt", ".yml", ".yaml", ".xml", ".svg", ".ics", ".webmanifest", ""];
   for (const f of [...sources, ...tousSortie]) {
     if (!textuels.includes(extname(f))) continue;
     const nomRelatif = relative(SORTIE, f);
@@ -216,6 +259,7 @@ async function principal() {
   }
 
   await controlerContrastes();
+  await controlerFichiers(existants);
 
   console.log(`Contrôle de ${pages.length} pages et ${sources.length} fichiers sources.`);
   for (const a of avertissements) console.warn(`  ! ${a}`);

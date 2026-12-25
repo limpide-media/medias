@@ -1,0 +1,54 @@
+{
+ "titre": "Prêt à taux zéro : qui y a droit et combien ?",
+ "images": [
+  {
+   "surtitre": "Le principe",
+   "titre": "Un prêt sans intérêts pour l’achat de ta résidence principale",
+   "texte": "Il complète un crédit immobilier. Condition : ne pas avoir été propriétaire de ta résidence principale depuis 2 ans.",
+   "repere": "Exemple",
+   "exemple": "Propriétaire jusqu'en 2023, locataire depuis : tu peux redevenir primo-accédant (premier achat au sens du PTZ).",
+   "sources": "Service-public.fr, economie.gouv.fr"
+  },
+  {
+   "surtitre": "Le logement",
+   "titre": "Dans le neuf partout en France, dans l'ancien sous conditions",
+   "texte": "Dans l'ancien, le PTZ est réservé aux zones B2 et C (marché du logement moins tendu), avec des travaux de rénovation énergétique.",
+   "repere": "Exemple",
+   "exemple": "Un appartement neuf en grande ville peut être éligible. Une maison ancienne aussi, en zone C, avec des travaux.",
+   "sources": "economie.gouv.fr, service-public.fr"
+  },
+  {
+   "surtitre": "Tes revenus",
+   "titre": "Ton revenu fiscal d'il y a 2 ans doit rester sous un plafond",
+   "texte": "C'est le revenu fiscal de référence de ton avis d'impôt. Plafond selon la zone et le foyer. Seul : de 28 500 € à 49 000 €.",
+   "repere": "Exemple",
+   "exemple": "Couple en zone B1 (marché assez tendu) : ton revenu fiscal de référence 2024 doit rester sous 51 750 €.",
+   "sources": "Service-public.fr, economie.gouv.fr"
+  },
+  {
+   "surtitre": "Le montant",
+   "titre": "Un pourcentage d'un prix plafond, selon tes revenus et ton logement",
+   "texte": "Montant = prix plafond (zone, taille du foyer) x Un pourcentage, plus élevé pour les revenus modestes et l'appartement neuf.",
+   "repere": "Exemple",
+   "exemple": "Exemple publié par economie.gouv.fr : zone B2, 3 personnes, 36 000 € de revenus > 79 200 € (appartement neuf).",
+   "sources": "economie.gouv.fr"
+  },
+  {
+   "surtitre": "Le remboursement",
+   "titre": "Selon tes revenus, le remboursement peut commencer plus tard",
+   "texte": "Le remboursement peut être différé et la durée aller jusqu'à 25 ans. La banque n'est pas obligée d'accorder le PTZ.",
+   "repere": "Exemple",
+   "exemple": "Même exemple, en maison neuve : 39 600 €. Tu rembourses seulement ce capital, sans intérêts.",
+   "sources": "Service-public.fr, economie.gouv.fr"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "Primo-accédant : pas propriétaire depuis 2 ans",
+    "Couple : plafond de 42 750 à 73 500 € selon zone",
+    "Prévu jusqu'à fin 2027 à ce jour, 25 ans max."
+   ]
+  }
+ ]
+}

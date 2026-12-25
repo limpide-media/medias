@@ -1,0 +1,57 @@
+{
+ "titre": "Budget adopté : ce qui change pour toi en 2027",
+ "notions": [
+  "changements-2027"
+ ],
+ "images": [
+  {
+   "surtitre": "Impôt sur le revenu",
+   "titre": "Impôt 2027 : les seuils des tranches montent de 2,2 %",
+   "texte": "Chaque tranche de revenu a son taux. Le budget est adopté depuis le 18 déc. Il n'est pas encore promulgué (signé et publié).",
+   "repere": "Pour toi",
+   "exemple": "Célibataire, 35 000 € imposables (après abattement de 10 %) : environ 3 452 € d'impôt au lieu de 3 604 €, à revenu égal.",
+   "sources": "Assemblée nationale, MoneyVox, calcul Limpide"
+  },
+  {
+   "surtitre": "Frais de scolarité",
+   "titre": "La réduction d'impôt pour frais de scolarité supprimée",
+   "texte": "Elle valait 61 € par collégien, 153 € par lycéen et 183 € par étudiant. Texte adopté, pas encore promulgué.",
+   "repere": "Pour toi",
+   "exemple": "Avec un enfant au collège et un au lycée, la réduction était de 214 € par an. Elle disparaîtrait.",
+   "sources": "Assemblée nationale, Public Sénat"
+  },
+  {
+   "surtitre": "Dons en famille",
+   "titre": "Dons d'argent : jusqu'à 70 000 € sans impôt en 2027",
+   "texte": "Pour un enfant, petit-enfant ou arrière-petit-enfant majeur. Plafond actuel : 31 865 €. Texte adopté, pas encore promulgué.",
+   "repere": "Pour toi",
+   "exemple": "Un parent pourrait donner 170 000 € sans impôt : 70 000 € + les 100 000 € déjà permis par enfant, s'ils sont disponibles.",
+   "sources": "Assemblée nationale, Tout sur mes finances"
+  },
+  {
+   "surtitre": "Bourse de New York",
+   "titre": "Le S&P 500 finit la semaine en hausse",
+   "texte": "Cet indice suit 500 grandes entreprises américaines. Il a clôturé à 7 301 points le ven. 18 déc. (+1,46 % sur la séance).",
+   "repere": "Pour toi",
+   "exemple": "1 000 $ placés sur l'indice valaient environ 1033 $ une semaine plus tard, hors frais et dividendes. Il peut aussi baisser.",
+   "sources": "AP, Reuters, calcul Limpide"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "Le CAC 40 recule sur la semaine",
+   "texte": "Cet indice suit 40 grandes sociétés cotées à Paris. Il a clôturé à 8 154 points le ven. 18 déc. (+0,99 % sur la séance).",
+   "repere": "Pour toi",
+   "exemple": "1 000 € placés sur l'indice valaient environ 991 € une semaine plus tard, hors frais et dividendes.",
+   "sources": "Boursorama, MoneyVox, calcul Limpide"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "28 déc. : Dernier prélèvement du solde d'impôt (> 300 €)",
+    "31 déc. : Fin des demandes du chèque énergie 2026",
+    "1er janv. : Dons à 70 000 €, si le budget est promulgué"
+   ]
+  }
+ ]
+}

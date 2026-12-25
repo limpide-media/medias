@@ -1,0 +1,57 @@
+{
+ "titre": "Même revenu, 3 336 € d'impôt en moins",
+ "notions": [
+  "quotient-familial"
+ ],
+ "images": [
+  {
+   "surtitre": "Le principe",
+   "titre": "Le revenu du foyer est divisé en parts",
+   "texte": "Le barème s'applique à une seule part. Le résultat est multiplié par le nombre de parts. C'est le quotient familial.",
+   "repere": "Exemple",
+   "exemple": "Couple marié ou pacsé, 70 000 € de revenu net imposable, 2 parts : barème appliqué à 35 000 €, puis x 2.",
+   "sources": "service-public.gouv.fr, impots.gouv.fr"
+  },
+  {
+   "surtitre": "Les parts",
+   "titre": "Une demi-part par enfant, une part entière dès le 3e",
+   "texte": "Célibataire : 1 part. Couple marié ou pacsé : 2 parts. Les 2 premiers enfants à charge ajoutent 0,5 part chacun.",
+   "repere": "Exemple",
+   "exemple": "Couple marié ou pacsé avec 2 enfants : 3 parts. Avec 3 enfants : 4 parts.",
+   "sources": "service-public.gouv.fr"
+  },
+  {
+   "surtitre": "Léa et Tom",
+   "titre": "Même revenu, 3 336 € d'impôt en moins avec 2 enfants",
+   "texte": "Deux couples mariés ou pacsés, 70 000 € de revenu net imposable chacun. Barème 2026, revenus 2025.",
+   "repere": "Exemple fictif",
+   "exemple": "Léa, sans enfant : 7 208 € (10,3 % du revenu). Tom, 2 enfants : 3 872 € (5,5 %). Hors autres réductions et crédits d'impôt.",
+   "sources": "Barème service-public.gouv.fr, calcul Limpide"
+  },
+  {
+   "surtitre": "Le plafond",
+   "titre": "Chaque demi-part a un effet plafonné",
+   "texte": "Une demi-part ne peut pas baisser l'impôt de plus de 1 807 € (barème 2026, revenus 2025).",
+   "repere": "Exemple fictif",
+   "exemple": "Couple, 2 enfants, 150 000 € : 27 594 € d'impôt au lieu de 24 312 € sans plafond. Avantage limité à 3 614 €.",
+   "sources": "service-public.gouv.fr, calcul Limpide"
+  },
+  {
+   "surtitre": "Parent qui vit seul",
+   "titre": "Parent qui vit seul : une part entière pour le 1er enfant",
+   "texte": "Célibataire, divorcé ou séparé, sans concubin : case T de la déclaration. Effet plafonné à 4 262 € pour cette part.",
+   "repere": "Exemple fictif",
+   "exemple": "1 enfant, 45 000 € : 2 398 € d'impôt au lieu de 6 604 € sans enfant. Barème 2026, revenus 2025.",
+   "sources": "service-public.gouv.fr, calcul Limpide"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "Couple 2 parts, +0,5 par enfant, +1 dès le 3e",
+    "Plafond : 1 807 € par demi-part (revenus 2025)",
+    "Parent qui vit seul (case T) : 1 part entière"
+   ]
+  }
+ ]
+}

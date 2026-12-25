@@ -1,0 +1,54 @@
+{
+ "titre": "La BCE relève son taux de dépôt, Wall Street rebondit",
+ "images": [
+  {
+   "surtitre": "Ton argent",
+   "titre": "La BCE relève son taux de dépôt pour la 3e fois en 2026",
+   "texte": "Hausse de 0,25 point le 17 déc. Le taux de dépôt est ce que la BCE verse aux banques sur l'argent placé chez elle.",
+   "repere": "Pour toi",
+   "exemple": "Prêt à taux fixe déjà signé : rien ne change. Taux variable : selon ton contrat. Livret A : nouveau taux le 1er févr.",
+   "sources": "BCE, selon l'AFP et Euronews"
+  },
+  {
+   "surtitre": "Wall Street",
+   "titre": "Le Nasdaq bondit à la clôture du jeudi 17 déc.",
+   "texte": "Rebond des valeurs technologiques et des semi-conducteurs. Le S&P 500 gagne 3,2 % et le Dow Jones 2,2 %.",
+   "repere": "Pour toi",
+   "exemple": "Le Nasdaq Composite suit surtout des sociétés tech américaines. Le S&P 500 suit 500 grandes sociétés américaines.",
+   "sources": "AP"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "Le CAC 40 termine à 8 074,45 points le 17 déc.",
+   "texte": "Il met fin à une série de baisses. STMicroelectronics gagne 7,9 % et Soitec 11,25 %.",
+   "repere": "Pour toi",
+   "exemple": "Le CAC 40 suit 40 grandes sociétés cotées à Paris. Les fonds qui le copient suivent ses variations.",
+   "sources": "ABC Bourse, BFM Bourse"
+  },
+  {
+   "surtitre": "Entreprise",
+   "titre": "Projet d'offre de CGI sur Aubay : l'action prend 39,66 %",
+   "texte": "CGI propose 80 € par action, 42,6 % de plus que le cours de la veille. Finalisation prévue au 2e trimestre 2027.",
+   "repere": "Pour toi",
+   "exemple": "Une offre publique d'achat : une société propose d'acheter les actions d'une autre à un prix fixé.",
+   "sources": "Moneyvox, BFM Bourse"
+  },
+  {
+   "surtitre": "Japon",
+   "titre": "La Banque du Japon relève son taux à environ 1,5 %",
+   "texte": "Hausse de 0,25 point le 18 déc., votée à 7 voix contre 2. Un niveau plus vu depuis 1995.",
+   "repere": "Pour toi",
+   "exemple": "Une banque centrale fixe le coût de l'argent dans son pays. Cette semaine, la BCE et le Japon ont monté leurs taux.",
+   "sources": "Nippon.com"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "15 janv. : Vers cette date : calcul du taux du Livret A",
+    "27 janv. : Décision de la Fed (banque centrale US), prévue",
+    "1er févr. : Nouveau taux du Livret A"
+   ]
+  }
+ ]
+}

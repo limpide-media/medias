@@ -1,0 +1,58 @@
+{
+ "titre": "La Bourse de Paris gagne 2,79 % avant Noël",
+ "notions": [
+  "changements-2027",
+  "indices-boursiers"
+ ],
+ "images": [
+  {
+   "surtitre": "Tes impôts",
+   "titre": "Budget 2027 : 6 recours devant le Conseil constitutionnel",
+   "texte": "Mesures en projet : loi adoptée mais non promulguée, elles peuvent encore être censurées. Décision au plus tard le 31 déc.",
+   "repere": "Pour toi",
+   "exemple": "Retraité : l'abattement de 10 % (part du revenu non imposée) plafonné à 1 000 € par foyer est contesté.",
+   "sources": "Legifiscal, LCP"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "Le CAC 40 finit la semaine en hausse avant Noël",
+   "texte": "8 382,20 points (+0,32 %) jeudi 24 déc., à la clôture de 14h05. Séance écourtée, peu d'échanges.",
+   "repere": "Pour toi",
+   "exemple": "Le CAC 40 réunit 40 grandes sociétés cotées à Paris. Il a gagné 2,79 % sur une semaine de 4 séances.",
+   "sources": "Boursorama (AFP), Moneyvox"
+  },
+  {
+   "surtitre": "Commerce mondial",
+   "titre": "États-Unis et Chine prolongent leur trêve jusqu'au 10 juillet 2027",
+   "texte": "Annonce du 23 déc., selon le secrétaire au Trésor américain Scott Bessent.",
+   "repere": "Pour toi",
+   "exemple": "Une trêve commerciale est une pause dans la hausse des droits de douane, les taxes sur les produits importés.",
+   "sources": "Boursorama (AFP)"
+  },
+  {
+   "surtitre": "Prix aux États-Unis",
+   "titre": "Les prix américains en hausse de 3,8 % sur un an en novembre",
+   "texte": "Indice PCE, suivi par la Fed (banque centrale américaine). Hors alimentation et énergie : +3,4 %, au plus haut depuis trois ans.",
+   "repere": "Pour toi",
+   "exemple": "La Fed décide de ses taux le 27 janv. Ses taux pèsent sur les taux d'intérêt dans le monde et sur les marchés.",
+   "sources": "BEA, AFP"
+  },
+  {
+   "surtitre": "Entreprise",
+   "titre": "Michelin signe un accord pour racheter l'allemand Impreg",
+   "texte": "Impreg fabrique des gaines pour réparer les canalisations d'eau sans creuser. Environ 90 M€ de ventes en 2025.",
+   "repere": "Pour toi",
+   "exemple": "Accord signé, opération non finalisée : autorisations à obtenir, fin attendue au 1er semestre 2027. Prix non publié.",
+   "sources": "Michelin, Zonebourse"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "28 déc. : Dernier prélèvement du solde d'impôt (si > 300 €)",
+    "31 déc. : Chèque énergie : dernier jour, site fermé à midi",
+    "27 janv. : Prochaine décision de la Fed sur ses taux"
+   ]
+  }
+ ]
+}

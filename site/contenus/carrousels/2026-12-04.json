@@ -1,0 +1,54 @@
+{
+ "titre": "Crédit, Bourse, puces : ce qui a bougé",
+ "images": [
+  {
+   "surtitre": "Ton budget",
+   "titre": "Crédit immobilier : le taux moyen sur 20 ans monte encore en décembre",
+   "texte": "Selon le courtier Pretto, hors assurance : 3,59 % sur 15 ans, 3,91 % sur 25 ans. Sur 20 ans : +0,04 point en un mois.",
+   "repere": "Pour toi",
+   "exemple": "Pour 240 000 € sur 25 ans, il faut 3 585 € net par mois (mensualité de 35 % au plus du revenu, Pretto). 189 € de plus qu'en janvier.",
+   "sources": "Pretto, Moneyvox"
+  },
+  {
+   "surtitre": "Marchés",
+   "titre": "Le CAC 40 finit stable jeudi, à 8 365,59 points",
+   "texte": "L'indice des 40 grandes sociétés de la Bourse de Paris gagne 0,08 % à la clôture du 3 déc., après +1,72 % la veille.",
+   "repere": "Pour toi",
+   "exemple": "Sur deux jours : environ +1,8 %. Un fonds qui copie le CAC 40 a suivi à peu près le même mouvement.",
+   "sources": "Boursorama (AFP), Moneyvox"
+  },
+  {
+   "surtitre": "Marchés",
+   "titre": "Wall Street, la Bourse de New York, finit partagée jeudi",
+   "texte": "Clôture du 3 déc., 22 h à Paris. Nasdaq, riche en technologie : +0,34 %. S&P 500 : +0,06 %. Dow Jones : -0,20 %.",
+   "repere": "Pour toi",
+   "exemple": "Le S&P 500 suit 500 grandes sociétés américaines, le Dow Jones en suit 30. Le S&P 500 finit à 7 405,98 points.",
+   "sources": "Boursorama (AFP), ABC Bourse"
+  },
+  {
+   "surtitre": "Marchés",
+   "titre": "STMicroelectronics, plus forte hausse du CAC 40 jeudi",
+   "texte": "Le fabricant de puces finit à 41,23 €. Il a signé un accord pour racheter PICadvanced, spécialiste des composants optiques.",
+   "repere": "Pour toi",
+   "exemple": "Rachat en projet : finalisation attendue d'ici fin 2026, montant non communiqué. Une annonce peut faire bouger une action.",
+   "sources": "STMicroelectronics, Boursorama (AFP)"
+  },
+  {
+   "surtitre": "Marchés",
+   "titre": "Nvidia recule le jour de l'audition de son patron au Sénat américain",
+   "texte": "L'action perd environ 0,8 % jeudi à New York. Son patron, Jensen Huang, était entendu pour la première fois en public.",
+   "repere": "Pour toi",
+   "exemple": "Nvidia fabrique des puces pour l'intelligence artificielle. Elle fait partie du S&P 500 et du Nasdaq.",
+   "sources": "Boursorama (AFP), DH (Belga)"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "11 déc. : Inflation définitive de novembre (Insee)",
+    "17 déc. : Fin du délai de vote du budget 2027 (Public Sénat)",
+    "31 déc. : Plan retraite (PER) : versements déductibles 2026"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "titre": "152,45 € annoncés : qui les reçoit ?",
+ "images": [
+  {
+   "surtitre": "Qui",
+   "titre": "RSA, ASS ou AER en novembre ou décembre 2026",
+   "texte": "Environ 2,3 millions de foyers. ASS : allocation de solidarité spécifique. AER : allocation équivalent retraite.",
+   "repere": "Exemple",
+   "exemple": "Tu touches l'ASS en novembre 2026 : la prime annoncée te serait versée sans démarche.",
+   "sources": "service-public.fr, info.gouv.fr"
+  },
+  {
+   "surtitre": "Combien",
+   "titre": "152,45 € : le montant annoncé pour une personne seule au RSA",
+   "texte": "C'est aussi le montant de l'ASS et de l'AER, quelle que soit la taille du foyer. Soit l'équivalent de 1 000 francs.",
+   "repere": "Exemple",
+   "exemple": "Tu vis seul, sans enfant, au RSA : 152,45 €. À l'ASS, en couple avec 2 enfants : 152,45 € aussi.",
+   "sources": "service-public.fr, info.gouv.fr"
+  },
+  {
+   "surtitre": "Couple et enfants",
+   "titre": "Au RSA, le montant dépend de la taille du foyer",
+   "texte": "Couple sans enfant ou seul avec 1 enfant : 228,68 €. +45,74 € pour le 2e enfant, +60,98 € par enfant dès le 3e.",
+   "repere": "Exemple",
+   "exemple": "Couple au RSA avec 2 enfants : 320,15 €. Personne seule avec 3 enfants : 335,39 €.",
+   "sources": "service-public.fr, info.gouv.fr"
+  },
+  {
+   "surtitre": "Quand",
+   "titre": "Versement annoncé à partir du mardi 15 déc.",
+   "texte": "Si ton droit commence en décembre, la prime arrive en janvier 2027. Le décret n'est pas encore paru à ce jour.",
+   "repere": "Exemple",
+   "exemple": "En 2025, le décret est paru au Journal officiel le 14 déc. Le versement a commencé le 16 déc.",
+   "sources": "service-public.fr, info.gouv.fr, Légifrance"
+  },
+  {
+   "surtitre": "Les règles",
+   "titre": "Aucun impôt sur la prime, aucune démarche à faire",
+   "texte": "La Caf ou la MSA (caisse agricole) la versent pour le RSA. France Travail la verse pour l'ASS et l'AER.",
+   "repere": "Exemple",
+   "exemple": "Seuls le RSA, l'ASS et l'AER y ouvrent droit. AAH (handicap) ou Aspa (minimum vieillesse) seules : pas de prime.",
+   "sources": "service-public.fr, info.gouv.fr"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "RSA : 152,45 € seul, 228,68 € en couple",
+    "Droit en nov. : versement annoncé le 15 déc.",
+    "Sans démarche, une par foyer, non imposable"
+   ]
+  }
+ ]
+}

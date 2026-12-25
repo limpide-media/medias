@@ -1,0 +1,54 @@
+{
+ "titre": "Livret A : 160 € d'intérêts le 31 déc. sur 10 000 €",
+ "images": [
+  {
+   "surtitre": "Quinzaines",
+   "titre": "Tes intérêts se calculent par quinzaine",
+   "texte": "Du er au 15, puis du 16 à la fin du mois : 24 par an. Seules les quinzaines entières rapportent.",
+   "repere": "Exemple",
+   "exemple": "10 000 € à 1,7 % : environ 7,08 € par quinzaine. Un dépôt le 10 compte à partir du 16.",
+   "sources": "Service-public, La Finance pour tous"
+  },
+  {
+   "surtitre": "3 taux en 2026",
+   "titre": "Trois taux se sont suivis en 2026",
+   "texte": "1,7 % en janvier, 1,5 % de février à juillet, puis 1,7 % depuis le 1er août, fixé jusqu'au 31 janv. 2027.",
+   "repere": "Exemple",
+   "exemple": "10 000 € laissés toute l'année, sans versement ni retrait : 14,17 + 75 + 70,83 = 160 €.",
+   "sources": "Banque de France, Service-public, calcul Limpide"
+  },
+  {
+   "surtitre": "Le 31 déc",
+   "titre": "Les intérêts s'ajoutent au livret, sans impôt",
+   "texte": "Le 31 déc. ils rejoignent ton capital. 0 € d'impôt et 0 € de prélèvements sociaux. En 2027, ils rapportent à leur tour.",
+   "repere": "Exemple",
+   "exemple": "10 000 € toute l'année 2026 : 10 160 € sur le livret au 1er janv. 2027.",
+   "sources": "Service-public, La Finance pour tous"
+  },
+  {
+   "surtitre": "Retrait en décembre",
+   "titre": "Un retrait avant le 31 déc. réduit les intérêts",
+   "texte": "Retrait du 16 au 31 : la somme ne compte que jusqu'au 15. Retrait du 1er au 15 : elle s'arrête fin novembre.",
+   "repere": "Exemple",
+   "exemple": "10 000 € retirés le 20 déc. : 7,08 € en moins. Retirés le 10 déc. : 14,17 € en moins.",
+   "sources": "Service-public, calcul Limpide"
+  },
+  {
+   "surtitre": "Et le LEP",
+   "titre": "Sur un LEP, 10 000 € ont rapporté environ 252 €",
+   "texte": "Livret d'épargne populaire : 2,7 % en janvier, puis 2,5 % depuis le 1er février. Dépôts plafonnés à 10 000 €.",
+   "repere": "Exemple",
+   "exemple": "251,67 € en 2026. Sous conditions de revenus: plafond 2026 de 23 028 € de revenu fiscal de référence (1 part, métropole).",
+   "sources": "Banque de France, La Finance pour tous, calcul Limpide"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "Livret A, 10 000 € en 2026 : 160 €",
+    "Retrait du 16 au 31 : une quinzaine perdue",
+    "Taux du 1er févr. 2027 : pas encore décidé"
+   ]
+  }
+ ]
+}

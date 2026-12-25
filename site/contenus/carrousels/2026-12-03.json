@@ -1,0 +1,54 @@
+{
+ "titre": "Ton avis d'impôt : 3 lignes et un seuil à 23 028 €",
+ "images": [
+  {
+   "surtitre": "L'avis",
+   "titre": "Ton avis 2026 porte sur tes revenus 2025",
+   "texte": "Mis en ligne fin juillet 2026 pour la plupart des foyers. Il est dans ton espace impots.gouv, rubrique « Documents ».",
+   "repere": "Exemple",
+   "exemple": "Avis 2026 = revenus 2025. L'avis 2025, lui, porte sur tes revenus 2024.",
+   "sources": "impots.gouv.fr, service-public.fr"
+  },
+  {
+   "surtitre": "Ligne 1 : le RFR",
+   "titre": "Le revenu fiscal de référence (RFR) ouvre ou ferme des droits",
+   "texte": "Il est calculé pour tout le foyer : revenu net imposable, plus certains revenus exonérés. Il figure en page 1 de ton avis.",
+   "repere": "Exemple",
+   "exemple": "Personne seule, RFR de 21 500 € (fictif) : 1 528 € sous le plafond de 23 028 € du Livret d'épargne populaire (LEP), 1 part.",
+   "sources": "service-public.fr, impots.gouv.fr"
+  },
+  {
+   "surtitre": "Le RFR et le LEP",
+   "titre": "Plafond du LEP en 2026, en métropole : 23 028 € de RFR pour 1 part",
+   "texte": "LEP : Livret d'épargne populaire. En métropole, 35 326 € pour 2 parts. La banque regarde l'avis 2025 ou 2026, selon la date.",
+   "repere": "Exemple",
+   "exemple": "Couple pacsé, 2 parts : plafond de 35 326 € de RFR. Le nombre de parts est écrit sur ton avis.",
+   "sources": "service-public.fr, La Finance pour tous"
+  },
+  {
+   "surtitre": "Ligne 2 : ton taux",
+   "titre": "Ton taux de prélèvement à la source vaut de sept. 2026 à août 2027",
+   "texte": "Recalculé d'après ta déclaration du printemps 2026, sauf si tu le modifies. À lire dans ton espace impots.gouv et sur ta paie.",
+   "repere": "Exemple",
+   "exemple": "Taux de 4,5 % (fictif) sur 2 500 € de salaire net imposable : 112,50 € retenus chaque mois.",
+   "sources": "impots.gouv.fr"
+  },
+  {
+   "surtitre": "Ligne 3 : le solde",
+   "titre": "Plus de 300 € à payer : 4 prélèvements, le dernier le 28 déc.",
+   "texte": "Avis reçu l'été : jusqu'à 300 €, 1 prélèvement le 25 sept. Erreur ? Réclamation jusqu'au 31 déc. 2028, en règle générale.",
+   "repere": "Exemple",
+   "exemple": "Solde de 1 200 € (fictif) : 4 prélèvements de 300 €, les 25 sept., 26 oct., 25 nov. et 28 déc.",
+   "sources": "impots.gouv.fr, service-public.fr"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "RFR en page 1. Plafond LEP 1 part : 23 028 €",
+    "Taux de sept. 2026 : appliqué jusqu'en août 2027",
+    "Solde > 300 € : dernier prélèvement le 28 déc."
+   ]
+  }
+ ]
+}

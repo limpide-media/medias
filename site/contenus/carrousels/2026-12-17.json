@@ -1,0 +1,54 @@
+{
+ "titre": "PER : verser d'ici le 31 déc., ça change quoi ?",
+ "images": [
+  {
+   "surtitre": "La date",
+   "titre": "Ton versement doit être enregistré en 2026",
+   "texte": "Enregistré par l'assureur ou le gestionnaire, il se déduit de tes revenus 2026. La date de ton ordre de virement ne suffit pas.",
+   "repere": "Exemple",
+   "exemple": "1 000 € enregistrés le 4 janv. 2027 : la déduction porte sur tes revenus 2027, déclarés en 2028.",
+   "sources": "Service-public.gouv.fr, Tout sur mes finances"
+  },
+  {
+   "surtitre": "Le délai",
+   "titre": "Du 25 au 27 déc. les virements standards s'arrêtent",
+   "texte": "Ils reprennent lun. 28 déc. Certains établissements ferment les versements PER avant le 31: vérifie la date du tien.",
+   "repere": "Exemple",
+   "exemple": "Un virement standard (non instantané) ordonné ven. 25 déc. part au plus tôt lun. 28. Il reste alors 4 jours.",
+   "sources": "BCE, LaBanque.org, Tout sur mes finances"
+  },
+  {
+   "surtitre": "Le plafond",
+   "titre": "Salarié : tu peux déduire au moins 4 710 € en 2026, en principe",
+   "texte": "C'est 10 % de tes revenus d'activité 2025 nets de frais, 37 680 € au plus. Montant exact sur ton avis d'impôt 2026.",
+   "repere": "Exemple",
+   "exemple": "30 000 € nets de frais : 10 % font 3 000 €, le minimum s'applique. Une épargne retraite d'entreprise peut le réduire.",
+   "sources": "Service-public.gouv.fr, impots.gouv.fr"
+  },
+  {
+   "surtitre": "L'impôt en moins",
+   "titre": "1 000 € déduits à 30 % : environ 300 € d'impôt en moins",
+   "texte": "30 % est ici le taux de ta tranche la plus haute. À 41 % : environ 410 €. Si tu n'es pas imposable : 0 €.",
+   "repere": "Exemple",
+   "exemple": "Personne seule, 40 000 € de revenu imposable : environ 300 € en moins à partir de l'été 2027, selon ta situation.",
+   "sources": "Service-public.gouv.fr, calcul Limpide"
+  },
+  {
+   "surtitre": "La contrepartie",
+   "titre": "L'argent est bloqué, puis imposé à la sortie",
+   "texte": "Bloqué jusqu'à la retraite, sauf exceptions. En capital, les versements déduits sont imposés, et les gains à 31,4 % en 2026.",
+   "repere": "Exemple",
+   "exemple": "1 000 € déduits, puis retirés en une fois (en capital) : environ 300 € d'impôt si ta tranche est alors à 30 %, hors gains.",
+   "sources": "Service-public.gouv.fr, calcul Limpide"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "31 déc. : versement enregistré, déduit des revenus de 2026",
+    "4 710 € : plafond minimum en 2026, en principe, pour un salarié",
+    "300 € d'impôt en moins pour 1 000 €, tranche à 30 %. La sortie est imposée"
+   ]
+  }
+ ]
+}

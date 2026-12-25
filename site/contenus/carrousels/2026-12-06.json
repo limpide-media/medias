@@ -1,0 +1,54 @@
+{
+ "titre": "Crédit renouvelable : 819 € d'intérêts sur 3 000 €",
+ "images": [
+  {
+   "surtitre": "Le principe",
+   "titre": "Une réserve d'argent qui se reconstitue",
+   "texte": "Tu puises dans la réserve, souvent avec une carte. Les intérêts portent sur la somme utilisée. Le taux peut être variable.",
+   "repere": "Exemple",
+   "exemple": "Réserve de 3 000 €, tu utilises 1 000 € : il reste 2 000 € disponibles. Le contrat dure 1 an, reconduit chaque année.",
+   "sources": "INC, justice.fr"
+  },
+  {
+   "surtitre": "Le taux",
+   "titre": "17,7 % : le taux moyen des crédits de 3 000 € ou moins",
+   "texte": "Taux moyen de tous les crédits de 3 000 € ou moins, frais et assurance obligatoires compris. Au-delà de 6 000 € : 6,42 %.",
+   "repere": "Exemple",
+   "exemple": "Plafond légal (taux d'usure) depuis le 1er oct. 2026 : 23,6 % jusqu'à 3 000 €. Aucun prêteur ne peut le dépasser.",
+   "sources": "Banque de France (taux du 3e trim. 2026)"
+  },
+  {
+   "surtitre": "L'exemple",
+   "titre": "3 000 € remboursés en 36 mois : 3 819 € au total",
+   "texte": "Exemple simplifié : taux fixe 17,7 %, 36 mensualités égales de 106 €, sans nouvelle utilisation de la réserve.",
+   "repere": "Exemple",
+   "exemple": "Remboursés en 12 mois : environ 273 € d'intérêts. Au plafond de 23,6 % sur 36 mois : environ 1 090 €.",
+   "sources": "Banque de France, calcul Limpide"
+  },
+  {
+   "surtitre": "La durée",
+   "titre": "Une durée de remboursement limitée par la loi",
+   "texte": "Le Code de la consommation prévoit 36 mois maximum jusqu'à 3 000 €, 60 mois au-delà. Mensualité d'au moins 15 €.",
+   "repere": "Exemple",
+   "exemple": "Tu peux rembourser plus tôt, sans frais. Tu as aussi 14 jours calendaires pour te rétracter.",
+   "sources": "INC, justice.fr, La Finance pour tous"
+  },
+  {
+   "surtitre": "En magasin",
+   "titre": "Achat de plus de 1 000 € : un prêt classique doit être proposé",
+   "texte": "En magasin ou en ligne, le prêteur doit aussi te proposer un crédit amortissable : un prêt remboursé sur une durée fixée.",
+   "repere": "Exemple",
+   "exemple": "Achat de plus de 1 000 € payé à crédit en caisse. Un prêt classique doit t'être proposé à côté du renouvelable.",
+   "sources": "INC, justice.fr"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "3 000 € ou moins : taux moyen 17,7 %, plafond 23,6 %",
+    "3 000 € ou moins : 36 mois au plus ; au-delà : 60 mois",
+    "Remboursement anticipé : sans frais"
+   ]
+  }
+ ]
+}

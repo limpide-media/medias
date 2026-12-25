@@ -1,0 +1,54 @@
+{
+ "titre": "La Fed remonte ses taux, les Bourses reculent",
+ "images": [
+  {
+   "surtitre": "Budget 2027",
+   "titre": "Budget 2027 : voté au Sénat, un 49.3 attendu à l'Assemblée",
+   "texte": "Vote du Sénat en 1re lecture le 9 déc. : 188 voix contre 123. Le 49.3 fait adopter un texte sans vote des députés.",
+   "repere": "Pour toi",
+   "exemple": "En projet : l'abattement de 10 % des retraités plafonné à 1 000 €, contre 4 439 € aujourd'hui. Rien n'est définitif.",
+   "sources": "Public Sénat, LCP, Legifiscal"
+  },
+  {
+   "surtitre": "Fed",
+   "titre": "La Fed remonte son taux directeur de 0,25 point",
+   "texte": "Le 9 déc., la banque centrale américaine le porte à 4 à 4,25 %, vote unanime. Ce taux guide le coût du crédit aux États-Unis.",
+   "repere": "Pour toi",
+   "exemple": "Ses membres prévoient 2 hausses en 2027 (projection). En zone euro, c'est la BCE qui décide, le 17 déc.",
+   "sources": "Réserve fédérale (Fed), AFP"
+  },
+  {
+   "surtitre": "Prix aux États-Unis",
+   "titre": "Les prix montent de 3,7 % sur un an aux États-Unis",
+   "texte": "Chiffre de novembre, publié le 10 déc. Hors énergie et alimentation : +2,9 %. L'objectif de la Fed est 2 %.",
+   "repere": "Pour toi",
+   "exemple": "Les prix montent plus vite que l'objectif de 2 %. Les hausses de taux de la Fed visent à les freiner.",
+   "sources": "Bureau of Labor Statistics, AP"
+  },
+  {
+   "surtitre": "Wall Street",
+   "titre": "Le S&P 500 baisse à 7 046,57 points à la clôture du 10 déc.",
+   "texte": "Le S&P 500 suit 500 grandes entreprises américaines. Le Dow Jones perd 3,1 % et le Nasdaq Composite 3 %.",
+   "repere": "Pour toi",
+   "exemple": "Causes citées par l'AP : prix encore en hausse et nouvelles hausses de taux prévues par la Fed.",
+   "sources": "AP, CNN"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "Le CAC 40 recule à 8 260,81 points à la clôture du 10 déc.",
+   "texte": "Le CAC 40 regroupe 40 grandes sociétés cotées à Paris. Il baisse après les annonces de la Fed.",
+   "repere": "Pour toi",
+   "exemple": "Plus forte baisse de l'indice : Capgemini (-3,46 %). La veille, le CAC 40 clôturait à 8 375,78 points.",
+   "sources": "AFP, Zonebourse"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "17 déc. : Décision de la BCE (taux de la zone euro)",
+    "27 janv. : Prochaine décision de la Fed (prévue)",
+    "1er févr. : Livret A : nouveau taux, plafond à fixer"
+   ]
+  }
+ ]
+}

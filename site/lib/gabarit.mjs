@@ -18,7 +18,7 @@ export function gabarit(p) {
     ...(p.donnees ?? []),
   ];
   return `<!doctype html>
-<html lang="fr" data-theme="clair" data-prefixe="${site.prefixe}"${site.compte ? ` data-compte="${site.compte}"` : ""}>
+<html lang="fr" data-theme="clair" data-prefixe="${site.prefixe}"${site.compte ? ` data-service-compte="${site.compte}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

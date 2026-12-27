@@ -61,7 +61,7 @@ export const texteLegal = ({ url, nom, titre, description, note, parties, script
   url, actif: "", ariane, titre, description, scripts,
   corps: `<section class="sec tetp"><div class="cad pile g48"><div class="pile g16">${fil([["/", "Accueil"], ...ariane])}<h1 class="t1b">${T(nom)}</h1><p class="pt">${T(note)}</p>${afaire("À valider par un juriste avant la mise en ligne.")}</div>
 <div class="duo13 debut-grille"><nav aria-label="Sommaire" class="pile sommaire"><h2 class="t4">Dans cette page</h2>${parties.map(([t], i) => `<a href="#partie-${i + 1}">${T(t)}</a>`).join("")}</nav>
-<div class="pile g48">${parties.map(([t, corps, plus = ""], i) => `<section id="partie-${i + 1}" class="pile g16"><h2 class="t3">${T(t)}</h2><div class="corps">${corps.startsWith("<") ? corps : md(corps)}</div>${plus}</section>`).join("\n")}<p class="pt">${T(site.mention)}</p></div></div></div></section>`,
+<div class="pile g48">${parties.map(([t, corps, plus = ""], i) => `<section id="partie-${i + 1}" class="pile g16"><h2 class="t3">${T(t)}</h2><div class="corps">${corps.startsWith("<") ? corps : md(corps).replaceAll('aria-label="Tableau"', `aria-label="Tableau : ${T(t)}"`)}</div>${plus}</section>`).join("\n")}<p class="pt">${T(site.mention)}</p></div></div></div></section>`,
 });
 const valeur = (v, variable) => (v ? echapper(v) : `<span class="afaire">À renseigner : variable ${variable}</span>`);
 const definitions = (lignes) => `<dl class="fiche">${lignes.map(([a, b]) => `<div><dt>${T(a)}</dt><dd>${b}</dd></div>`).join("")}</dl>`;

@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 globalThis.document = { documentElement: { dataset: {} }, querySelector: () => null, querySelectorAll: () => [], addEventListener() {} };
 const { distance, corriger } = await import("../src/assets/js/outillage.js");
 const { semaine, serie, badges } = await import("../src/assets/js/progres.js");
-const { annee, SUPPORTS } = await import("../src/assets/js/portefeuille.js");
+const { avancer, melanger } = await import("../src/assets/js/portefeuille.js");
+const jeu = await import("../contenus/bourse-jeu.mjs");
 const { qr } = await import("../src/assets/js/qr.js");
 
 // Recherche : fautes courantes ramenées au bon mot, mots justes laissés tels quels
@@ -18,8 +19,14 @@ const t = Date.UTC(2027, 0, 13, 12), w = (i) => semaine(t - i * 7 * 864e5);
 assert.equal(serie([w(0), w(1), w(2)], t), 3); assert.equal(serie([w(1), w(2)], t), 2); assert.equal(serie([w(2)], t), 0); assert.equal(serie([], t), 0);
 const b = badges({ lus: { a: 3, b: null }, outils: [], semaines: [] }, [["Test", ["a", "b"]]]); assert.equal(b.find((x) => x.nom === "Rubrique Test").obtenu, true); assert.equal(b.find((x) => x.nom === "Dix notions").obtenu, false);
 
-// Jeu : quatre supports, moyennes proches de l'énoncé, jamais moins de −100 %
-{ const s = SUPPORTS.map(() => 0), n = 60000; for (let i = 0; i < n; i++) annee().forEach((r, k) => { assert.ok(r >= -100 && Number.isFinite(r)); s[k] += r; }); assert.ok(Math.abs(s[0] / n - 2) < 0.1 && Math.abs(s[1] / n - 3.2) < 0.3 && Math.abs(s[2] / n - 6.5) < 0.6, s.map((x) => x / n).join()); }
+// Jeu : dix années complètes, parts de départ à 100 %, cumul du CAC 40 égal à ses clôtures (4 637,06 fin 2015, 8 149,50 fin 2025)
+assert.equal(jeu.supports.reduce((s, x) => s + x[3], 0), 100);
+for (const [nom, , v] of jeu.supports) { assert.equal(v.length, jeu.annees.length, nom); assert.ok(v.every((x) => Number.isFinite(x) && x > -100 && x < 150), nom); }
+assert.ok(jeu.annees.every((a) => jeu.evenements[a]) && jeu.inflation.every(Number.isFinite));
+assert.ok(Math.abs(jeu.supports[1][2].reduce((a, v) => a * (1 + v / 100), 1) - 8149.5 / 4637.06) < 0.002);
+assert.equal(jeu.livretMoyen(2020), 0.52); assert.equal(jeu.livretMoyen(2024), 3);
+for (let i = 0; i < 200; i++) assert.deepEqual(melanger(10).sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+{ const sans = avancer([5000, 5000], [50, 50], [10, -10], false); assert.deepEqual([sans.frais, sans.valeurs.map(Math.round)], [0, [5500, 4500]]); const avec = avancer([10000, 0], [50, 50], [0, 0], true); assert.equal(avec.frais, 25); assert.equal(Math.round(avec.valeurs[0] + avec.valeurs[1]), 9975); }
 
 // Code QR : taille attendue, trois repères de coin, refus d'un texte trop long
 for (const [texte, taille] of [["a", 21], ["https://play.google.com/store/apps/details?id=fr.exemple", 33]]) { const m = qr(texte); assert.equal(m.length, taille); for (const [x, y] of [[3, 3], [taille - 4, 3], [3, taille - 4]]) assert.ok(m[y][x] && m[y][x + 3] && !m[y][x + 2]); }

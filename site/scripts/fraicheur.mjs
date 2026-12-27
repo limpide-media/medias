@@ -11,6 +11,7 @@ import { mois as changements } from "../contenus/changements.mjs";
 import { majCourbes, livretA } from "../contenus/courbes.mjs";
 import { verifie as aide } from "../contenus/aide.mjs";
 import { annee } from "../contenus/calendrier.mjs";
+import { annees as anneesJeu } from "../contenus/bourse-jeu.mjs";
 
 const jour = process.argv[2] ?? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
 const NOMS = ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"];
@@ -33,6 +34,7 @@ const joursDepuis = (d) => Math.round((Date.parse(jour) - Date.parse(d)) / 864e5
 if (joursDepuis(miseAJour) > 45) urgent.push(["Chiffres clés", `mis à jour le ${miseAJour}`, `${joursDepuis(miseAJour)} jours`]);
 if (joursDepuis(alertes[0].jour) > 60) bientot.push(["Alertes arnaques", `dernière alerte le ${alertes[0].jour}`, `${joursDepuis(alertes[0].jour)} jours`]);
 if (annee < a || (annee === a && m === 12)) urgent.push(["Calendrier", `année ${annee}`, "année suivante à préparer"]);
+if (anneesJeu.at(-1) < a - 1) urgent.push(["Portefeuille fictif", `dernière année : ${anneesJeu.at(-1)}`, `variations de ${a - 1} à ajouter`]);
 
 const table = (l) => `| Contenu | État | Écart |\n| --- | --- | --- |\n${l.map((x) => `| ${x.join(" | ")} |`).join("\n")}\n`;
 const texte = `## Fraîcheur des contenus au ${jour}\n\n${urgent.length ? `### À relire maintenant (${urgent.length})\n\n${table(urgent)}` : "Rien à relire aujourd'hui.\n"}\n${bientot.length ? `### Le mois prochain (${bientot.length})\n\n${table(bientot)}` : ""}`;

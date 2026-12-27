@@ -1,0 +1,58 @@
+{
+ "titre": "Bitcoin : 21 millions maximum, comment ça marche ?",
+ "notions": [
+  "cryptomonnaies",
+  "arnaques"
+ ],
+ "images": [
+  {
+   "surtitre": "Définition",
+   "titre": "Un actif numérique, sans banque centrale",
+   "texte": "Décrit en 2008 par une personne ou un groupe se présentant comme Satoshi Nakamoto. Aucune banque centrale ne l'émet.",
+   "repere": "Exemple",
+   "exemple": "Selon l'AMF, pas une monnaie : seul l'euro a cours légal. Son prix peut monter ou baisser fortement. Une perte est possible.",
+   "sources": "Banque de France, AMF"
+  },
+  {
+   "surtitre": "Minage",
+   "titre": "Des « mineurs » valident les échanges, environ toutes les 10 min",
+   "texte": "La blockchain est un registre public partagé. Des ordinateurs, les mineurs, y regroupent les échanges en blocs.",
+   "repere": "Exemple",
+   "exemple": "Chaque bloc validé rapporte des bitcoins neufs. Leur prix peut monter ou baisser fortement. Une perte est possible.",
+   "sources": "Banque de France, La Finance pour tous"
+  },
+  {
+   "surtitre": "Plafond",
+   "titre": "21 millions de bitcoins au maximum, selon le protocole",
+   "texte": "La récompense des mineurs est divisée par deux tous les 210 000 blocs (environ 4 ans). Plafond vers 2140, selon l'AMF.",
+   "repere": "Exemple",
+   "exemple": "3,125 bitcoins par bloc depuis avril 2024 (6,25 avant). Son prix peut monter ou baisser fortement. Une perte est possible.",
+   "sources": "Banque de France, AMF, La Finance pour tous"
+  },
+  {
+   "surtitre": "Prix",
+   "titre": "Son prix peut monter ou baisser fortement en quelques heures",
+   "texte": "Selon l'AMF : environ 56 301 € en nov. 2021, puis 15 421 € le 25 déc. 2022, soit une baisse d'environ 73 %.",
+   "repere": "Exemple",
+   "exemple": "1 000 € placés en nov. 2021 valaient environ 274 € fin déc. 2022, hors frais (calcul Limpide). Une perte est possible.",
+   "sources": "AMF, calcul Limpide"
+  },
+  {
+   "surtitre": "Règles",
+   "titre": "Depuis le 1er juil. 2026, un agrément européen obligatoire",
+   "texte": "Les prestataires doivent avoir le statut de PSCA (prestataire de services sur crypto-actifs, règlement MiCA).",
+   "repere": "Exemple",
+   "exemple": "Au 6 juil. 2026, 31 acteurs autorisés en France (AMF). Pas de garantie des dépôts (FGDR). Une perte est possible.",
+   "sources": "AMF"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "21 millions maximum, vers 2140 selon l'AMF",
+    "-73 % entre nov. 2021 et déc. 2022 (AMF)",
+    "Plus-values : 31,4 % au-delà de 305 € de ventes"
+   ]
+  }
+ ]
+}

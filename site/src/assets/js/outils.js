@@ -1,118 +1,49 @@
-// Outils de calcul de Limpide. Tout se calcule dans le navigateur : rien n'est envoyé ni enregistré.
-(function () {
-  "use strict";
+// Calculateurs : lit les champs, recalcule, met à jour la page et le lien partageable.
+// Les réglages voyagent après le « # » du lien : ils ne sont jamais envoyés au serveur.
+import { un, tous, montrer, copier } from "./outillage.js";
+import { outils } from "./calculs.js";
 
-  var euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
-  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const zone = un("[data-outil]");
+if (zone) {
+  const calcul = outils[zone.dataset.outil], form = un("form", zone), info = un("[data-info]", zone);
+  const champs = [...form.elements].filter((c) => c.name);
+  const nombre = (t) => { const v = String(t).replace(/[\s\u202f\u00a0€%]/g, "").replace(",", "."); return v === "" ? NaN : Number(v); };
+  const UNITES = { e: (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f")}\u00a0€`, p: (n) => `${String(n).replace(".", ",")}\u00a0%`, a: (n) => `${n}\u00a0${n > 1 ? "ans" : "an"}`, "": String };
+  const depart = {}; for (const c of champs) if (c.type === "radio" ? c.checked : true) depart[c.name] = c.type === "checkbox" ? c.checked : c.value;
 
-  // Accepte « 2 100,50 », « 2100.5 » ou « 2 100 € ».
-  function nombre(champ) {
-    if (!champ) return NaN;
-    var brut = String(champ.value).replace(/[\s  €%]/g, "").replace(",", ".");
-    if (brut === "") return NaN;
-    var n = Number(brut);
-    return Number.isFinite(n) ? n : NaN;
-  }
-  function ecrire(racine, nom, texte) {
-    var cible = racine.querySelector('[data-sortie="' + nom + '"]');
-    if (cible) cible.textContent = texte;
-  }
-  function message(racine, texte) {
-    var zone = racine.querySelector("[data-message]");
-    if (!zone) return;
-    zone.textContent = texte || "";
-    zone.hidden = !texte;
-  }
-
-  // Règle 50-30-20
-  function budget(racine) {
-    var revenu = nombre(racine.querySelector("#revenu"));
-    if (!(revenu > 0)) {
-      ["besoins", "envies", "epargne"].forEach(function (n) { ecrire(racine, n, "—"); });
-      message(racine, Number.isNaN(revenu) ? "" : "Indique un revenu supérieur à zéro.");
-      return;
+  const lire = () => {
+    const x = {}, brut = {};
+    for (const c of champs) {
+      if (c.type === "radio") { if (c.checked) x[c.name] = brut[c.name] = c.value; }
+      else if (c.type === "checkbox") { x[c.name] = c.checked; brut[c.name] = c.checked ? "1" : "0"; }
+      else if (c.tagName === "SELECT") { const o = c.selectedOptions[0]; x[c.name] = Number(o.dataset.taux ?? o.value); brut[c.name] = c.value; }
+      else { x[c.name] = c.type === "range" ? Number(c.value) : nombre(c.value); brut[c.name] = Number.isFinite(x[c.name]) ? String(x[c.name]) : ""; }
     }
-    message(racine, "");
-    ecrire(racine, "besoins", euros.format(revenu * 0.5));
-    ecrire(racine, "envies", euros.format(revenu * 0.3));
-    ecrire(racine, "epargne", euros.format(revenu * 0.2));
-  }
+    return [x, brut];
+  };
+  const majCurseurs = () => tous("[data-valeur]", form).forEach((o) => { o.textContent = UNITES[o.dataset.valeur](Number(un(`#${o.htmlFor}`, form).value)); });
+  const afficher = () => {
+    const [x] = lire(); majCurseurs();
+    let faux = false;
+    tous("[data-nombre]", form).forEach((c) => { const ko = c.value.trim() !== "" && !(nombre(c.value) > -100); c.setAttribute("aria-invalid", ko); faux ||= ko; });
+    info.textContent = "Un des montants n’est pas un nombre : la valeur de départ est utilisée."; montrer(info, faux);
+    const r = calcul(x);
+    for (const [k, v] of Object.entries(r.texte)) { const e = un(`[data-t="${k}"]`, zone); if (e && e.textContent !== v) e.textContent = v; }
+    for (const [k, v] of Object.entries(r.html ?? {})) { const e = un(`[data-h="${k}"]`, zone); if (e) e.innerHTML = v; } // SVG et lignes produits par calculs.js, à partir de nombres
+  };
+  const remplir = (valeurs) => { for (const c of champs) { if (!(c.name in valeurs)) continue; const v = valeurs[c.name]; if (c.type === "radio") c.checked = c.value === v; else if (c.type === "checkbox") c.checked = v === true || v === "1"; else c.value = c.type === "text" ? String(v).replace(".", ",") : v; } };
 
-  // Capacité d'emprunt : charges de crédit plafonnées à 35 % des revenus nets avant impôt, assurance comprise.
-  function emprunt(racine) {
-    var revenus = nombre(racine.querySelector("#revenus"));
-    var encours = nombre(racine.querySelector("#encours"));
-    var duree = Number(racine.querySelector("#duree").value);
-    var taux = nombre(racine.querySelector("#taux"));
-    var assurance = nombre(racine.querySelector("#assurance"));
-    if (Number.isNaN(encours)) encours = 0;
-    if (Number.isNaN(assurance)) assurance = 0;
+  // Réglages reçus par un lien : seules les valeurs simples et connues sont acceptées.
+  const recu = Object.fromEntries([...new URLSearchParams(location.hash.slice(1))].filter(([k, v]) => champs.some((c) => c.name === k) && /^[\w.,-]{1,14}$/.test(v)));
+  if (Object.keys(recu).length) { remplir(recu); const d = un("details.avances", form); if (d && tous("[name]", d).some((c) => c.name in recu && nombre(recu[c.name]) !== nombre(depart[c.name]))) d.open = true; }
 
-    ["mensualite", "capital", "interets"].forEach(function (n) { ecrire(racine, n, "—"); });
-    if (!(revenus > 0)) { message(racine, Number.isNaN(revenus) ? "" : "Indique des revenus supérieurs à zéro."); return; }
-    if (encours < 0 || assurance < 0 || assurance > 2) { message(racine, "Vérifie les mensualités en cours et le taux d’assurance."); return; }
-
-    var mensualite = revenus * 0.35 - encours;
-    if (mensualite <= 0) {
-      message(racine, "Avec ces crédits en cours, la règle des 35 % est déjà atteinte.");
-      return;
-    }
-    ecrire(racine, "mensualite", euros.format(mensualite));
-    if (Number.isNaN(taux) || taux < 0 || taux > 20) { message(racine, "Indique le taux du crédit pour estimer le montant."); return; }
-
-    var n = duree * 12;
-    var t = taux / 100 / 12;
-    var a = assurance / 100 / 12;
-    var facteur = t > 0 ? t / (1 - Math.pow(1 + t, -n)) : 1 / n;
-    var capital = mensualite / (facteur + a);
-    var interets = capital * facteur * n - capital;
-    message(racine, "");
-    ecrire(racine, "capital", euros.format(capital));
-    ecrire(racine, "interets", euros.format(interets));
-  }
-
-  // Âge légal et trimestres requis, régime général, retraites prenant effet à partir du 1er septembre 2026.
-  function regles(annee, mois) {
-    if (annee === 1963 || annee === 1964 || (annee === 1965 && mois <= 3)) return { ans: 62, mois: 9, trimestres: 170 };
-    if (annee === 1965) return { ans: 63, mois: 0, trimestres: 171 };
-    if (annee === 1966) return { ans: 63, mois: 3, trimestres: 172 };
-    if (annee === 1967) return { ans: 63, mois: 6, trimestres: 172 };
-    if (annee === 1968) return { ans: 63, mois: 9, trimestres: 172 };
-    return { ans: 64, mois: 0, trimestres: 172 };
-  }
-  function moisAtteint(annee, mois, ans, plusMois) {
-    var total = (annee + ans) * 12 + (mois - 1) + plusMois;
-    return MOIS[total % 12] + " " + Math.floor(total / 12);
-  }
-  function retraite(racine) {
-    var mois = Number(racine.querySelector("#mois-naissance").value);
-    var annee = nombre(racine.querySelector("#annee-naissance"));
-    ["age", "date-age", "trimestres", "date-plein"].forEach(function (n) { ecrire(racine, n, "—"); });
-    if (Number.isNaN(annee) || !mois) { message(racine, ""); return; }
-    var anneeMax = new Date().getFullYear() - 14;
-    if (annee < 1963) { message(racine, "Pour une naissance avant 1963, consulte les règles de ta génération sur service-public.fr."); return; }
-    if (annee > anneeMax || annee % 1 !== 0) { message(racine, "Indique une année de naissance entre 1963 et " + anneeMax + "."); return; }
-    var r = regles(annee, mois);
-    message(racine, "");
-    ecrire(racine, "age", r.ans + " ans" + (r.mois ? " et " + r.mois + " mois" : ""));
-    ecrire(racine, "date-age", "Âge atteint en " + moisAtteint(annee, mois, r.ans, r.mois) + ".");
-    ecrire(racine, "trimestres", r.trimestres + " trimestres");
-    ecrire(racine, "date-plein", "Taux plein automatique à 67 ans, en " + moisAtteint(annee, mois, 67, 0) + ".");
-  }
-
-  var calculs = { budget: budget, emprunt: emprunt, retraite: retraite };
-
-  document.addEventListener("DOMContentLoaded", function () {
-    var blocs = document.querySelectorAll("[data-outil]");
-    Array.prototype.forEach.call(blocs, function (racine) {
-      var calcul = calculs[racine.getAttribute("data-outil")];
-      var formulaire = racine.querySelector("form");
-      if (!calcul || !formulaire) return;
-      racine.querySelectorAll("[data-sans-script]").forEach(function (e) { e.hidden = true; });
-      formulaire.addEventListener("input", function () { calcul(racine); });
-      formulaire.addEventListener("change", function () { calcul(racine); });
-      formulaire.addEventListener("submit", function (e) { e.preventDefault(); calcul(racine); });
-      calcul(racine);
-    });
+  form.addEventListener("input", afficher); form.addEventListener("change", afficher); form.addEventListener("submit", (e) => e.preventDefault());
+  montrer(un("[data-boutons]", zone)); afficher();
+  un("[data-remise]", zone).addEventListener("click", () => { remplir(depart); history.replaceState(null, "", location.pathname); afficher(); });
+  const bLien = un("[data-lien]", zone);
+  bLien.addEventListener("click", async () => {
+    const [, brut] = lire(), p = new URLSearchParams(Object.entries(brut).filter(([, v]) => v !== ""));
+    const lien = `${location.origin}${location.pathname}#${p}`; history.replaceState(null, "", `#${p}`);
+    const ok = await copier(lien); bLien.textContent = ok ? "Lien copié" : "Lien prêt dans la barre d’adresse"; setTimeout(() => (bLien.textContent = "Copier le lien du calcul"), 2400);
   });
-})();
+}

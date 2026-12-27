@@ -1,0 +1,54 @@
+{
+ "titre": "Livret A : environ 80 € d'intérêts sur 5 000 € en 2026",
+ "images": [
+  {
+   "surtitre": "Les quinzaines",
+   "titre": "24 quinzaines par an : seules les entières comptent",
+   "texte": "Une quinzaine va du 1er au 15, ou du 16 à la fin du mois. L'argent ne rapporte que sur des quinzaines complètes.",
+   "repere": "Exemple",
+   "exemple": "5 000 € à 1,7 % : environ 3,54 € d'intérêts par quinzaine.",
+   "sources": "Service-public.gouv.fr, La Finance pour tous"
+  },
+  {
+   "surtitre": "Trois taux en 2026",
+   "titre": "Trois taux en 2026, soit 1,6 % en moyenne sur l'année",
+   "texte": "1,7 % en janvier, 1,5 % de février à juillet, puis 1,7 % depuis le 1er août, jusqu'au 31 janv. 2027.",
+   "repere": "Exemple",
+   "exemple": "Pour 5 000 € restés sur le livret toute l'année 2026, sans versement ni retrait : 7,08 + 37,50 + 35,42 = 80 €.",
+   "sources": "Service-public.gouv.fr, Moneyvox, calcul Limpide"
+  },
+  {
+   "surtitre": "Dates de valeur",
+   "titre": "Un dépôt fait jusqu'au 15 rapporte dès le 16 du mois",
+   "texte": "Fait à partir du 16, il compte dès le 1er du mois suivant. Un retrait fait du 1er au 15 ne rapporte plus rien dès le 1er du mois.",
+   "repere": "Exemple",
+   "exemple": "1 000 € versés le 10 déc., à 1,7 % : environ 0,71 € pour 2026. Versés le 16 déc. : 0 € pour 2026.",
+   "sources": "Service-public.gouv.fr, La Finance pour tous"
+  },
+  {
+   "surtitre": "Le 31 décembre",
+   "titre": "Le 31 déc. les intérêts sont ajoutés au capital",
+   "texte": "Ils sont sans impôt ni prélèvements sociaux. En 2027, ils rapportent à leur tour, même si le solde dépasse le plafond.",
+   "repere": "Exemple",
+   "exemple": "5 000 € restés toute l'année 2026 : environ 5 080 € au 31 déc. Ta banque peut arrondir au centime près.",
+   "sources": "Service-public.gouv.fr, La Finance pour tous"
+  },
+  {
+   "surtitre": "Le plafond",
+   "titre": "Plafond de 22 950 € de versements aujourd'hui : 367,20 € pour 2026",
+   "texte": "Un relèvement est annoncé pour le 1er février 2027. Son montant n'est pas encore fixé. Le taux sera aussi revu ce jour-là.",
+   "repere": "Exemple",
+   "exemple": "22 950 € restés toute l'année 2026, sans versement ni retrait : 367,20 €. Avec 1 000 € : 16 €.",
+   "sources": "Service-public.gouv.fr, Moneyvox, calcul Limpide"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "5 000 € en 2026 = 80 € d'intérêts le 31 déc.",
+    "Dépôt jusqu'au 15 : intérêts dès le 16",
+    "Intérêts sans impôt, ajoutés au capital"
+   ]
+  }
+ ]
+}

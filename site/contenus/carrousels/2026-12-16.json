@@ -1,0 +1,57 @@
+{
+ "titre": "Impôt, chèque énergie, loyer : ce qui bouge",
+ "notions": [
+  "changements-2027"
+ ],
+ "images": [
+  {
+   "surtitre": "Impôt (en projet)",
+   "titre": "Impôt 2027 : des seuils relevés, en projet",
+   "texte": "Chaque tranche de revenu a son taux. Le texte du gouvernement du 11 déc. prévoit de relever leurs seuils. Rien n'est définitif.",
+   "repere": "Pour toi",
+   "exemple": "Célibataire, seul revenu 2026 : 30 000 € de salaire net imposable. Selon ce texte, l'impôt passerait de 1 564 € à 1 505 €.",
+   "sources": "Legifiscal, Tout sur mes finances, calcul Limpide"
+  },
+  {
+   "surtitre": "Énergie",
+   "titre": "Chèque énergie 2026 : dernier jour pour le demander",
+   "texte": "Cette aide va de 48 à 277 €. Un foyer éligible qui n'a rien reçu peut la demander en ligne ou par courrier.",
+   "repere": "Pour toi",
+   "exemple": "Revenu fiscal de référence 2024 (avis d'impôt reçu en 2025) : moins de 11 000 € seul, 23 100 € en couple avec 2 enfants.",
+   "sources": "service-public.gouv.fr, economie.gouv.fr"
+  },
+  {
+   "surtitre": "Logement",
+   "titre": "Loyer impayé : nouveau seuil au 1er janv. 2027",
+   "texte": "Avec une aide au logement, l'impayé sera reconnu dès 450 € de dette, charges comprises. Autre cas : 3 mois de défaut de paiement.",
+   "repere": "Pour toi",
+   "exemple": "Loyer avec charges 600 €, APL (aide au logement) 200 € : seuil de 800 €, puis 450 € en janvier. Aide en principe maintenue.",
+   "sources": "service-public.gouv.fr, Anil, Moneyvox"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "CAC 40 : quatrième baisse d'affilée",
+   "texte": "L'indice de 40 grandes entreprises cotées à Paris a fini à 8 124,02 points mar. 15 déc. Le luxe et TotalEnergies ont reculé.",
+   "repere": "Pour toi",
+   "exemple": "1 000 € suivant exactement l'indice valaient environ 989 € après cette séance, hors frais.",
+   "sources": "Boursorama, BFM Bourse, calcul Limpide"
+  },
+  {
+   "surtitre": "Bourse de New York",
+   "titre": "Le Dow Jones passe en baisse depuis le 1er janv.",
+   "texte": "Cet indice de grandes entreprises américaines a perdu 1,62 % mar. 15 déc. Le Nasdaq (indice technologique) perd 0,6 % en 2026.",
+   "repere": "Pour toi",
+   "exemple": "1 000 $ suivant exactement le Dow Jones depuis le 1er janv. valaient environ 993 $ mardi soir, hors dividendes et frais.",
+   "sources": "AP, Boursorama, calcul Limpide"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "17 déc. : Taux : décision de la BCE (banque centrale)",
+    "31 déc. : Fin des demandes de chèque énergie 2026",
+    "1er janv. : Timbre vert (20 g) : 1,67 € au lieu de 1,52 €"
+   ]
+  }
+ ]
+}

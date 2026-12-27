@@ -1,0 +1,54 @@
+{
+ "titre": "2 € par action : comment marche un dividende ?",
+ "images": [
+  {
+   "surtitre": "Définition",
+   "titre": "Une somme versée aux actionnaires",
+   "texte": "Voté en assemblée générale des actionnaires, le plus souvent une fois par an en Europe. Il peut baisser ou être supprimé.",
+   "repere": "Exemple fictif",
+   "exemple": "2 € par action, tu as 10 actions, tu reçois 20 € brut. L'année suivante : 1 € ou 0 € possible.",
+   "sources": "La Finance pour tous, Boursorama"
+  },
+  {
+   "surtitre": "Rendement",
+   "titre": "Rendement = dividende ÷ cours de l'action",
+   "texte": "Il monte quand le cours baisse. Ton gain total dépend aussi de l'évolution du cours, avant impôts et frais.",
+   "repere": "Exemple fictif",
+   "exemple": "2 € sur une action à 50 €, soit 4 %. Si le cours perd 10 % : -30 € sur 10 actions, dividende compris.",
+   "sources": "La Finance pour tous, Boursorama"
+  },
+  {
+   "surtitre": "Détachement",
+   "titre": "En principe, le cours baisse d'environ le montant du dividende",
+   "texte": "Détachement : jour où l'action se négocie sans le dividende. Pour le toucher, il faut l'avoir achetée au plus tard la veille.",
+   "repere": "Exemple fictif",
+   "exemple": "10 actions à 50 €, dividende de 2 €. Après : environ 480 € en actions et 20 € de dividende brut.",
+   "sources": "AMF, La Finance pour tous"
+  },
+  {
+   "surtitre": "Impôt",
+   "titre": "Compte-titres (compte de Bourse classique) : 31,4 % en 2026",
+   "texte": "12,8 % d'impôt et 18,6 % de prélèvements sociaux, sauf option pour le barème de l'impôt. Imposé l'année où tu le reçois.",
+   "repere": "Exemple fictif",
+   "exemple": "100 € de dividende brut, 31,40 € prélevés, il te reste 68,60 €. Les 100 € se déclarent l'année suivante.",
+   "sources": "service-public.fr, Boursorama"
+  },
+  {
+   "surtitre": "ETF",
+   "titre": "ETF distribuant ou capitalisant : dividende versé ou réinvesti",
+   "texte": "Un ETF est un fonds coté qui copie un indice. Le choix dépend de ton objectif : revenu régulier ou capital qui grossit.",
+   "repere": "Exemple fictif",
+   "exemple": "20 € de dividendes. Distribuant : versés sur ton compte. Capitalisant : réinvestis dans le fonds.",
+   "sources": "AMF, extraETF"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "Rendement = dividende ÷ cours de l'action",
+    "Détachement : le cours baisse d'environ autant",
+    "Compte-titres : 31,4 % en 2026, sauf option"
+   ]
+  }
+ ]
+}

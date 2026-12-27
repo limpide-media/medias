@@ -1,0 +1,57 @@
+{
+ "titre": "60 % de certains crédits d'impôt versés mi-janvier",
+ "notions": [
+  "prelevement-a-la-source"
+ ],
+ "images": [
+  {
+   "surtitre": "Le principe",
+   "titre": "Le fisc verse une avance sur certains avantages d'impôt",
+   "texte": "Une réduction ou un crédit d'impôt baisse ton impôt pour certaines dépenses. Mi-janvier 2027, 60 % sont versés d'avance.",
+   "repere": "Exemple",
+   "exemple": "Crédit d'impôt concerné de 2 000 € sur ton dernier avis : 1 200 € versés mi-janvier 2027, selon ta situation.",
+   "sources": "impots.gouv.fr, service-public.fr"
+  },
+  {
+   "surtitre": "Qui est concerné",
+   "titre": "Les principaux avantages ouvrent droit à l'avance",
+   "texte": "Emploi à domicile, garde d'un jeune enfant, dons, cotisations syndicales, Ehpad, investissements locatifs (Pinel...).",
+   "repere": "Exemple",
+   "exemple": "Aide à domicile ou don en 2025 : l'avance de mi-janvier 2027 peut te concerner, selon ta situation.",
+   "sources": "impots.gouv.fr, service-public.fr"
+  },
+  {
+   "surtitre": "La base de calcul",
+   "titre": "L'avance reprend ta déclaration du printemps 2026",
+   "texte": "Elle porte sur tes revenus 2025. Une dépense commencée en 2026 ne donne pas d'avance en janvier 2027.",
+   "repere": "Exemple",
+   "exemple": "Nounou embauchée en mars 2026 : pas d'avance en janvier, le crédit arrive en entier à l'été 2027.",
+   "sources": "impots.gouv.fr, service-public.fr"
+  },
+  {
+   "surtitre": "Un exemple",
+   "titre": "4 000 € d'emploi à domicile en 2025",
+   "texte": "Le crédit d'impôt vaut 50 % des dépenses, soit 2 000 €. L'avance en verse 60 % mi-janvier 2027.",
+   "repere": "Exemple",
+   "exemple": "2 000 € x 60 % = 1 200 €. Exemple simplifié, sans avance immédiate (CESU) ni aide reçue.",
+   "sources": "service-public.fr, calcul Limpide"
+  },
+  {
+   "surtitre": "L'été 2027",
+   "titre": "Le solde se règle à l'été 2027 selon ta situation",
+   "texte": "Le fisc recalcule avec tes dépenses de 2026. Il était possible de réduire ou d'annuler l'avance jusqu'au 10 déc. 2026.",
+   "repere": "Exemple",
+   "exemple": "Mêmes dépenses en 2026 : 800 € de plus. Aucune dépense en 2026 : 1 200 € à rembourser à partir de sept. 2027.",
+   "sources": "impots.gouv.fr, service-public.fr"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "Avance de 60 % mi-janvier 2027",
+    "Base : ta déclaration 2026 (revenus 2025)",
+    "Régularisation à l'été 2027"
+   ]
+  }
+ ]
+}

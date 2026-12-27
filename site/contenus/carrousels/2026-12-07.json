@@ -1,0 +1,54 @@
+{
+ "titre": "Budget, impôts locaux, retraite : ce qui bouge",
+ "images": [
+  {
+   "surtitre": "Budget 2027",
+   "titre": "Le Sénat doit voter le budget de l'État mercredi",
+   "texte": "Ce n'est pas le vote définitif. Le Premier ministre envisage le 49.3 : un texte adopté sans vote, sauf censure.",
+   "repere": "Pour toi",
+   "exemple": "Le barème de l'impôt 2027 reste en projet tant que le budget n'est pas voté. Délai du Parlement : 17 déc. à minuit.",
+   "sources": "Sénat, Le Figaro, LCP"
+  },
+  {
+   "surtitre": "Impôts locaux",
+   "titre": "Taxe d'habitation des résidences secondaires : la date limite",
+   "texte": "Paiement avant le 15 déc. En ligne, jusqu'au 20 déc., selon Moneyvox. Prélèvement à l'échéance (automatique) : 28 déc.",
+   "repere": "Pour toi",
+   "exemple": "Un retard coûte 10 % de majoration, selon Moneyvox. Exemple : 1 000 € dus, 100 € en plus.",
+   "sources": "impots.gouv.fr, Moneyvox"
+  },
+  {
+   "surtitre": "Retraite",
+   "titre": "Cumul emploi-retraite (travail + pension) : plafond au 1er janv. 2027",
+   "texte": "Première retraite à partir du 1er janv. 2027. Déjà retraité avant cette date : anciennes règles. Dès 67 ans : pas de plafond.",
+   "repere": "Pour toi",
+   "exemple": "Au-delà de 7 000 € bruts par an, la pension baisse de 50 % du dépassement. Exemple : 10 000 € gagnés, 1 500 € en moins.",
+   "sources": "service-public.fr, Que Choisir"
+  },
+  {
+   "surtitre": "Bourse de New York",
+   "titre": "Wall Street recule après l'emploi américain",
+   "texte": "Nasdaq, indice tech : -2,4 % à la clôture du ven. 4 déc. Novembre : -6 000 emplois, selon le département du Travail américain.",
+   "repere": "Pour toi",
+   "exemple": "Environ 86 000 à 90 000 créations étaient attendues. Les doutes sur l'IA ont aussi pesé : Nvidia -7,8 %.",
+   "sources": "Département du Travail américain, Agefi-Dow Jones"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "Le CAC 40 termine la séance de vendredi en léger recul",
+   "texte": "-0,22 % à la clôture du ven. 4 déc., à 8 347,40 points. Le CAC 40 suit 40 grandes sociétés cotées à Paris.",
+   "repere": "Pour toi",
+   "exemple": "Les doutes sur l'IA ont pesé : Soitec -5,2 %, STMicroelectronics -3,5 %.",
+   "sources": "Agefi-Dow Jones, Boursier.com"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "9 déc. : Taux de la Fed, banque centrale des États-Unis",
+    "15 déc. : Taxe d'habitation des résidences secondaires",
+    "17 déc. : Taux de la BCE, banque centrale de la zone euro"
+   ]
+  }
+ ]
+}

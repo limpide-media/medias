@@ -1,0 +1,54 @@
+{
+ "titre": "Gaz, crédit, prix : ce qui bouge",
+ "images": [
+  {
+   "surtitre": "Énergie",
+   "titre": "Le prix repère du gaz augmente au 1er janv.",
+   "texte": "La Commission de régulation de l'énergie (CRE) le fixe à 214,37 € TTC le MWh (mégawattheure), contre 206,26 € en décembre.",
+   "repere": "Pour toi",
+   "exemple": "En offre indexée sur ce prix : environ 12 € TTC de plus en moyenne sur la facture. Offre à prix fixe : pas concernée.",
+   "sources": "CRE, service-public.gouv.fr, AFP"
+  },
+  {
+   "surtitre": "Crédit",
+   "titre": "Crédit immobilier : le taux moyen remonte",
+   "texte": "Taux moyen des nouveaux prêts, hors renégociations : 3,37 % en octobre (provisoire), contre 3,09 % un an plus tôt.",
+   "repere": "Exemple",
+   "exemple": "200 000 € sur 20 ans, hors assurance. Environ 1 147 € par mois, contre 1 118 € à 3,09 %.",
+   "sources": "Banque de France"
+  },
+  {
+   "surtitre": "Prix",
+   "titre": "La hausse des prix ralentit en novembre",
+   "texte": "L'inflation, la hausse des prix sur un an, est de 2,8 % en chiffre définitif. Elle était de 3,4 % en octobre.",
+   "repere": "Pour toi",
+   "exemple": "100 € d'achats il y a un an coûtent environ 102,80 € aujourd'hui, en moyenne.",
+   "sources": "Insee, Zonebourse, Économie Matin"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "Le CAC 40 recule sur la semaine",
+   "texte": "Le CAC 40, indice des 40 grandes sociétés cotées à Paris, finit vendredi à 8 230,29 points (-0,37 %) à la clôture.",
+   "repere": "Pour toi",
+   "exemple": "Vendredi : TotalEnergies -4,56 %, Air France-KLM +7,23 %. Un ETF, fonds qui copie le CAC 40, suit l'indice.",
+   "sources": "AFP, Zonebourse"
+  },
+  {
+   "surtitre": "Pétrole",
+   "titre": "Le Brent perd plus de 5 % en séance vendredi",
+   "texte": "À 12h25 GMT : -5,9 % à 84,87 $ le baril (Reuters), après l'arrivée de Gadi Eisenkot au poste de Premier ministre israélien.",
+   "repere": "Pour toi",
+   "exemple": "Le Brent est le pétrole de référence en Europe. Le prix à la pompe ne suit pas immédiatement sa baisse.",
+   "sources": "Reuters, Belga"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "17 déc. : Taux de la Banque centrale européenne (BCE)",
+    "31 déc. : Dernier versement PER (retraite) déductible 2026",
+    "1er janv. : Nouveau prix repère du gaz (CRE)"
+   ]
+  }
+ ]
+}

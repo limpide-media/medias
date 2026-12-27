@@ -1,0 +1,57 @@
+{
+ "titre": "Retraite, chômage : ce qui doit changer en janvier",
+ "notions": [
+  "changements-2027"
+ ],
+ "images": [
+  {
+   "surtitre": "Retraite",
+   "titre": "Retraites de base : +1,8 % au 1er janv.",
+   "texte": "Budget de la Sécu 2027 adopté le 18 déc., soumis au Conseil constitutionnel, pas encore promulgué. Complémentaires à part.",
+   "repere": "Pour toi",
+   "exemple": "1 200 € brut de retraite de base > 1 221,60 € brut. La retraite Cnav de janvier est versée le 9 févr.",
+   "sources": "Moneyvox, service-public.fr"
+  },
+  {
+   "surtitre": "Chômage",
+   "titre": "CSG sur le chômage : 6,2 % > 9,2 % au 1er janv.",
+   "texte": "Budget de la Sécu 2027 adopté le 18 déc., soumis au Conseil constitutionnel, pas encore promulgué. CSG : prélèvement social.",
+   "repere": "Pour toi",
+   "exemple": "1 000 € brut d'allocation : environ 29,48 € de CSG en plus par mois. Allocataire non imposable : toujours exonéré.",
+   "sources": "Unédic, Moneyvox"
+  },
+  {
+   "surtitre": "Budget de la Sécu",
+   "titre": "3 recours contre le budget de la Sécu 2027",
+   "texte": "Déposés le 21 déc. Visés : pénalité de rendez-vous manqué, forfait hôpital sans nuit, 1 an de résidence pour des aides familiales.",
+   "repere": "Pour toi",
+   "exemple": "Le Conseil constitutionnel vérifie que la loi respecte la Constitution. Décision d'ici 1 mois au plus.",
+   "sources": "Le Club des juristes, Le Monde"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "Le CAC 40 finit à 8 267,09 points le 22 déc.",
+   "texte": "Le CAC 40 suit 40 grandes sociétés cotées à Paris. Clôture à 17h35, en hausse de 0,55 % sur la séance.",
+   "repere": "Pour toi",
+   "exemple": "Un PEA ou une assurance vie investis en actions françaises peuvent suivre ces variations, selon leur contenu.",
+   "sources": "AFP, Idéal Investisseur"
+  },
+  {
+   "surtitre": "Wall Street",
+   "titre": "Wall Street recule, les fabricants de puces pèsent",
+   "texte": "Les députés américains ont voté 331 à 0 une loi qui durcit l'export de puces vers la Chine. Elle attend la signature du président.",
+   "repere": "Pour toi",
+   "exemple": "Le S&P 500 suit 500 grandes sociétés américaines : -0,42 % à 7 318,07 points le 22 déc. Dow Jones : -0,04 %.",
+   "sources": "AFP, Eurasia Business News"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "1er janv. : Retraites de base +1,8 %, CSG chômage 9,2 %",
+    "1er févr. : Révision du taux du Livret A",
+    "9 févr. : Versement de la retraite Cnav de janvier"
+   ]
+  }
+ ]
+}

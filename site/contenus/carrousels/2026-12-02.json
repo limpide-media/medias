@@ -1,0 +1,54 @@
+{
+ "titre": "Heures creuses, impôt, Bourse : ce qui bouge",
+ "images": [
+  {
+   "surtitre": "Électricité",
+   "titre": "Tes heures creuses peuvent changer d'horaires",
+   "texte": "Depuis le 1er déc., environ 9,3 millions de clients d'Enedis sont concernés, progressivement jusqu'à fin oct. 2027.",
+   "repere": "Pour toi",
+   "exemple": "Tu gardes 8 heures creuses par jour. Aucune démarche : ton fournisseur te prévient environ 1 mois avant.",
+   "sources": "Enedis, Moneyvox"
+  },
+  {
+   "surtitre": "Impôt",
+   "titre": "Personnes seules : le Sénat garde la demi-part (en projet)",
+   "texte": "Le Sénat a maintenu cette part fiscale en plus, qui baisse l'impôt. Le budget 2027 est encore en discussion.",
+   "repere": "Pour toi",
+   "exemple": "Tu vis seul et tu as élevé seul un enfant au moins 5 ans : tu peux être concerné, selon ta situation. Rien n'est définitif.",
+   "sources": "Sénat, via Public Sénat et Moneyvox"
+  },
+  {
+   "surtitre": "Budget 2027",
+   "titre": "Budget 2027 : le calendrier prévu jusqu'au T7 déc.",
+   "texte": "Le Sénat doit finir son examen le 9 déc. Puis députés et sénateurs cherchent un texte commun.",
+   "repere": "Pour toi",
+   "exemple": "Impôt, aides : rien n'est fixé. Après le 17 déc., le gouvernement pourrait passer par ordonnance (sans vote du Parlement).",
+   "sources": "Moneyvox, LCP"
+  },
+  {
+   "surtitre": "Prix",
+   "titre": "Zone euro : la hausse des prix ralentit un peu en novembre",
+   "texte": "Les prix ont monté de 3,7 % sur un an, après 4 % en octobre. C'est une estimation rapide d'Eurostat, provisoire.",
+   "repere": "Pour toi",
+   "exemple": "Ce que coûtaient 100 € il y a un an coûte environ 103,70 € en moyenne dans la zone euro.",
+   "sources": "Eurostat (estimation rapide), BFM Bourse"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "Le CAC 40 finit le 1er déc. à 8 217,69 points",
+   "texte": "L'indice des 40 grandes sociétés cotées à Paris a monté. STMicroelectronics +3,17 %, Sanofi +2,54 %.",
+   "repere": "Pour toi",
+   "exemple": "Un fonds qui copie le CAC 40 a suivi ce mouvement mardi, hors frais.",
+   "sources": "BFM Bourse, clôture du 1er déc. (17h35)"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "9 déc. : Taux de la Fed, banque centrale américaine",
+    "9 déc. : Fin prévue du budget au Sénat",
+    "17 déc. : Taux de la BCE, banque centrale de la zone euro"
+   ]
+  }
+ ]
+}

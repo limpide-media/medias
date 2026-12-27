@@ -1,0 +1,58 @@
+{
+ "titre": "Retraités, Sécu, Bourse : ce qui bouge",
+ "notions": [
+  "calcul-retraite",
+  "ldds"
+ ],
+ "images": [
+  {
+   "surtitre": "Impôt des retraités",
+   "titre": "Abattement des retraités : plafond à 1 000 € voté au Sénat",
+   "texte": "10 % de tes pensions échappent à l'impôt, dans la limite de 4 439 € aujourd'hui. Budget 2027, en projet.",
+   "repere": "Pour toi",
+   "exemple": "20 000 € de pensions par an : 1 000 € imposables en plus, environ 110 € d'impôt à 11 %. Calcul simplifié, selon ta situation.",
+   "sources": "Public Sénat, Reuters, Moneyvox"
+  },
+  {
+   "surtitre": "Budget de la Sécu",
+   "titre": "Budget de la Sécu : 49.3 et deux motions de censure",
+   "texte": "Le 8 déc. la 1re partie passe sans vote (49.3). Le gouvernement tombe si 289 députés votent la censure. Débat annoncé le 11 déc.",
+   "repere": "Pour toi",
+   "exemple": "Le texte prévoit d'indexer toutes les pensions sur l'inflation, donc sur la hausse des prix. En projet, non voté.",
+   "sources": "LCP, Reuters"
+  },
+  {
+   "surtitre": "Épargne",
+   "titre": "Environ 1,7 million de LDDS en double, selon la Cour des comptes",
+   "texte": "Le LDDS est un livret d'épargne sans impôt, comme le Livret A. Environ 6,5 % des LDDS sont en double (rapport du 4 déc.).",
+   "repere": "Pour toi",
+   "exemple": "La règle : un seul LDDS par personne, toutes banques confondues.",
+   "sources": "Cour des comptes, JeChange, Selectra"
+  },
+  {
+   "surtitre": "Bourse de Paris",
+   "titre": "CAC 40 : 8 310,46 points à la clôture du 8 déc.",
+   "texte": "L'indice des 40 grandes sociétés de Paris recule à la veille de la Fed, la banque centrale américaine. Stellantis perd 5,99 %.",
+   "repere": "Pour toi",
+   "exemple": "Le taux d'emprunt de l'État à 10 ans est à 4,45 %, contre 4,48 % la veille, selon l'AFP.",
+   "sources": "AFP, Moneyvox"
+  },
+  {
+   "surtitre": "Wall Street",
+   "titre": "Tesla et SpaceX arrêtent leurs discussions de fusion",
+   "texte": "Les groupes d'Elon Musk n'ont pas trouvé d'accord sur leur valeur. L'action Tesla a nettement baissé le 7 déc.",
+   "repere": "Pour toi",
+   "exemple": "Une fusion réunit deux sociétés en une seule. Ici, Tesla et SpaceX restent deux sociétés séparées.",
+   "sources": "SEC (Tesla), AP"
+  },
+  {
+   "surtitre": "Les dates",
+   "titre": "Les dates à noter",
+   "points": [
+    "9 déc. : Taux de la Fed (banque centrale US), 20 h Paris",
+    "11 déc. : Inflation définitive de nov. (Insee)",
+    "17 déc. : Taux de la BCE, la banque centrale européenne"
+   ]
+  }
+ ]
+}

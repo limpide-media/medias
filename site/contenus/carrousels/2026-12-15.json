@@ -1,0 +1,57 @@
+{
+ "titre": "1 000 € de prime : 4 endroits où les ranger",
+ "notions": [
+  "lep"
+ ],
+ "images": [
+  {
+   "surtitre": "Compte courant",
+   "titre": "Sur un compte courant, presque rien en un an",
+   "texte": "Un compte courant rapporte en moyenne 0,05 % par an, selon la Banque de France (octobre 2026, chiffre provisoire).",
+   "repere": "Exemple",
+   "exemple": "1 000 € laissés un an à 0,05 % : environ 0,50 €. Le taux exact dépend de ta banque.",
+   "sources": "Banque de France, calcul Limpide"
+  },
+  {
+   "surtitre": "Livret A",
+   "titre": "Sur un Livret A, 17 € en un an",
+   "texte": "Taux fixé par l'État : 1,7 % jusqu'au 31 janv. 2027. Les intérêts sont sans impôt ni prélèvements sociaux.",
+   "repere": "Exemple",
+   "exemple": "1 000 € laissés un an, à taux inchangé : 17 €. Plafond actuel des versements : 22 950 €.",
+   "sources": "service-public.gouv.fr, calcul Limpide"
+  },
+  {
+   "surtitre": "LDDS",
+   "titre": "Sur un LDDS, le même taux que le Livret A",
+   "texte": "Livret de développement durable et solidaire. Domicile fiscal en France exigé, sans être à la charge fiscale de tes parents.",
+   "repere": "Exemple",
+   "exemple": "1 000 € laissés un an à 1,7 %, taux inchangé : 17 €. Plafond actuel : 12 000 €. Un seul LDDS par personne.",
+   "sources": "service-public.gouv.fr, calcul Limpide"
+  },
+  {
+   "surtitre": "LEP",
+   "titre": "Sur un LEP, 25 € en un an, sous plafond de revenus",
+   "texte": "Livret d'épargne populaire : 2,5 %. Revenu fiscal de référence (avis d'impôt) : 23 028 € maximum en 2026, 1 part, métropole.",
+   "repere": "Exemple",
+   "exemple": "1 000 € laissés un an, à taux inchangé : 25 €, soit 8 € de plus que sur un Livret A.",
+   "sources": "service-public.gouv.fr, Moneyvox, calcul Limpide"
+  },
+  {
+   "surtitre": "La date",
+   "titre": "Enregistrés le 16, ils rapportent dès le 16",
+   "texte": "Les livrets comptent par quinzaine. Versement enregistré par ta banque dès le 16 : intérêts à partir du 1er du mois suivant.",
+   "repere": "Exemple",
+   "exemple": "1 000 € enregistrés le 15 déc. à 1,7 % : environ 0,71 € au 31 déc. Enregistrés le 16 : 0 € en 2026.",
+   "sources": "service-public.gouv.fr, calcul Limpide"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "1 000 € sur un compte courant : 0,50 € par an",
+    "1 000 € sur Livret A ou LDDS : 17 € par an",
+    "1 000 € sur un LEP : 25 € par an, sous conditions"
+   ]
+  }
+ ]
+}

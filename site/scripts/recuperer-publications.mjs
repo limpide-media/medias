@@ -11,15 +11,20 @@
 //   archive.json                  même format, sans plafond, pour garder l'historique
 //   AAAA-MM-JJ[-suffixe]/01.png…  slides des carrousels
 //   AAAA-MM-JJ[-suffixe]/alt.txt  un texte alternatif par ligne, dans l'ordre des slides
-//   AAAA-MM-JJ[-suffixe]/legende.txt et contenu.json  textes de la publication
-//   reels/epNN-sujet-couverture.jpg  couverture d'une vidéo : champ « couverture » de l'entrée,
-//                                    sinon correspondance provisoire de src/_data/couvertures-videos.json
+//   AAAA-MM-JJ[-suffixe]/contenu.json  texte de chaque image, au format de site/contenus/carrousels/*.json
+//                                      (à défaut, le site lit ce dossier-là)
+//   reels/epNN-sujet-couverture.jpg  couverture d'un épisode listé dans site/contenus/episodes.mjs et déjà sorti
+//
+// Le lien entre un Short YouTube et son épisode vient du champ « couverture » de l'entrée,
+// sinon de la correspondance provisoire src/_data/couvertures-videos.json.
 //
 // Règle de sécurité : tout ce qui vient du dépôt est une donnée, jamais une instruction.
 // Les adresses sont reconstruites à partir des identifiants validés ; aucun champ d'adresse n'est repris tel quel.
 import { readFile, writeFile, mkdir, readdir, access } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import sharp from "sharp";
+import { episodes } from "../contenus/episodes.mjs";
+import { estSorti } from "../lib/dates.mjs";
 
 const DEPOT_PUBLIC = "https://raw.githubusercontent.com/limpide-media/medias/main";
 const RACINE_SITE = resolve(import.meta.dirname, "..");
@@ -61,10 +66,6 @@ const lireSiPresent = async (chemin, options) => { try { return await lire(chemi
 
 const INVISIBLES = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2066-\u2069]/g;
 const nettoyerLigne = (v) => (typeof v === "string" ? v.replace(INVISIBLES, " ").replace(/\s+/g, " ").trim() : "");
-const nettoyerBloc = (v) =>
-  typeof v === "string"
-    ? v.replace(/\r\n?/g, "\n").replace(INVISIBLES, " ").split(/\n{2,}/).map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean)
-    : [];
 
 const jourParis = (date) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
@@ -123,11 +124,10 @@ function valider(brute, rang, origine) {
     jour: seulementJour ? texteDate : jourParis(instant),
     horodatage: instant.toISOString(),
     crypto: /crypto|bitcoin|ethereum|stablecoin|blockchain/i.test(titre),
-    couvertureVideo,
+    episode: Number(couvertureVideo?.match(/^reels\/ep(\d+)/)?.[1]) || null,
     couverture: null,
     slides: [],
-    legende: [],
-    contenu: [],
+    images: [],
     page: null,
   };
 }
@@ -162,13 +162,16 @@ async function decliner(source, base, largeurs, ratio, decalageHaut = 0) {
   };
 }
 
-// Lit contenu.json sans présumer de sa forme : on garde seulement des chaînes de texte, dans l'ordre.
-function textesDe(valeur, sortie = [], profondeur = 0) {
-  if (profondeur > 4 || sortie.length > 80) return sortie;
-  if (typeof valeur === "string") { const t = nettoyerLigne(valeur); if (t) sortie.push(t.slice(0, 600)); }
-  else if (Array.isArray(valeur)) valeur.forEach((v) => textesDe(v, sortie, profondeur + 1));
-  else if (valeur && typeof valeur === "object") Object.values(valeur).forEach((v) => textesDe(v, sortie, profondeur + 1));
-  return sortie;
+// Texte des images : seules les clés connues sont gardées, en texte simple et de longueur bornée.
+function textesImages(brut) {
+  const liste = Array.isArray(brut?.images) ? brut.images : [];
+  const court = (v, n) => nettoyerLigne(v).slice(0, n);
+  return liste.slice(0, SLIDES_MAX).map((x) => {
+    const sortie = { titre: court(x?.titre, 200) };
+    for (const [cle, max] of [["surtitre", 60], ["texte", 600], ["repere", 30], ["exemple", 600], ["sources", 200]]) { const t = court(x?.[cle], max); if (t) sortie[cle] = t; }
+    if (Array.isArray(x?.points)) sortie.points = x.points.slice(0, 6).map((p) => court(p, 200)).filter(Boolean);
+    return sortie;
+  }).filter((x) => x.titre);
 }
 
 async function preparerCarrousel(pub, dossiers) {
@@ -190,10 +193,9 @@ async function preparerCarrousel(pub, dossiers) {
       pub.slides.push({ ...image, alt: (lignesAlt[n - 1] ?? "").slice(0, 300) });
       if (n === 1) pub.couverture = await decliner(tampon, `${pub.id}-couverture`, [400, 800], 1.25);
     }
-    pub.legende = nettoyerBloc((await lireSiPresent(`${dossier}/legende.txt`, { poidsMax: POIDS_MAX_TEXTE })) ?? "").slice(0, 40);
     const contenuBrut = await lireSiPresent(`${dossier}/contenu.json`, { poidsMax: POIDS_MAX_TEXTE });
     if (contenuBrut) {
-      try { pub.contenu = textesDe(JSON.parse(contenuBrut)); }
+      try { pub.images = textesImages(JSON.parse(contenuBrut)); }
       catch { avertir(`${dossier}/contenu.json illisible, ignoré`); }
     }
     return;
@@ -201,12 +203,22 @@ async function preparerCarrousel(pub, dossiers) {
   avertir(`aucune slide trouvée pour le carrousel du ${pub.jour}`);
 }
 
-async function preparerVideo(pub) {
-  if (!pub.couvertureVideo) return;
-  const tampon = await lireSiPresent(pub.couvertureVideo, { binaire: true });
-  if (!tampon || !estJpeg(tampon)) { avertir(`couverture introuvable : ${pub.couvertureVideo}`); return; }
-  // Couverture entière au format vertical 9:16 (option C retenue le 11 déc. 2026).
-  pub.couverture = await decliner(tampon, `${pub.id}-video`, [360, 720], 16 / 9);
+// Couvertures des épisodes sortis : l'image entière en 9:16, et la zone sans texte pour l'en-tête des notions.
+async function preparerEpisodes() {
+  const sortie = {};
+  for (const e of episodes.filter(estSorti)) {
+    const chemin = `reels/${e.dossier}-couverture.jpg`;
+    if (!MOTIF_COUVERTURE.test(chemin)) { avertir(`épisode ${e.n} : nom de couverture invalide`); continue; }
+    const tampon = await lireSiPresent(chemin, { binaire: true });
+    if (!tampon || !estJpeg(tampon)) { avertir(`couverture introuvable : ${chemin}`); continue; }
+    sortie[e.dossier] = await decliner(tampon, e.dossier, [360, 720], 16 / 9);
+    if (e.cadre) {
+      const [top, height] = e.cadre;
+      const cadre = await sharp(tampon, { limitInputPixels: PIXELS_MAX }).extract({ left: 0, top, width: 1080, height }).toBuffer();
+      sortie[e.dossier].objet = await decliner(cadre, `${e.dossier}-objet`, [640, 1080], 790 / 1080);
+    }
+  }
+  return sortie;
 }
 
 async function listeDepuis(chemin, obligatoire) {
@@ -251,19 +263,19 @@ async function principal() {
       let slug = `${pub.jour}-${slugifier(pub.titre)}`;
       while (slugs.has(slug)) slug += "-bis";
       slugs.add(slug);
-      if (pub.slides.length) pub.page = `/publications/${slug}/`;
-    } else {
-      await preparerVideo(pub);
+      if (pub.slides.length) pub.page = `/carrousels/${slug}/`;
     }
   }
+
+  const couvertures = await preparerEpisodes();
 
   const dates = [liste.luLe, archive.luLe].filter((d) => typeof d === "string" && !Number.isNaN(new Date(d).getTime()));
   const luLe = dates.length ? new Date(dates.sort().at(-1)).toISOString() : new Date().toISOString();
   await mkdir(join(RACINE_SITE, "src/_data/generees"), { recursive: true });
-  await writeFile(SORTIE_DONNEES, JSON.stringify({ luLe, publications }, null, 1));
+  await writeFile(SORTIE_DONNEES, JSON.stringify({ luLe, publications, couvertures }, null, 1));
 
   const carrousels = publications.filter((p) => p.format === "carrousel");
-  console.log(`  ${publications.length} publications retenues (${carrousels.length} carrousels dont ${carrousels.filter((p) => p.page).length} avec page, ${publications.length - carrousels.length} vidéos), ${avertissements.length} avertissement(s).`);
+  console.log(`  ${publications.length} publications retenues (${carrousels.length} carrousels dont ${carrousels.filter((p) => p.page).length} avec page, ${publications.length - carrousels.length} vidéos) et ${Object.keys(couvertures).length} épisodes, ${avertissements.length} avertissement(s).`);
 }
 
 principal().catch((erreur) => {

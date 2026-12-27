@@ -1,18 +1,21 @@
 {
   "name": "limpide-site",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Site statique du média Limpide",
+  "description": "Site statique du média Limpide Finance",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "donnees": "node scripts/recuperer-publications.mjs",
-    "construire": "eleventy",
-    "apercu": "eleventy --serve",
-    "verifier": "node scripts/verifier-site.mjs",
-    "tout": "npm run donnees && npm run construire && npm run verifier"
+    "images": "node scripts/dessiner-images.mjs",
+    "nettoyer": "node -e \"require('node:fs').rmSync('_site',{recursive:true,force:true})\"",
+    "construire": "npm run nettoyer --silent && eleventy --quiet",
+    "apercu": "npm run images && eleventy --serve",
+    "tester": "node scripts/tester-calculs.mjs",
+    "verifier": "npm run tester && node scripts/verifier-site.mjs",
+    "tout": "npm run donnees && npm run images && npm run construire && npm run verifier"
   },
   "dependencies": {
     "@11ty/eleventy": "3.1.8",

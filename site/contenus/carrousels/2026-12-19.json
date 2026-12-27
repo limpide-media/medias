@@ -1,0 +1,54 @@
+{
+ "titre": "BCE à 2,75 % : ce qui change pour ton crédit",
+ "images": [
+  {
+   "surtitre": "La décision",
+   "titre": "La BCE relève ses taux de 0,25 point, 3e hausse de 2026",
+   "texte": "Le 17 déc., ses 3 taux directeurs ont monté. Ils guident les taux des banques. Effet le 23 déc.",
+   "repere": "Exemple",
+   "exemple": "Le taux de dépôt rémunère l'argent que les banques laissent à la BCE. Il passe de 2,50 % à 2,75 % le 23 déc.",
+   "sources": "BCE"
+  },
+  {
+   "surtitre": "Taux fixe",
+   "titre": "Crédit à taux fixe déjà signé : ta mensualité ne bouge pas",
+   "texte": "Le taux est écrit dans ton offre de prêt. Ton crédit le garde jusqu'au bout, quelle que soit la décision de la BCE.",
+   "repere": "Exemple",
+   "exemple": "200 000 € sur 20 ans à 3,66 % : environ 1 176 € par mois hors assurance, avant comme après le 17 déc.",
+   "sources": "Selectra, calcul Limpide"
+  },
+  {
+   "surtitre": "Taux variable",
+   "titre": "Crédit à taux variable : le taux peut changer à la révision",
+   "texte": "Il peut changer à la date de révision prévue, selon ton contrat (indice = taux de référence suivi, plafond éventuel).",
+   "repere": "Exemple",
+   "exemple": "Si l'indice de ton contrat monte de 0,25 point : environ 250 € d'intérêts de plus par an sur 100 000 € dus.",
+   "sources": "Selectra, calcul simplifié Limpide"
+  },
+  {
+   "surtitre": "Nouveau crédit",
+   "titre": "Nouveau crédit immo : 3,37 % en moyenne en oct. 2026",
+   "texte": "Hors renégociations. Ta banque fixe ton taux selon ta situation. Rien n'indique à ce stade une hausse de 0,25 point.",
+   "repere": "Exemple",
+   "exemple": "200 000 € sur 20 ans à 3,37 % : 1 147 € par mois. Hypothèse à 3,62 % : environ 1 172 € (hors assurance).",
+   "sources": "Banque de France, calcul Limpide"
+  },
+  {
+   "surtitre": "Livret A",
+   "titre": "Livret A : la BCE ne fixe pas son taux",
+   "texte": "Une formule mêle l'inflation et l'€STR (taux des prêts d'un jour entre banques) sur 6 mois. Le ministre décide en janvier.",
+   "repere": "Exemple",
+   "exemple": "Projection non décidée : 2,5 à 2,6 % au 1er févr. Sur 10 000 € : 170 €/an à 1,7 % (taux actuel), 260 € si 2,6 %.",
+   "sources": "Banque de France, Moneyvox, Meilleurtaux"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo",
+   "points": [
+    "Taux fixe signé : mensualité inchangée",
+    "Taux variable : peut changer à la date de révision",
+    "Livret A : nouveau taux au 1er févr. 2027"
+   ]
+  }
+ ]
+}

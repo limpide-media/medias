@@ -2,7 +2,7 @@
 // `liste` : cases à cocher, gardées sur l'appareil du visiteur.
 export const guides = [
   {
-    slug: "premier-emploi", nom: "Premier emploi", couleur: "tarte",
+    slug: "premier-emploi", nom: "Premier emploi", image: "pieces",
     titreSeo: "Premier emploi : gérer son argent, étape par étape",
     description: "Fiche de paie, impôt, mutuelle, budget, logement : les démarches d'argent d'un premier emploi, dans l'ordre, avec une liste à cocher et à imprimer.",
     h1: "Premier emploi : ton argent, étape par étape",
@@ -23,7 +23,7 @@ export const guides = [
     notions: ["fiche-de-paie", "regle-50-30-20", "epargne-de-precaution"], sources: "Service-public, Code du travail numérique, impots.gouv.fr", verifie: "décembre 2026",
   },
   {
-    slug: "acheter-un-logement", nom: "Achat d'un logement", couleur: "robinet",
+    slug: "acheter-un-logement", nom: "Achat d'un logement", image: "maison",
     titreSeo: "Acheter un premier logement : le guide étape par étape",
     description: "Budget, apport, compromis, prêt, assurance, notaire : les étapes d'un premier achat, avec les délais légaux et une liste à cocher avant de signer.",
     h1: "Acheter un logement : de l'idée aux clés",
@@ -44,7 +44,7 @@ export const guides = [
     notions: ["capacite-emprunt", "apport-personnel", "ptz"], sources: "ANIL, Service-public, HCSF, Code de la consommation", verifie: "décembre 2026",
   },
   {
-    slug: "naissance", nom: "Naissance", couleur: "bougie",
+    slug: "naissance", nom: "Naissance", image: "pousses",
     titreSeo: "Naissance : aides, congés et impôt, les démarches d'argent",
     description: "Prime à la naissance, congé supplémentaire de 2026, part fiscale, garde : les démarches d'argent avant et après l'arrivée d'un enfant, dans l'ordre.",
     h1: "Un enfant arrive : l'argent, sans rien oublier",
@@ -65,7 +65,7 @@ export const guides = [
     notions: ["quotient-familial", "epargne-de-precaution", "livret-a"], sources: "Caf, Service-public, Assurance maladie", verifie: "décembre 2026",
   },
   {
-    slug: "separation", nom: "Séparation", couleur: "verre",
+    slug: "separation", nom: "Séparation", image: "quartiers",
     titreSeo: "Séparation : comptes, crédits, impôt, les démarches",
     description: "Compte joint, crédit commun, pension alimentaire, impôt : les démarches d'argent d'une séparation ou d'un divorce, dans l'ordre des urgences.",
     h1: "Séparation : mettre l'argent au clair",
@@ -86,7 +86,7 @@ export const guides = [
     notions: ["prelevement-a-la-source", "quotient-familial", "frais-bancaires"], sources: "Service-public, Caf, impots.gouv.fr", verifie: "décembre 2026",
   },
   {
-    slug: "deces-d-un-proche", nom: "Décès d'un proche", couleur: "bougie",
+    slug: "deces-d-un-proche", nom: "Décès d'un proche", image: "bougie",
     titreSeo: "Décès d'un proche : les démarches d'argent, dans l'ordre",
     description: "Banque, obsèques, notaire, succession, réversion : les démarches d'argent après un décès, avec les délais à respecter et une liste à cocher.",
     h1: "Après un décès : les démarches, une par une",
@@ -108,7 +108,7 @@ export const guides = [
     notions: ["succession", "assurance-vie", "donation"], sources: "Service-public, Notaires de France, Info Retraite", verifie: "décembre 2026",
   },
   {
-    slug: "preparer-sa-retraite", nom: "Départ à la retraite", couleur: "phare",
+    slug: "preparer-sa-retraite", nom: "Départ à la retraite", image: "fauteuil",
     titreSeo: "Préparer son départ à la retraite : le calendrier",
     description: "Relevé de carrière, âge légal, demande à faire 5 mois avant, impôt et mutuelle : le calendrier d'un départ à la retraite, étape par étape.",
     h1: "Préparer ta retraite : le calendrier",

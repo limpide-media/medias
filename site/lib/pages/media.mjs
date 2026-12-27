@@ -14,7 +14,7 @@ import * as site from "../site.mjs";
 import { editeurLd } from "../gabarit.mjs";
 
 const notionLigne = (s) => { const n = parSlug[s]; if (!n) throw new Error(`notion inconnue « ${s} »`); return ligneLien(n.url, n.nom, `${n.chiffres[0][0]} · ${n.chiffres[0][1]}`); };
-const outilLigne = (s) => { const o = OUTILS.find((x) => x.slug === s); if (!o) throw new Error(`outil inconnu « ${s} »`); return ligneLien(`/outils/${o.slug}/`, `Outil : ${o.nom}`, o.resume); };
+const outilLigne = (s) => { const o = OUTILS.find((x) => x.slug === s); if (!o) throw new Error(`outil inconnu « ${s} »`); return ligneLien(`/outils/${o.slug}/`, o.nom, o.resume); };
 
 // ---------- L'émission : visible en ligne dès qu'un épisode a son identifiant YouTube ; toujours visible dans l'aperçu de travail.
 for (const x of numeros) if (x.video && !/^[A-Za-z0-9_-]{11}$/.test(x.video)) throw new Error(`émission ${x.n} : identifiant YouTube invalide`);
@@ -49,7 +49,7 @@ const contenuDossier = (d) => {
 export function pageDossiers() {
   return {
     url: "/dossiers/", actif: "episodes", ariane: ["Dossiers"], partageTexte: "Les dossiers Limpide", titre: "Dossiers finance : BCE, budget, livrets, logement", description: "BCE, budget 2027, livrets, immobilier, retraite, Bourse : chaque dossier réunit l'actualité, les explications et les outils sur un même sujet.",
-    corps: `${tetePage(["Dossiers"], "Un sujet, tout au même endroit", "L'actualité, les notions et les outils réunis. Un nouveau carrousel rejoint son dossier tout seul.")}<section class="sec0"><div class="cad"><ul class="grilleG">${dossiers.map((d) => `<li><a href="/dossiers/${d.slug}/" class="pile g16">${objet(d.couleur)}<span class="t3">${T(d.nom)}</span><span class="txt">${T(d.intro.split("\n\n")[0].split(/(?<=[.]) /)[0])}</span></a></li>`).join("")}</ul></div></section>${bandeLettre()}`,
+    corps: `${tetePage(["Dossiers"], "Un sujet, tout au même endroit", "L'actualité, les notions et les outils réunis. Un nouveau carrousel rejoint son dossier tout seul.")}<section class="sec0"><div class="cad"><ul class="grilleG">${dossiers.map((d) => `<li><a href="/dossiers/${d.slug}/" class="pile g16">${objet(d.image)}<span class="t3">${T(d.nom)}</span><span class="txt">${T(d.intro.split("\n\n")[0].split(/(?<=[.]) /)[0])}</span></a></li>`).join("")}</ul></div></section>${bandeLettre()}`,
   };
 }
 export function dossier(d) {
@@ -57,7 +57,7 @@ export function dossier(d) {
   return {
     url, actif: "episodes", partageTexte: `Dossier : ${d.nom}`, partageCle: `dossier-${d.slug}`, ariane: [DOSSIERS, d.nom], titre: d.titreSeo, titreCourt: d.nom, description: d.description,
     donnees: [{ "@type": "CollectionPage", name: d.nom, description: d.description, url: `${site.url}${url}`, inLanguage: "fr" }],
-    corps: `<section class="sec tetp"><div class="cad pile g32">${fil([["/", "Accueil"], DOSSIERS, d.nom])}<div class="duo fin"><div class="pile g24"><h1 class="t1b">${T(d.nom)}</h1><div class="corps grand">${md(d.intro)}</div>${d.courbes ? `<a class="lien debut" href="/courbes/">${T("Voir les courbes depuis 2015")}</a>` : ""}</div>${objet(d.couleur, true)}</div></div></section>
+    corps: `<section class="sec tetp"><div class="cad pile g32">${fil([["/", "Accueil"], DOSSIERS, d.nom])}<div class="duo fin"><div class="pile g24"><h1 class="t1b">${T(d.nom)}</h1><div class="corps grand">${md(d.intro)}</div>${d.courbes ? `<a class="lien debut" href="/courbes/">${T("Voir les courbes depuis 2015")}</a>` : ""}</div>${objet(d.image, true)}</div></div></section>
 <section class="sec pan"><div class="cad duo debut-grille"><div class="pile g24"><h2 class="t3">Les explications</h2><div class="rg">${d.notions.map(notionLigne).join("")}</div></div><div class="pile g24"><h2 class="t3">Les outils</h2><div class="rg">${d.outils.map(outilLigne).join("")}</div></div></div></section>
 ${c.carrousels.length ? `<section class="sec"><div class="cad pile g48"><h2 class="t2">${T("L'actualité du dossier")}</h2><ul class="grilleC">${c.carrousels.map((x) => `<li><a href="${x.page}" class="pile g12">${couvertureCarrousel(x)}<span class="pt">${T(dateCourte(x.jour, false))}</span><span class="t4 t18">${T(x.titre)}</span></a></li>`).join("")}</ul></div></section>` : ""}
 ${c.episodes.length ? `<section class="sec0"><div class="cad pile g48"><h2 class="t2">En vidéo</h2><div class="bande6">${c.episodes.map((e) => `<a href="${e.notion.url}" class="pile g12">${couvertureEpisode(e, "r16 r916", "(min-width: 700px) 200px, 45vw")}<span class="legende">${T(e.notion.nom)}</span></a>`).join("")}</div></div></section>` : ""}

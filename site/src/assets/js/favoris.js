@@ -32,14 +32,15 @@ if (espace) {
     if (lien.length <= 900) { const { qrSvg } = await import("./qr.js"), boite = creer("div", { class: "qr m300", role: "img" }); boite.setAttribute("aria-label", "Code à scanner avec l'autre appareil"); boite.innerHTML = qrSvg(lien); sortie.prepend(boite); } // SVG calculé par qr.js, sans texte extérieur
     montrer(sortie);
   });
-  const recu = new URLSearchParams(location.hash.slice(1)).get("transfert");
-  if (recu) {
+  const recevoir = () => {
+    const recu = new URLSearchParams(location.hash.slice(1)).get("transfert");
+    if (!recu) return;
     history.replaceState(null, "", location.pathname);
     let d = null; try { d = depuisTexte(recu.slice(0, 20000)); } catch { /* lien abîmé */ }
     const mot = (x) => typeof x === "string" && /^[a-z0-9-]{1,60}$/.test(x), boite = un("[data-reception]");
     if (d?.v === 1) {
       const f = (Array.isArray(d.f) ? d.f : []).filter((u) => typeof u === "string" && URL_SURE.test(u)).slice(0, 200), l = Object.entries(d.l && typeof d.l === "object" ? d.l : {}).filter(([k, v]) => mot(k) && (v === null || [0, 1, 2, 3].includes(v))), o = (Array.isArray(d.o) ? d.o : []).filter(mot), s = (Array.isArray(d.s) ? d.s : []).filter((x) => /^\d{4}-\d{2}$/.test(x));
-      boite.replaceChildren(creer("h2", { class: "t3" }, "Une liste arrive d'un autre appareil"), creer("p", { class: "txt" }, `${f.length} favoris et ${l.length} notions lues. Elle s'ajoute à ce que tu as déjà ici.`), creer("div", { class: "rang" }, creer("button", { type: "button", class: "bt or", onclick: async () => {
+      boite.replaceChildren(creer("h2", { class: "t3" }, "Une liste arrive d'un autre appareil"), creer("p", { class: "txt" }, `${f.length} ${f.length > 1 ? "favoris" : "favori"} et ${l.length} ${l.length > 1 ? "notions lues" : "notion lue"}. Elle s'ajoute à ce que tu as déjà ici.`), creer("div", { class: "rang" }, creer("button", { type: "button", class: "bt or", onclick: async () => {
         let noms = {}; try { noms = Object.fromEntries((await chargerIndex()).entrees.map((e) => [e.u, e.n])); } catch { /* hors ligne : l'adresse sert de titre */ }
         const deja = favorisSurs(), vus = new Set(deja.map((x) => x.url)); memoire.ecrire("favoris", [...deja, ...f.filter((u) => !vus.has(u)).map((u) => ({ url: u, titre: noms[u] ?? u, le: Date.now() }))].slice(0, 200));
         noter((p) => { for (const [k, v] of l) p.lus[k] = v === null ? p.lus[k] ?? null : Math.max(v, p.lus[k] ?? 0); p.outils = [...new Set([...p.outils, ...o])]; p.semaines = [...new Set([...p.semaines, ...s])].sort().slice(-120); });
@@ -47,5 +48,6 @@ if (espace) {
       } }, "Ajouter à cet appareil"), creer("button", { type: "button", class: "bt li", onclick: () => montrer(boite, false) }, "Ignorer")));
     } else boite.replaceChildren(creer("p", { class: "txt" }, "Ce lien de transfert est incomplet. Recommence depuis l'autre appareil."));
     montrer(boite); boite.focus();
-  }
+  };
+  recevoir(); addEventListener("hashchange", recevoir); // le lien peut aussi s'ouvrir dans un onglet déjà sur cette page
 }

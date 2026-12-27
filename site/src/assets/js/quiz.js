@@ -6,7 +6,7 @@ const NOMS = { epargne: "Épargne", bourse: "Bourse", impots: "Impôts", "credit
 const melanger = (l) => { const t = [...l]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
 if (zone) {
   let tout = [];
-  const accueil = (erreur) => zone.replaceChildren(creer("h2", { class: "t2" }, "Prêt ?"), creer("p", { class: "chapo" }, erreur || "Deux questions par domaine. Compte trois minutes."), creer("button", { type: "button", class: "bt or debut", onclick: lancer }, erreur ? "Réessayer" : "Commencer"));
+  const accueil = (erreur) => zone.replaceChildren(creer("h2", { class: "t2" }, "On commence ?"), creer("p", { class: "chapo" }, erreur || "Deux questions par domaine. Compte trois minutes."), creer("button", { type: "button", class: "bt or debut", onclick: lancer }, erreur ? "Réessayer" : "Commencer"));
   async function lancer() {
     try { tout = tout.length ? tout : await fetch(adresse("/quiz.json")).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }); } catch { return accueil("Le quiz demande une connexion la première fois."); }
     const parRubrique = Object.groupBy ? Object.groupBy(tout, (q) => q.c) : tout.reduce((o, q) => { (o[q.c] ??= []).push(q); return o; }, {});

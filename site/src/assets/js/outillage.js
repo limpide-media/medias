@@ -41,11 +41,12 @@ export function distance(a, b, max = 2) {
   }
   return ligne[b.length];
 }
-// Mot connu le plus proche : une faute acceptée dès quatre lettres, deux à partir de huit.
+// Mot connu le plus proche : une faute acceptée dès quatre lettres, deux à partir de huit. La première lettre doit être
+// juste : sans cette règle, « tarte » devient « carte » et une question hors sujet reçoit une réponse.
 export function corriger(mot, vocabulaire) {
   if (mot.length < 4 || /\d/.test(mot) || vocabulaire.has(mot)) return mot;
   const max = mot.length >= 8 ? 2 : 1; let mieux = mot, d = max + 1;
-  for (const v of vocabulaire) { if (v.length < 3 || v.startsWith(mot)) { if (v.startsWith(mot)) return mot; continue; } const x = distance(mot, v, max); if (x < d || (x === d && x <= max && v[0] === mot[0] && mieux[0] !== mot[0])) { d = x; mieux = v; } }
+  for (const v of vocabulaire) { if (v.length < 3 || v.startsWith(mot)) { if (v.startsWith(mot)) return mot; continue; } if (v[0] !== mot[0]) continue; const x = distance(mot, v, max); if (x < d) { d = x; mieux = v; } }
   return d <= max ? mieux : mot;
 }
 

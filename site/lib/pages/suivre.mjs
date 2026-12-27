@@ -3,20 +3,21 @@ import { T, md, fil, faq, inscription, image, tetePage } from "../composants.mjs
 import { lettres, exemple } from "../../contenus/lettres.mjs";
 import { dateLongue } from "../dates.mjs";
 import { majuscule } from "../texte.mjs";
+import { rubriques } from "../donnees.mjs";
 import * as site from "../site.mjs";
 
-const numero = (l, titre = "h3") => `<article class="numero pile g32"><div class="entre milieu"><span class="logo">limpide<i>.</i></span><span class="pt">${T(majuscule(dateLongue(l.date, true)))}</span></div>
+const numero = (l, titre = "h3") => `<article class="numero pile g32"><div class="entre milieu"><span class="logo">limpide<i>.</i></span><span class="pt">${T(`${l.type === "speciale" ? "Édition spéciale · " : ""}${majuscule(dateLongue(l.date, true))}`)}</span></div>
 <${titre} class="t2 lettre-titre">${T(l.titre)}</${titre}><ol class="pile g24">${l.faits.map(([t, d, u], i) => `<li class="fait"><span class="gros petit">${i + 1}</span><span class="pile g4"><a class="t4" href="${u}">${T(t)}</a><span class="txt">${T(d)}</span></span></li>`).join("")}</ol>${l.retenir ? `<p class="chapo">${T(l.retenir)}</p>` : ""}<p class="pt">${T(site.mention)}</p></article>`;
 
 export function newsletter() {
   return {
-    url: "/newsletter/", actif: "", ariane: ["Newsletter"],
+    url: "/newsletter/", actif: "", scripts: ["inviter"], ariane: ["Newsletter"],
     titre: "Newsletter finance : la semaine en 3 minutes",
     description: "Chaque dimanche, trois faits de la semaine et ce qu'ils changent pour ton argent. Gratuit, désinscription en un clic, une seule adresse demandée.",
     corps: `<section class="sec tetp"><div class="cad pile g32">${fil([["/", "Accueil"], "Newsletter"])}<div class="duo milieu"><div class="pile g24"><h1 class="t1">${T("La semaine de l'argent en 3 minutes.")}</h1><p class="chapo">${T("Chaque dimanche : trois faits, ce qu'ils changent pour toi, une notion à retenir.")}</p></div>
 <div class="bande serree">${inscription("newsletter", { classeEtiquette: "t3" })}</div></div></div></section>
 <section class="sec pan"><div class="cad duo13 debut-grille"><div class="pile g16"><h2 class="t2">${T("À quoi elle ressemble")}</h2><p class="txt">${T(lettres.length ? "Le dernier numéro envoyé." : "Un numéro type, composé avec les publications de la semaine.")}</p>${lettres.length ? '<a class="lien debut" href="/newsletter/archives/">Tous les numéros</a>' : ""}</div>${numero(lettres[0] ?? exemple)}</div></section>
-<section class="sec"><div class="cad duo31 debut-grille">${faq([["À quelle heure arrive-t-elle ?", "Le dimanche matin."], ["Que devient ton adresse ?", "Elle sert à t'envoyer cette lettre. Brevo, une entreprise française, la stocke. Elle est supprimée après trois ans sans ouverture."], ["Y a-t-il de la publicité ?", "Aucune. Si cela change un jour, la mention « Publicité » sera visible."]], "Avant de t'inscrire")}<div class="pile g16"><h2 class="t3">${T("Tu cherches l'application ?")}</h2><p class="txt">${T("Elle a sa propre liste. Les deux inscriptions sont séparées.")}</p><a class="lien debut" href="/application/">${T("Voir l'application")}</a></div></div></section>`,
+<section class="sec"><div class="cad duo31 debut-grille">${faq([["À quelle heure arrive-t-elle ?", "Le dimanche matin."], ["Que devient ton adresse ?", "Elle sert à t'envoyer cette lettre. Brevo, une entreprise française, la stocke. Elle est supprimée après trois ans sans ouverture."], ["Y a-t-il de la publicité ?", "Aucune. Si cela change un jour, la mention « Publicité » sera visible."]], "Avant de t'inscrire")}<div class="pile g16"><h2 class="t3">${T("Tu cherches l'application ?")}</h2><p class="txt">${T("Elle a sa propre liste. Les deux inscriptions sont séparées.")}</p><a class="lien debut" href="/application/">${T("Voir l'application")}</a><h2 class="t3">Tu la lis déjà ?</h2><p class="txt">${T("Un lien suffit pour la faire découvrir. Limpide ne te demande l'adresse de personne.")}</p><a class="lien debut" href="/newsletter/inviter/">Inviter un proche</a></div></div></section>`,
   };
 }
 // L'archive apparaît avec le premier numéro : aucune page vide en ligne.
@@ -36,17 +37,22 @@ export function application() {
     titre: "Limpide Finance, l'application pour voir ton patrimoine",
     description: "Comptes, immobilier, crédits et trajectoire de retraite sur un seul écran. Tes données restent sur ton téléphone. Bientôt sur Google Play.",
     corps: `<section class="sec tetp"><div class="cad pile g32">${fil([["/", "Accueil"], "Application"])}<div class="duo milieu"><div class="pile g32"><h1 class="t1">Ton patrimoine sur un seul écran.</h1><p class="chapo">${T("Limpide Finance réunit tes comptes, ton logement, tes crédits et ta trajectoire de retraite. Tes données restent sur ton téléphone.")}</p>
-<div class="m520">${inscription("application", { etiquette: "Sois prévenu de la sortie sur Google Play", note: "Un seul e-mail, le jour de la sortie. Adresse supprimée dans les trois mois." })}</div></div>
+${site.googlePlay ? '<a class="bt or debut" href="/application/telecharger/">Installer l\'application</a>' : ""}<div class="m520">${inscription("application", { etiquette: "Sois prévenu de la sortie sur Google Play", note: "Un seul e-mail, le jour de la sortie. Adresse supprimée dans les trois mois." })}</div></div>
 <div class="deuxecrans"><div>${ecran("synthese", "Écran de synthèse en thème clair, avec des données fictives")}</div><div>${ecran("dark-synthese", "Écran de synthèse en thème sombre, avec des données fictives")}</div></div></div></div></section>
 <section class="sec pan"><div class="cad pile g64">${blocs.map(([k, t, d], i) => `<div class="${i % 2 ? "duo31 inv" : "duo13"} milieu"><div class="m300">${ecran(k, `${t} : écran de l'application, données fictives`)}</div><div class="pile g16"><h2 class="t2">${T(t)}</h2><p class="chapo">${T(d)}</p></div></div>`).join("\n")}</div></section>
-<section class="sec"><div class="cad duo31 debut-grille">${faq([["Quand sort-elle ?", "La date reste à fixer. L'inscription ci-dessus te préviendra le jour même."], ["Sera-t-elle sur iPhone ?", "La première version est prévue sur Android."], ["Se connecte-t-elle à ta banque ?", "Tu saisis ou tu importes tes chiffres. Aucun identifiant bancaire n'est demandé."], ["Donne-t-elle des conseils ?", "Elle affiche tes chiffres et tes hypothèses. Elle ne recommande aucun produit."]])}<p class="pt">${T("Une projection dépend de ses hypothèses : la réalité peut s'en écarter. Captures réalisées avec des données fictives.")}</p></div></section>`,
+<section class="sec"><div class="cad duo31 debut-grille">${faq([["Quand sort-elle ?", site.googlePlay ? "Elle est disponible sur Google Play." : "La date reste à fixer. L'inscription ci-dessus te préviendra le jour même."], ["Sera-t-elle sur iPhone ?", "La première version est prévue sur Android."], ["Se connecte-t-elle à ta banque ?", "Tu saisis ou tu importes tes chiffres. Aucun identifiant bancaire n'est demandé."], ["Donne-t-elle des conseils ?", "Elle affiche tes chiffres et tes hypothèses. Elle ne recommande aucun produit."]])}<p class="pt">${T("Une projection dépend de ses hypothèses : la réalité peut s'en écarter. Captures réalisées avec des données fictives.")}</p></div></section>`,
   };
 }
 
 export function favoris() {
+  const donnees = JSON.stringify(rubriques.map((r) => [r.nom, r.notions.map((n) => n.slug)]));
   return {
-    url: "/favoris/", actif: "", indexer: false, ariane: ["Mes favoris"], scripts: ["favoris"], titre: "Mes favoris | Limpide Finance", description: "Les pages que tu as mises de côté sur cet appareil. La liste reste dans ton navigateur.",
-    corps: `${tetePage(["Mes favoris"], "Mes favoris", "La liste reste dans ce navigateur. Elle disparaît si tu effaces ses données.")}<section class="sec0"><div class="cad pile g32"><div class="rg" data-liste-favoris></div><div class="boite pile g16" data-aucun><h2 class="t3">Aucune page pour le moment</h2><p class="txt">${T("Sur une notion, un outil ou un carrousel, choisis « Ajouter aux favoris ».")}</p><a class="bt debut" href="/explorer/">Explorer les notions</a></div></div></section>`,
+    url: "/favoris/", actif: "", indexer: false, ariane: ["Mon espace"], scripts: ["favoris"], titre: "Mon espace | Limpide Finance", description: "Tes favoris, tes notions lues et tes badges, gardés sur cet appareil. Aucun compte, aucune donnée envoyée.",
+    corps: `${tetePage(["Mon espace"], "Mon espace", "Tes favoris et ta progression, sans compte. Tout reste dans ce navigateur et disparaît si tu effaces ses données.")}
+<section class="sec0"><div class="cad"><div class="boite pile g16" data-reception tabindex="-1" hidden></div></div></section>
+<section class="sec0"><div class="cad duo13 debut-grille"><h2 class="t2">Mes favoris</h2><div class="pile g32"><div class="rg" data-liste-favoris></div><div class="boite pile g16" data-aucun><h3 class="t3">Aucune page pour le moment</h3><p class="txt">${T("Sur une notion, un outil ou un carrousel, choisis « Ajouter aux favoris ».")}</p><a class="bt debut" href="/explorer/">Explorer les notions</a></div></div></div></section>
+<div data-espace='${donnees}' hidden><section class="sec pan"><div class="cad pile g48"><h2 class="t2">Ma progression</h2><dl class="trio" data-resume></dl><ul class="badges" data-badges></ul><p class="txt">${T("Une série compte des semaines, jamais des jours. Une pause ne coûte rien.")}</p></div></section>
+<section class="sec"><div class="cad duo13 debut-grille"><h2 class="t2">Changer d'appareil</h2><div class="pile g24"><p class="chapo">${T("Un lien ou un code à scanner emporte tes favoris et ta progression. Rien ne passe par un serveur.")}</p><button type="button" class="bt debut" data-transferer>Préparer le transfert</button><div class="boite pile g16" data-transfert hidden></div></div></div></section></div>`,
   };
 }
 

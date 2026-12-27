@@ -6,12 +6,16 @@ import * as r from "./regarder.mjs";
 import * as p from "./reperes.mjs";
 import * as s from "./suivre.mjs";
 import * as a from "./confiance.mjs";
+import * as agir from "./agir.mjs";
+import * as apprendre from "./apprendre.mjs";
+import * as media from "./media.mjs";
 
 const pages = [
   c.accueil(), c.explorer(), c.debuter(), c.question(),
   ...rubriques.map(c.rubrique), ...notions.map(c.notion),
   r.pageEpisodes(), r.pageCarrousels(), ...carrousels.map(r.carrousel),
-  o.pageOutils(), ...o.OUTILS.map(o.outil),
+  o.pageOutils(), ...o.OUTILS.map(o.outil), ...o.OUTILS.map(o.outilIntegre),
+  ...agir.toutes(), ...apprendre.toutes(), ...media.toutes(),
   p.pageGlossaire(), p.pageChiffres(), p.pageCalendrier(),
   s.newsletter(), ...s.archives(), s.application(), s.favoris(), ...s.messages(),
   a.apropos(), a.methode(), a.contact(), a.mentions(), a.confidentialite(), a.accessibilite(),

@@ -6,9 +6,17 @@ import { OUTILS } from "./outils.mjs";
 import * as site from "../site.mjs";
 import { editeurLd } from "../gabarit.mjs";
 import { dateCourte } from "../dates.mjs";
+import { cheminResume } from "../partage.mjs";
+import { audios } from "../../contenus/audio.mjs";
 
 const n = (s) => parSlug[s];
 const N = notions.length;
+
+// ---------- Mot du jour : celui de la construction, relu dans le navigateur si le jour a changé
+export function motDuJour(titre = "Le mot du jour") {
+  const jour = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date()), mots = glossaire.filter(([, , s]) => s), [m, d, s] = mots[Math.floor(Date.parse(jour) / 864e5) % mots.length];
+  return `<div class="boite pile g12 mot-jour" data-mot="${jour}"><p class="pt">${T(titre)}</p><p class="t2" data-mot-nom>${T(m)}</p><p class="chapo" data-mot-def>${T(d)}</p><a class="lien debut" href="${n(s).url}" data-mot-lien>Lire la notion</a></div>`;
+}
 
 // ---------- Accueil
 const OBJETS = [
@@ -33,7 +41,7 @@ export function accueil() {
   const derniers = carrousels.slice(0, 6), vedette = derniers[0];
   const recents = episodes.slice(0, 6);
   return {
-    url: "/", gabarit: "accueil", scripts: ["accueil", "recherche"],
+    url: "/", gabarit: "accueil", scripts: ["accueil", "recherche", "mot"],
     titre: "Limpide Finance : l'argent expliqué en une minute", titreCourt: site.promesse,
     description: "Épargne, Bourse, impôts, crédit, retraite : chaque notion expliquée en moins d'une minute, avec des exemples chiffrés, des sources et des outils gratuits.",
     donnees: [editeurLd, { "@type": "WebSite", name: site.nom, url: `${site.url}/`, inLanguage: "fr", potentialAction: { "@type": "SearchAction", target: `${site.url}/explorer/?q={search_term_string}`, "query-input": "required name=search_term_string" } }],
@@ -52,11 +60,12 @@ ${vedette ? `<section class="sec pan"><div class="cad duo13">
 <section class="sec"><div class="cad pile g48"><h2 class="t2">Pars de ta situation</h2><div class="rg situations">${SITUATIONS.map(([nom, note, pistes], i) => `<details name="situation"${i ? "" : " open"}><summary><span class="situ">${T(nom)}</span><span class="pt fonce">${T(note)}</span></summary><div class="trio serre">${pistes.map((s) => `<a href="${n(s).url}" class="pile g8 tuile"><span class="gros">${T(n(s).chiffres[0][0])}</span><span class="t4">${T(n(s).nom)}</span></a>`).join("")}</div></details>`).join("")}</div></div></section>
 ${recents.length ? `<section class="sec0"><div class="cad pile g48"><div class="entre"><h2 class="t2">Une notion, un épisode</h2><a class="lien" href="/episodes/">${T(`Voir les ${episodes.length} épisodes`)}</a></div>
 <div class="bande6">${recents.map((e) => `<a href="${e.notion.url}" class="pile g12">${couvertureEpisode(e, "r16 r916", "(min-width: 700px) 200px, 45vw")}<span class="legende">${T(e.notion.nom)}</span></a>`).join("")}</div></div></section>` : ""}
-<section class="sec0"><div class="cad"><div class="boite duo milieu"><div class="pile g16"><h2 class="t2">Pose ta question</h2><p class="chapo">${T("La réponse vient des pages de Limpide, avec sa source. Aucune IA, aucune donnée envoyée.")}</p><a class="bt debut" href="/question/">Poser une question</a></div>
+<section class="sec0"><div class="cad"><div class="boite duo milieu"><div class="pile g16"><h2 class="t2">Pose ta question</h2><p class="chapo">${T(site.assistant ? "La réponse vient des pages de Limpide, avec sa source." : "La réponse vient des pages de Limpide, avec sa source. Aucune IA, aucune donnée envoyée.")}</p><a class="bt debut" href="/question/">Poser une question</a></div>
 <div class="bulles" aria-hidden="true"><p>${T("Faut-il un apport pour devenir propriétaire ?")}</p><p>${T("Aucune loi ne l'exige. Ta banque, elle, en demande souvent 10 %.")}</p><p>${T("Et ça paie quoi ?")}</p></div></div></div></section>
 <section class="sec pan"><div class="cad duo milieu"><div class="pile g32"><h2 class="t2">Teste avec tes chiffres</h2><p class="chapo">${T(`${OUTILS.length} outils gratuits. Le calcul reste dans ton navigateur : aucun chiffre ne part ailleurs.`)}</p>
 <label class="pile g12" for="mv"><span class="entre bas"><span class="fort">Versement chaque mois</span><output class="t4" for="mv" data-mv>${T("100 €")}</output></span><input id="mv" class="curseur" type="range" min="25" max="500" step="25" value="100"></label></div>
 <div class="pile g16"><span class="pt">${T("Après 20 ans à 5 % par an, hors frais et impôts")}</span><span class="geant" data-total role="status">${T("40 600 €")}</span><p class="txt" data-detail>${T("Tu as versé 24 000 €. Les intérêts ajoutent 16 600 €.")}</p><p class="pt">Rendement non garanti.</p><a class="lien debut" href="/outils/interets-composes/">Ouvrir le simulateur complet</a></div></div></section>
+<section class="sec"><div class="cad duo debut-grille"><div class="pile g24"><h2 class="t2">Et maintenant ?</h2><div class="rg">${[["/bilan/", "Fais ton bilan", "Dix questions pour voir par quoi commencer"], ["/quiz/", "Teste ton niveau", "Douze affirmations, vrai ou faux"], ["/guides/", "Suis un guide", "Premier emploi, achat, naissance, retraite"], ["/ce-qui-change/", "Regarde ce qui change", "Les nouveautés du mois, triées"], ["/aide/", "Trouve de l'aide", "Dettes, arnaque, litige : les services gratuits"]].map((x) => ligneLien(...x)).join("")}</div></div>${motDuJour()}</div></section>
 ${bandeLettre()}
 <section class="sec0"><div class="cad duo31 milieu"><div class="pile g24"><h2 class="t2">Ton patrimoine sur un seul écran</h2><p class="chapo">${T("Limpide Finance, l'application, arrive sur Google Play. Tes données restent sur ton téléphone.")}</p><a class="bt li debut" href="/application/">${T("Découvrir l'application")}</a></div>
 <div class="vitrine">${image("/assets/img/application/synthese.webp", "Écran de synthèse de l'application, avec des données fictives", { classe: "ecran", l: 640, h: 1385 })}</div></div></section>`,
@@ -110,14 +119,14 @@ export function question() {
   return {
     url: "/question/", actif: "explorer", ariane: [["/explorer/", "Comprendre"], "Pose ta question"], scripts: ["question"],
     titre: "Pose ta question sur l'argent : réponses sourcées",
-    description: "Pose une question sur l'épargne, l'impôt, le crédit ou la retraite. La réponse vient des pages vérifiées de Limpide, sans IA ni donnée envoyée.",
+    description: "Pose une question sur l'épargne, l'impôt, le crédit ou la retraite. La réponse vient des pages vérifiées de Limpide, avec sa source et son lien.",
     corps: `<section class="sec tetp"><div class="cad pile g32">${fil([["/", "Accueil"], ["/explorer/", "Comprendre"], "Pose ta question"])}
 <div class="pile g24"><h1 class="t1b">Pose ta question</h1><p class="chapo">${T("Limpide cherche dans ses pages déjà vérifiées et t'affiche la réponse, avec son lien.")}</p>
 <form class="chercheur" role="search" data-question><label class="vh" for="question">Ta question</label><input id="question" class="ch rond geante" type="text" maxlength="200" placeholder="${T("Peut-on avoir deux Livrets A ?")}" autocomplete="off"><button class="bt or" type="submit">Chercher</button></form>
 <div class="rang g8" data-exemples hidden>${EXEMPLES.map((q) => `<button type="button" class="fi">${T(q)}</button>`).join("")}</div></div>
 <div class="pile g24" data-reponses role="status" aria-live="polite"></div>
 <noscript><p class="boite">${T("Cette page a besoin de JavaScript. Toutes les notions restent accessibles depuis la page Comprendre.")}</p></noscript></div></section>
-<section class="sec pan"><div class="cad duo13"><h2 class="t2">Comment ça marche</h2><ul class="rg listeT3"><li>${T("Les réponses sont écrites et relues par Limpide. Aucune IA ne rédige ici.")}</li><li>${T("La recherche se fait dans ton navigateur. Ta question ne part nulle part.")}</li><li>${T("Une question sur ta situation demande un professionnel. Son inscription se vérifie sur orias.fr.")}</li></ul></div></section>`,
+<section class="sec pan"><div class="cad duo13"><h2 class="t2">Comment ça marche</h2><ul class="rg listeT3"><li>${T(`Les réponses sont écrites et relues par Limpide.${site.assistant ? "" : " Aucune IA ne rédige ici."}`)}</li><li>${T(site.assistant ? "La recherche se fait dans ton navigateur. L'assistant, facultatif, demande ton accord avant tout envoi." : "La recherche se fait dans ton navigateur. Ta question ne part nulle part.")}</li><li>${T("Une question sur ta situation demande un professionnel. Son inscription se vérifie sur orias.fr.")}</li></ul></div></section>`,
   };
 }
 
@@ -152,7 +161,7 @@ export function notion(x) {
   const liees = x.liees.map(n).filter((y) => y !== suite).slice(0, suite ? 4 : 5);
   const crypto = x.slug === "cryptomonnaies";
   const adresse = `${site.url}${x.url}`;
-  const video = e?.video;
+  const video = e?.video, resume = cheminResume(x), audio = audios.find((a) => a.notion === x.slug);
   const lecteur = e ? `<div class="pile g16"><div class="video" data-video="${video?.id ?? ""}" data-titre="${T(`Épisode ${e.n} : ${x.nom}`)}">${couvertureEpisode(e, "r20 r916", "320px", `Couverture de l'épisode ${e.n} : ${x.nom}`)}${video ? `<a class="bt or" href="${video.url}" rel="noopener">${ico.lire}<span>${T("Regarder l'épisode")}</span></a>` : `<a class="bt or" href="${site.reseaux[0].url}" rel="noopener"><span>Voir sur Instagram</span></a>`}</div>
 <p class="pt">${T(video ? "La lecture charge YouTube : rien n'est chargé avant ton clic." : `Épisode ${e.n}, déjà sur Instagram. Il arrive bientôt sur YouTube.`)}</p></div>` : "";
   return {
@@ -169,11 +178,11 @@ export function notion(x) {
 <section class="sec tetp court"><div class="cad pile g32">${fil([["/", "Accueil"], [`/${x.rubrique}/`, x.rubriqueNom], x.nom])}
 <div class="duo fin"><div class="pile g24"><h1 class="t1b">${T(x.h1)}</h1><p class="chapo">${T(x.definition)}</p><p class="pt">${T([`Vérifié en ${x.verifie}`, `${minutes} ${minutes > 1 ? "minutes" : "minute"} de lecture`, e ? `épisode ${e.n}` : ""].filter(Boolean).join(" · "))}</p></div>
 ${e?.cadre ? image(e.couverture.objet.src, `${e.alt} : l'image de l'épisode ${e.n}`, { srcset: e.couverture.objet.srcset, sizes: "(min-width: 700px) 600px, 92vw", classe: "r20 r1079 sans-impression", vite: true }) : `<div class="affiche sans-impression" aria-hidden="true"><span class="geant">${T(x.chiffres[0][0])}</span><span class="t4">${T(majuscule(x.chiffres[0][1]))}</span></div>`}</div>
-${actions({ url: x.url, titre: x.h1, ecoute: true, partie: "haut" })}</div></section>
+${audio ? `<div class="pile g8 sans-impression"><p class="demi">${T(`Écouter, ${Math.max(1, Math.round(audio.duree / 60))} min`)}</p><audio controls preload="none" src="${audio.fichier}"></audio></div>` : ""}${actions({ url: x.url, titre: x.h1, ecoute: !audio, partie: "haut" })}</div></section>
 <section class="pan enbref"><div class="cad"><h2 class="vh">En bref</h2><dl class="trio">${x.chiffres.map(([c, l]) => `<div class="pile g8"><dt class="txt">${T(majuscule(l))}</dt><dd class="geant chiffre">${T(c)}</dd></div>`).join("")}</dl></div></section>
 <section class="sec"><div class="cad duo13 debut-grille">
 <aside class="pile g32 sans-impression"><nav aria-label="Sommaire" class="pile sommaire"><h2 class="t4">Dans cette page</h2>${x.sections.map((s, i) => `<a href="#partie-${i + 1}">${T(s[0])}</a>`).join("")}<a href="#quiz">${T("Vrai ou faux ?")}</a><a href="#questions">Questions fréquentes</a></nav>
-${lecteur}</aside>
+${lecteur}${resume ? `<div class="pile g12 resume"><h2 class="t4">${T("Le résumé en image")}</h2><a href="${resume}" download="limpide-${x.slug}.jpg">${image(resume, `Résumé de la notion ${x.nom} : la définition, trois chiffres et la phrase à retenir.`, { classe: "r16", l: 1080, h: 1350 })}</a><a class="lien debut t16" href="${resume}" download="limpide-${x.slug}.jpg">${T("Télécharger l'image")}</a></div>` : ""}</aside>
 <div class="pile g48" data-lecture>${x.sections.map((s, i) => `<section id="partie-${i + 1}" class="pile g16"><h2 class="t3 titre">${T(s[0])}</h2><div class="corps">${definir(md(s[1]))}</div></section>`).join("\n")}
 <section class="boite pile g12"><h2 class="t4">À savoir</h2><p class="txt">${T(x.aSavoir)}</p>${crypto ? `<p class="txt fort">${T(site.risqueCrypto)}</p>` : ""}</section>
 ${outil ? `<a class="boite entre milieu sans-impression" href="/outils/${outil.slug}/"><span class="pile g8"><span class="t3">${T(outil.nom)}</span><span class="txt">${T(outil.resume)}</span></span><span class="bt">${T("Ouvrir l'outil")}</span></a>` : ""}
@@ -181,7 +190,7 @@ ${e ? `<section class="pile g16 sans-impression"><h2 class="t3">${T("Transcripti
 <section class="sec pan sans-impression" id="quiz"><div class="cad pile g32"><h2 class="t2">${T("Vrai ou faux ?")}</h2><div class="faq" data-quiz>${x.quiz.map(([a, v, r]) => `<details data-vrai="${v}"><summary>${T(a)}</summary><p class="txt"><strong>${v ? "Vrai." : "Faux."}</strong> ${T(r)}</p></details>`).join("")}</div></div></section>
 <section class="sec sans-impression" id="questions"><div class="cad duo31">${faq(x.faq)}
 <div class="pile g24"><h2 class="t3">Continuer</h2><div class="rg">${suite ? ligneLien(suite.url, suite.nom, `Épisode suivant · ${e.suivant.n}`) : ""}${liees.map((y) => ligneLien(y.url, y.nom, `${y.chiffres[0][0]} · ${y.chiffres[0][1]}`)).join("")}</div></div></div></section>
-<section class="sec0"><div class="cad pile g24">${actions({ url: x.url, titre: x.h1, partie: "bas" })}${sources(x.sources, x.verifie)}</div></section></article>`,
+<section class="sec0"><div class="cad pile g24"><button type="button" class="bt debut sans-impression" data-lu aria-pressed="false" hidden>Marquer comme lue</button>${actions({ url: x.url, titre: x.h1, partie: "bas" })}${sources(x.sources, x.verifie)}</div></section></article>`,
   };
 }
 

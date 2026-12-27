@@ -89,6 +89,10 @@ function texteVisible(html) {
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<head[\s\S]*?<\/head>/i, " ")
     .replace(/<(ol|div)\b[^>]*data-verif="source"[\s\S]*?<\/\1>(?=\s*(<div class="commandes"|<\/details>))/gi, " ")
+    // Lettres types : la personne parle en son nom, le « je » y est normal. Graphiques et codes à copier : pas des phrases.
+    .replace(/<!--lettre-->[\s\S]*?<!--\/lettre-->/g, " ")
+    .replace(/<svg[\s\S]*?<\/svg>/gi, " ")
+    .replace(/<textarea[\s\S]*?<\/textarea>/gi, " ")
     .replace(/<option[\s\S]*?<\/option>/gi, " ")
     .replace(/<\/(p|li|h[1-6]|dt|dd|td|th|summary|label|legend|output|div|section|header|footer|nav|ul|button|main)>|<span class="(?:pt|t\d|txt|gros|geant|situ|demi|fort|pile)[^>]*>|<\/a>/gi, "\n")
     .replace(/<br\s*\/?>/gi, "\n")
@@ -116,7 +120,7 @@ function controlerTexte(fichier, lignes) {
 const TITRES = new Map(), DESCRIPTIONS = new Map(), ANCRES = new Map(), CIBLES = [];
 function controlerPage(fichier, html, pagesExistantes) {
   const titre = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "", description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
-  const indexable = !/(404|merci|confirmee|favoris|hors-ligne)/.test(fichier);
+  const indexable = !/(404|merci|confirmee|favoris|hors-ligne|integrer|inviter)/.test(fichier);
   if (indexable) {
     if (titre.length > 70) avertir(fichier, `titre de ${titre.length} caractères`);
     if (description.length > 165 || description.length < 60) avertir(fichier, `description de ${description.length} caractères`);

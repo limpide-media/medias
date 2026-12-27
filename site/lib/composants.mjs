@@ -20,6 +20,7 @@ const MENU = [
   ["/explorer/", "Comprendre", "explorer"],
   ["/episodes/", "Regarder", "episodes"],
   ["/outils/", "Outils", "outils"],
+  ["/guides/", "Guides", "guides"],
   ["/glossaire/", "Glossaire", "glossaire"],
   ["/application/", "Application", "application"],
 ];
@@ -30,10 +31,11 @@ export const tete = (actif) => `<header class="tete"><div class="cad">
 <div class="outi">
 <a class="bt li pe bur" href="/newsletter/">Newsletter</a>
 <a class="ic" href="/explorer/#recherche" aria-label="Chercher">${ico.loupe}</a>
+<button type="button" class="ic lecture-b" data-reglages aria-label="Réglages de lecture" hidden><span aria-hidden="true">Aa</span></button>
 <button type="button" class="ic" id="bouton-theme" aria-label="Thème sombre" aria-pressed="false" hidden>${ico.jour}</button>
 <button type="button" class="ic mob" id="bouton-menu" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile" hidden><span class="ouvert">${ico.croix}</span><span class="ferme">${ico.menu}</span></button>
 </div></div>
-<nav class="cad menu" id="menu-mobile" aria-label="Menu" hidden>${[...MENU, ["/question/", "Pose ta question"], ["/newsletter/", "Newsletter"], ["/favoris/", "Mes favoris"], ["/contact/", "Contact"]].map(([u, n]) => `<a href="${u}">${n}${ico.fleche}</a>`).join("")}</nav>
+<nav class="cad menu" id="menu-mobile" aria-label="Menu" hidden>${[...MENU, ["/parcours/", "Parcours"], ["/question/", "Pose ta question"], ["/newsletter/", "Newsletter"], ["/favoris/", "Mon espace"], ["/contact/", "Contact"]].map(([u, n]) => `<a href="${u}">${n}${ico.fleche}</a>`).join("")}<button type="button" class="nu" data-reglages hidden>Réglages de lecture${ico.fleche}</button></nav>
 </header>`;
 
 const colonne = (titre, liens) => `<div><h2>${T(titre)}</h2>${liens.map(([u, n]) => `<a href="${u}">${T(n)}</a>`).join("")}</div>`;
@@ -42,8 +44,10 @@ export const pied = () => `<footer class="pied"><div class="cad pile g48">
 <div class="rang">${site.reseaux.map((r) => `<a class="bt li pe" href="${r.url}" rel="noopener">${r.nom}</a>`).join("")}</div></div>
 <nav class="col" aria-label="Pied de page">
 ${colonne("Comprendre", rubriques.map((r) => [r.url, r.nom]))}
-${colonne("Repères", [["/debuter/", "Débuter"], ["/question/", "Pose ta question"], ["/outils/", "Outils"], ["/glossaire/", "Glossaire"], ["/chiffres-cles/", "Chiffres clés"], ["/calendrier/", "Calendrier"], ["/carrousels/", "Carrousels"]])}
-${colonne("Limpide", [["/a-propos/", "À propos"], ["/methode/", "Méthode et sources"], ["/newsletter/", "Newsletter"], ["/application/", "Application"], ["/contact/", "Contact"], ["/favoris/", "Mes favoris"]])}
+${colonne("Apprendre", [["/debuter/", "Débuter"], ["/parcours/", "Parcours"], ["/quiz/", "Quiz de niveau"], ["/portefeuille-fictif/", "Portefeuille fictif"], ["/parents/", "Parents et enseignants"], ["/question/", "Pose ta question"], ["/glossaire/", "Glossaire"]])}
+${colonne("Agir", [["/bilan/", "Bilan en 10 questions"], ["/guides/", "Guides de vie"], ["/lettres/", "Lettres types"], ["/listes/", "Listes à cocher"], ["/verifier-une-offre/", "Vérifier une offre"], ["/aide/", "Trouver de l'aide"], ["/outils/", "Outils"]])}
+${colonne("Suivre", [["/carrousels/", "Carrousels"], ["/dossiers/", "Dossiers"], ["/ce-qui-change/", "Ce qui change"], ["/chiffres-cles/", "Chiffres clés"], ["/courbes/", "Courbes des taux"], ["/calendrier/", "Calendrier"], ["/alertes/", "Alertes arnaques"]])}
+${colonne("Limpide", [["/a-propos/", "À propos"], ["/methode/", "Méthode et sources"], ["/newsletter/", "Newsletter"], ["/application/", "Application"], ["/contact/", "Contact"], ["/favoris/", "Mon espace"]])}
 ${colonne("Informations", [["/mentions-legales/", "Mentions légales"], ["/confidentialite/", "Confidentialité"], ["/accessibilite/", "Accessibilité"], ["/plan-du-site/", "Plan du site"], ["/flux.xml", "Flux RSS"]])}
 </nav>
 <p class="pt">${T(`${site.mention} Voix de synthèse (elevenlabs.io) et images générées par IA. © ${new Date().getFullYear()} Limpide Finance.`)}</p>
@@ -84,7 +88,7 @@ export function inscription(liste, { etiquette = "Ton adresse e-mail", classeEti
 <input id="${id}" class="ch" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="prenom@exemple.fr" required maxlength="254">
 <label class="accord"><input type="checkbox" name="OPT_IN" value="1" required><span>${T(l.accord)} <a href="/confidentialite/">Voir la page Confidentialité</a></span></label>
 <div class="vh" aria-hidden="true"><label for="${id}-verif">Laisse ce champ vide</label><input id="${id}-verif" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
-<input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
+${liste === "newsletter" ? '<input type="hidden" name="PARRAIN" value="">' : ""}<input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
 <button type="submit" class="bt">${T(l.bouton)}</button>
 <p class="pt">${T(note)}</p></fieldset>
 ${!cible && site.mode !== "production" ? `<p class="afaire">À relier : variable ${l.variable}.</p>` : ""}</form>`;
@@ -112,3 +116,16 @@ ${bas ? `<button type="button" class="bt li pe" data-partager hidden>Partager</b
 };
 
 export const sources = (liste, mois) => `<p class="pt">${T(`${site.mention} Sources : ${liste} · ${mois}.`)}</p>`;
+
+// Liste à cocher : utilisable sans JavaScript, mémorisée sur l'appareil quand il est là.
+// Chaque point : "texte" ou ["texte", "précision"].
+export const listeACocher = (cle, points, titre = "Ta liste à cocher") => `<div class="pile g24" data-cocher="${cle}"><div class="entre milieu"><h2 class="t2">${T(titre)}</h2><p class="fort" role="status" data-cochees></p></div>
+<ol class="cases">${points.map((p, i) => { const [t, d] = Array.isArray(p) ? p : [p]; return `<li><label class="accord"><input type="checkbox" value="${i}"><span class="pile g4"><span class="t4 t18">${T(t)}</span>${d ? `<span class="txt t16">${T(d)}</span>` : ""}</span></label></li>`; }).join("")}</ol>
+<div class="rang sans-impression" data-boutons-liste hidden><button type="button" class="bt pe" data-imprimer-liste>Imprimer la liste</button><button type="button" class="bt li pe" data-decocher>Tout décocher</button></div></div>`;
+
+const objets = { verre: "Un verre qui se remplit sous une ampoule", robinet: "Un robinet de cuivre d'où coule un filet d'eau", oranges: "Une orange qui tombe dans un bol", tarte: "Une tarte découpée en parts inégales", bougie: "Une bougie allumée sous la pluie, à l'abri d'un parapluie", phare: "Un feu de détresse allumé sous la pluie", leurre: "Un leurre de pêche brillant au bout d'un fil" };
+export const objet = (cle, vite = false) => image(`/assets/img/objets/${cle}.webp`, objets[cle], { classe: "r20 r1079 sans-impression", l: 1080, h: 790, vite });
+
+export const chiffres3 = (liste) => `<section class="pan enbref"><div class="cad"><h2 class="vh">En bref</h2><dl class="trio">${liste.map(([c, l]) => `<div class="pile g8"><dt class="txt">${T(l.replace(/^./u, (x) => x.toUpperCase()))}</dt><dd class="geant chiffre">${T(c)}</dd></div>`).join("")}</dl></div></section>`;
+export const faqLd = (questions) => ({ "@type": "FAQPage", mainEntity: questions.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) });
+export const impressionTete = (url) => `<p class="impression cad" aria-hidden="true"><span class="logo">limpide<i>.</i></span><span>${T(`${site.url}${url}`.replace(/^https?:\/\//, ""))}</span></p>`;

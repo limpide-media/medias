@@ -10,8 +10,8 @@ export default {
   definition: "Une arnaque au placement suit souvent trois étapes : un appât, une mise en confiance, puis le blocage de l'argent. Avant de verser, vérifie que la société est autorisée et absente des listes noires.",
   chiffres: [
     ["1 351", "noms ajoutés aux listes noires en 2025"],
-    ["16 %", "des Français disent avoir déjà été victimes"],
-    ["32 %", "chez les moins de 35 ans"],
+    ["21 %", "des Français disent avoir déjà été victimes, fin 2026"],
+    ["66 %", "des signalements à l'ACPR visent de faux placements"],
   ],
   sections: [
     ["Les trois étapes", `1. **L'appât** : un message ou une publicité promet un livret très bien payé ou une crypto « garantie ».
@@ -35,7 +35,7 @@ export default {
   ],
   quiz: [
     ["Un rendement élevé et garanti est un signal d'alerte.", true, "Le Livret A, garanti par l'État, rapporte 1,7 %."],
-    ["Les personnes âgées sont les seules visées.", false, "32 % des moins de 35 ans disent avoir déjà été victimes."],
+    ["Les personnes âgées sont les seules visées.", false, "En 2025, 32 % des moins de 35 ans disaient avoir déjà été victimes."],
     ["L'AMF peut t'appeler pour proposer un placement.", false, "Elle ne contacte jamais la première par téléphone ou messagerie."],
   ],
   liees: ["virement-instantane","faillite-banque","livret-a","or","cryptomonnaies"],

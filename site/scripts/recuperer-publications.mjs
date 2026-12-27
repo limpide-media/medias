@@ -163,8 +163,23 @@ async function decliner(source, base, largeurs, ratio, decalageHaut = 0) {
 }
 
 // Texte des images : seules les clés connues sont gardées, en texte simple et de longueur bornée.
+// Deux formats acceptés : { images: […] }, celui du site, et { slides: […] }, celui que la chaîne dépose à côté des images.
+// Les étiquettes des images sont en capitales : « TES IMPÔTS » devient « Tes impôts », les sigles restent.
+const SIGLES = /\b(bce|fed|cac|pib|per|pea|ptz|lep|ldds|etf|scpi|smic|opep)\b/g;
+const casse = (v) => { const t = nettoyerLigne(v).toLowerCase().replace(SIGLES, (m) => m.toUpperCase()); return t ? t[0].toUpperCase() + t.slice(1) : ""; };
+function depuisChaine(slides) {
+  return slides.filter((x) => x && x.role !== "couverture" && Number(x.n) !== 1).sort((a, b) => Number(a.n) - Number(b.n)).map((x) => {
+    if (x.role === "conclusion" || Array.isArray(x.agenda)) {
+      const points = (Array.isArray(x.agenda) ? x.agenda : []).map((l) => (Array.isArray(l) ? (/^\d{1,2}$/.test(nettoyerLigne(l[0])) ? nettoyerLigne(l[1]) : l.map(nettoyerLigne).filter(Boolean).join(" : ")) : nettoyerLigne(l)));
+      const kicker = casse(x.kicker);
+      return { titre: kicker || "Le mémo à garder", points };
+    }
+    const chiffre = nettoyerLigne(x.chiffre), titre = nettoyerLigne(x.titre);
+    return { surtitre: casse(x.categorie), titre: chiffre && !titre.includes(chiffre) ? `${chiffre} : ${titre}` : titre, texte: x.corps, repere: casse(x.label) || "Pour toi", exemple: x.pour_toi, sources: x.source };
+  });
+}
 function textesImages(brut) {
-  const liste = Array.isArray(brut?.images) ? brut.images : [];
+  const liste = Array.isArray(brut?.images) ? brut.images : Array.isArray(brut?.slides) ? depuisChaine(brut.slides) : [];
   const court = (v, n) => nettoyerLigne(v).slice(0, n);
   return liste.slice(0, SLIDES_MAX).map((x) => {
     const sortie = { titre: court(x?.titre, 200) };

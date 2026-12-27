@@ -46,16 +46,15 @@ ${indexable ? "" : '<meta name="robots" content="noindex, nofollow">\n'}<meta na
 <link rel="preload" href="/assets/polices/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/limpide.css">
 <script src="/assets/js/theme.js"></script>
-${["commun", ...(p.scripts ?? [])].map((s) => `<script type="module" src="/assets/js/${s}.js"></script>`).join("\n")}
+${site.assistant && p.url === "/question/" ? `<meta name="limpide-assistant" content="${site.assistant}">\n` : ""}${[...(p.nu ? [] : ["commun"]), ...(p.scripts ?? [])].map((s) => `<script type="module" src="/assets/js/${s}.js"></script>`).join("\n")}
 ${site.mesure ? `<meta name="limpide-mesure" content="${site.mesure}">\n<script type="module" src="/assets/js/mesure.js"></script>\n` : ""}${donnees.length ? `<script type="application/ld+json">${jsonld({ "@context": "https://schema.org", "@graph": donnees })}</script>\n` : ""}</head>
 <body>
-<a class="evitement" href="#contenu">Aller au contenu</a>
-<div class="page">
-${site.mode === "production" ? "" : '<aside class="apercu" aria-label="État du site">Aperçu de travail. Ce site n’est pas encore publié.</aside>\n'}${tete(p.actif)}
+${p.nu ? "" : '<a class="evitement" href="#contenu">Aller au contenu</a>\n'}<div class="page${p.nu ? " nue" : ""}">
+${site.mode === "production" || p.nu ? "" : '<aside class="apercu" aria-label="État du site">Aperçu de travail. Ce site n’est pas encore publié.</aside>\n'}${p.nu ? "" : tete(p.actif)}
 <main id="contenu">
 ${p.corps}
 </main>
-${pied()}
+${p.nu ? "" : pied()}
 </div>
 </body>
 </html>

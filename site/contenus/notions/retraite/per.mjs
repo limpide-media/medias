@@ -2,6 +2,7 @@ export default {
   rubrique: "retraite",
   slug: "per",
   nom: "PER",
+  outil: "versement-per",
   motCle: "per",
   motsCles: ["plan épargne retraite","plafond per 2026","per déduction impôt","déblocage per"],
   titreSeo: "PER : déduction d'impôt, plafond et déblocage",

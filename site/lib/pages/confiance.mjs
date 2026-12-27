@@ -5,6 +5,11 @@ import { corrections } from "../../contenus/corrections.mjs";
 import { OUTILS } from "./outils.mjs";
 import { dateLongue } from "../dates.mjs";
 import * as site from "../site.mjs";
+import { guides } from "../../contenus/guides.mjs";
+import { lettresTypes } from "../../contenus/lettres-types.mjs";
+import { listes } from "../../contenus/listes.mjs";
+import { parcours } from "../../contenus/parcours.mjs";
+import { dossiers } from "../../contenus/dossiers.mjs";
 
 const apercu = site.mode !== "production";
 const objet = (k, alt, classe = "r20 r1079") => image(`/assets/img/objets/${k}.webp`, alt, { classe, l: 1080, h: 790 });
@@ -119,7 +124,12 @@ export function plan(pages) {
     corps: `${tetePage(["Plan du site"], "Toutes les pages", `${pages} pages : ${notions.length} notions, ${OUTILS.length} outils, ${carrousels.length} carrousels et les pages pratiques.`)}<section class="sec0"><div class="cad colonnes">${[
       ...rubriques.map((r) => bloc(r.nom, r.url, r.notions.map((x) => [x.url, x.nom]))),
       bloc("Outils", "/outils/", OUTILS.map((o) => [`/outils/${o.slug}/`, o.nom])),
-      bloc("Repères", "/explorer/", [["/debuter/", "Débuter"], ["/question/", "Pose ta question"], ["/glossaire/", "Glossaire"], ["/chiffres-cles/", "Chiffres clés"], ["/calendrier/", "Calendrier"]]),
+      bloc("Guides", "/guides/", [...guides.map((g) => [`/guides/${g.slug}/`, g.nom]), ["/bilan/", "Bilan en 10 questions"], ["/verifier-une-offre/", "Vérifier une offre"], ["/aide/", "Où trouver de l'aide"], ["/alertes/", "Alertes arnaques"], ["/parler-d-argent/", "Parler d'argent"]]),
+      bloc("Lettres types", "/lettres/", lettresTypes.map((l) => [`/lettres/${l.slug}/`, l.nom])),
+      bloc("Listes à cocher", "/listes/", listes.map((l) => [`/listes/${l.slug}/`, l.nom])),
+      bloc("Parcours", "/parcours/", [...parcours.map((x) => [`/parcours/${x.slug}/`, x.nom]), ["/debuter/", "Débuter"], ["/quiz/", "Quiz de niveau"], ["/portefeuille-fictif/", "Portefeuille fictif"], ["/parents/", "Parents et enseignants"]]),
+      bloc("Dossiers", "/dossiers/", dossiers.map((d) => [`/dossiers/${d.slug}/`, d.nom])),
+      bloc("Repères", "/explorer/", [["/question/", "Pose ta question"], ["/glossaire/", "Glossaire"], ["/chiffres-cles/", "Chiffres clés"], ["/courbes/", "Courbes des taux"], ["/ce-qui-change/", "Ce qui change"], ["/calendrier/", "Calendrier"]]),
       bloc("Regarder", "/episodes/", [["/episodes/", `Les ${episodes.length} épisodes`], ["/carrousels/", "Tous les carrousels"], ...carrousels.map((c) => [c.page, c.titre])]),
       bloc("Limpide", "/a-propos/", [["/a-propos/", "À propos"], ["/methode/", "Méthode et sources"], ["/newsletter/", "Newsletter"], ["/application/", "Application"], ["/contact/", "Contact"]]),
       bloc("Informations", "/mentions-legales/", [["/mentions-legales/", "Mentions légales"], ["/confidentialite/", "Confidentialité"], ["/accessibilite/", "Accessibilité"], ["/flux.xml", "Flux RSS"]]),

@@ -177,6 +177,10 @@ select.ch{appearance:none;background-image:linear-gradient(45deg,transparent 50%
 :root[data-espace] .page :is(.txt,.corps,.chapo,.faq p,.papier){line-height:1.85;letter-spacing:.02em;word-spacing:.08em}
 :root[data-calme],:root[data-calme] *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 .lecture-b span{font-weight:800;font-size:16px;letter-spacing:-.04em}@media (max-width:419px){.outi .lecture-b{display:none}}/* le réglage reste dans le menu mobile */
+/* Compte */
+@media (max-width:699px){.outi .compte-b{display:none}}/* le lien reste dans le menu mobile */
+.annonce:empty{position:absolute}.annonce.erreur{border-left:4px solid var(--o);padding-left:12px;font-weight:600;color:var(--encre)}
+.reglages{display:flex;flex-direction:column}.reglages li{border-top:1px solid var(--trait2);padding:16px 0}
 .menu button{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:60px;font-size:24px;font-weight:700;letter-spacing:-.03em;text-align:left}
 .panneau{border:0;border-radius:20px;padding:clamp(24px,3cqi,40px);max-width:min(560px,calc(100vw - 32px));width:100%;background:var(--papier);color:var(--encre);box-shadow:0 24px 80px rgb(0 0 0/.3)}.panneau:not([open]){display:none}.panneau::backdrop{background:rgb(11 11 12/.6)}
 .puce.grise span{background:var(--panneau)}.pan .puce.grise span,.boite .puce.grise span{background:var(--papier)}.page .puce.grise input:checked+span{background:var(--encre);color:var(--papier)}

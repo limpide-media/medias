@@ -20,6 +20,7 @@ if (espace) {
     un("[data-badges]", espace).replaceChildren(...liste.sort((a, b) => b.obtenu - a.obtenu || b.part - a.part).map((b) => creer("li", { class: b.obtenu ? "badge obtenu" : "badge" }, creer("span", { class: "t4" }, b.nom), creer("span", { class: "pt" }, b.obtenu ? "Obtenu" : b.part > 0 ? `${b.regle} · ${Math.round(b.part * 100)} %` : b.regle))));
   };
   majProgres(); montrer(espace);
+  document.addEventListener("limpide:espace", () => { afficher(); majProgres(); }); // le compte vient d'apporter une version plus récente
 
   // Transfert : les données voyagent dans la partie du lien placée après « # », que le navigateur n'envoie à aucun serveur.
   const enTexte = (o) => { let b = ""; for (const x of new TextEncoder().encode(JSON.stringify(o))) b += String.fromCharCode(x); return btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };

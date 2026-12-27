@@ -124,5 +124,8 @@ if (defs.length) {
   addEventListener("resize", () => fermer());
 }
 
+// Compte facultatif : la synchronisation se charge seulement sur un appareil connecté.
+if (racine.dataset.compte && memoire.lire("compte", false) === true) import("./synchro.js").then((m) => m.demarrer()).catch(() => {});
+
 // Site installable et lecture hors ligne
 if ("serviceWorker" in navigator && isSecureContext) addEventListener("load", () => navigator.serviceWorker.register(adresse("/sw.js"), { scope: adresse("/") }).catch(() => {}));

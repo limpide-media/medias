@@ -91,6 +91,7 @@ jobs:
           LIMPIDE_HEBERGEUR: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_HEBERGEUR || '' }}
           LIMPIDE_GOOGLE_PLAY: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_GOOGLE_PLAY || '' }}
           LIMPIDE_ASSISTANT_URL: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_ASSISTANT_URL || '' }}
+          LIMPIDE_COMPTE: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_COMPTE || '' }}
         run: |
           npm run donnees -- --local ..
           npm run images

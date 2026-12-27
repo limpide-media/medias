@@ -13,7 +13,7 @@
     "nettoyer": "node -e \"require('node:fs').rmSync('_site',{recursive:true,force:true})\"",
     "construire": "npm run nettoyer --silent && eleventy --quiet",
     "apercu": "npm run images && eleventy --serve",
-    "tester": "node scripts/tester-calculs.mjs && node scripts/tester-pages.mjs",
+    "tester": "node scripts/tester-calculs.mjs && node scripts/tester-pages.mjs && node --no-warnings scripts/tester-compte.mjs",
     "verifier": "npm run tester && node scripts/verifier-site.mjs",
     "tout": "npm run donnees && npm run images && npm run construire && npm run verifier",
     "fraicheur": "node scripts/fraicheur.mjs",

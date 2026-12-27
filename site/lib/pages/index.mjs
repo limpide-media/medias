@@ -9,6 +9,7 @@ import * as a from "./confiance.mjs";
 import * as agir from "./agir.mjs";
 import * as apprendre from "./apprendre.mjs";
 import * as media from "./media.mjs";
+import * as compte from "./compte.mjs";
 
 const pages = [
   c.accueil(), c.explorer(), c.debuter(), c.question(),
@@ -17,7 +18,7 @@ const pages = [
   o.pageOutils(), ...o.OUTILS.map(o.outil), ...o.OUTILS.map(o.outilIntegre),
   ...agir.toutes(), ...apprendre.toutes(), ...media.toutes(),
   p.pageGlossaire(), p.pageChiffres(), p.pageCalendrier(),
-  s.newsletter(), ...s.archives(), s.application(), s.favoris(), ...s.messages(),
+  s.newsletter(), ...s.archives(), s.application(), s.favoris(), ...compte.toutes(), ...s.messages(),
   a.apropos(), a.methode(), a.contact(), a.mentions(), a.confidentialite(), a.accessibilite(),
   a.horsLigne(), a.introuvable(),
 ];

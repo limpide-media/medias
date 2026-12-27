@@ -16,6 +16,7 @@ Aucun serveur, aucune base de données, aucun secret, aucun cookie.
 | `contenus/parcours.mjs`, `parents.mjs` | Parcours d'apprentissage, fiches pour les parents et les enseignants |
 | `contenus/dossiers.mjs`, `courbes.mjs`, `changements.mjs`, `emission.mjs`, `audio.mjs`, `questions-lecteurs.mjs` | Dossiers d'actualité, séries de taux, page du mois, émission, versions audio, questions des lecteurs |
 | `assistant/` | Assistant facultatif de la page Question, éteint par défaut (voir son README) |
+| `compte/` | Compte facultatif, sans mot de passe, éteint par défaut (voir son README) |
 | `contenus/departements.mjs` | Taux départementaux des droits de mutation |
 | `lib/` | Données, composants, pages et fichiers techniques, en JavaScript simple |
 | `src/pages.11ty.js`, `src/fichiers.11ty.js` | Produisent toutes les pages, puis le plan, le flux, l'agenda, la recherche, les en-têtes |
@@ -46,7 +47,7 @@ L'aperçu affiche un bandeau « Aperçu de travail » et les éléments encore �
 3. Reporter le chiffre dans `chiffres.mjs`, et dans `calculs.js` si un outil l'utilise.
 4. Après la mise en ligne, ajouter une ligne dans `corrections.mjs` si c'est une erreur corrigée.
 
-Les chiffres à relire à date fixe : barème de l'impôt (`calculs.js`, loi de finances), taux des livrets (1er février et 1er août), taux d'usure (chaque trimestre), droits de mutation (`departements.mjs`), calendrier (chaque janvier).
+Les chiffres à relire à date fixe : barème de l'impôt (`calculs.js`, loi de finances), taux des livrets (1er février et 1er août), taux d'usure (chaque trimestre), droits de mutation (`departements.mjs`), calendrier (chaque janvier), années de Bourse du portefeuille fictif (`bourse-jeu.mjs`, chaque janvier).
 
 ### Rendez-vous d'écriture
 
@@ -80,6 +81,7 @@ GitHub affiche cette liste dans le résumé de chaque construction. Elle ne bloq
 | `LIMPIDE_HEBERGEUR` | `cloudflare`, `ovh` ou `github` | Mentions légales, confidentialité |
 | `LIMPIDE_GOOGLE_PLAY` | Adresse de la fiche Google Play, à la sortie de l'application | Page Application |
 | `LIMPIDE_ASSISTANT_URL` | Adresse de l'assistant (facultatif, voir `assistant/README.md`) | Page Question, confidentialité |
+| `LIMPIDE_COMPTE` | `oui` quand le service du compte répond (facultatif, voir `compte/README.md`) | Page Mon compte, Mon espace, confidentialité |
 | `LIMPIDE_MESURE_AUDIENCE` | Identifiant de la mesure sans cookie, 32 caractères (facultatif) | Toutes les pages, avec un bouton de refus |
 | `LIMPIDE_SITE_EN_LIGNE` | `oui` pour publier | Action GitHub |
 
@@ -103,7 +105,7 @@ Ce parcours n'a pas pu être testé sans compte Brevo.
 
 1. Faire relire les pages Mentions légales, Confidentialité et Méthode par un juriste.
 2. Passer `mentionsLegales`, `confidentialite` et `methode` à `true` dans `validations.json`.
-3. Créer les variables du tableau ci-dessus.
+3. Créer les variables du tableau ci-dessus. Avec le compte, passer aussi `conditionsCompte` à `true`.
 4. **Settings › Pages › Build and deployment › Source : GitHub Actions**.
 5. Créer la variable `LIMPIDE_SITE_EN_LIGNE` avec la valeur `oui`, puis relancer l'action « Site » (**Run workflow**).
 

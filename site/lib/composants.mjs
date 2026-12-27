@@ -13,6 +13,7 @@ export const ico = {
   croix: svg(20, '<path d="M4 4l12 12M16 4 4 16"/>', trait),
   jour: svg(20, '<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/>'),
   lire: svg(22, '<path d="M6 3.5v15l13-7.5z" fill="currentColor"/>'),
+  compte: svg(20, '<circle cx="10" cy="6.5" r="3.8"/><path d="M2.8 18c.6-4 3.4-6 7.2-6s6.6 2 7.2 6"/>', trait),
   fleche: svg(22, '<path d="M3 11h16M12 4l7 7-7 7"/>', trait),
 };
 
@@ -31,11 +32,11 @@ export const tete = (actif) => `<header class="tete"><div class="cad">
 <div class="outi">
 <a class="bt li pe bur" href="/newsletter/">Newsletter</a>
 <a class="ic" href="/explorer/#recherche" aria-label="Chercher">${ico.loupe}</a>
-<button type="button" class="ic lecture-b" data-reglages aria-label="Réglages de lecture" hidden><span aria-hidden="true">Aa</span></button>
+${site.compte ? `<a class="ic compte-b" href="/compte/" aria-label="Mon compte">${ico.compte}</a>\n` : ""}<button type="button" class="ic lecture-b" data-reglages aria-label="Réglages de lecture" hidden><span aria-hidden="true">Aa</span></button>
 <button type="button" class="ic" id="bouton-theme" aria-label="Thème sombre" aria-pressed="false" hidden>${ico.jour}</button>
 <button type="button" class="ic mob" id="bouton-menu" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile" hidden><span class="ouvert">${ico.croix}</span><span class="ferme">${ico.menu}</span></button>
 </div></div>
-<nav class="cad menu" id="menu-mobile" aria-label="Menu" hidden>${[...MENU, ["/parcours/", "Parcours"], ["/question/", "Pose ta question"], ["/newsletter/", "Newsletter"], ["/favoris/", "Mon espace"], ["/contact/", "Contact"]].map(([u, n]) => `<a href="${u}">${n}${ico.fleche}</a>`).join("")}<button type="button" class="nu" data-reglages hidden>Réglages de lecture${ico.fleche}</button></nav>
+<nav class="cad menu" id="menu-mobile" aria-label="Menu" hidden>${[...MENU, ["/parcours/", "Parcours"], ["/question/", "Pose ta question"], ["/newsletter/", "Newsletter"], ["/favoris/", "Mon espace"], ...(site.compte ? [["/compte/", "Mon compte"]] : []), ["/contact/", "Contact"]].map(([u, n]) => `<a href="${u}">${n}${ico.fleche}</a>`).join("")}<button type="button" class="nu" data-reglages hidden>Réglages de lecture${ico.fleche}</button></nav>
 </header>`;
 
 const colonne = (titre, liens) => `<div><h2>${T(titre)}</h2>${liens.map(([u, n]) => `<a href="${u}">${T(n)}</a>`).join("")}</div>`;
@@ -47,7 +48,7 @@ ${colonne("Comprendre", rubriques.map((r) => [r.url, r.nom]))}
 ${colonne("Apprendre", [["/debuter/", "Débuter"], ["/parcours/", "Parcours"], ["/quiz/", "Quiz de niveau"], ["/portefeuille-fictif/", "Portefeuille fictif"], ["/parents/", "Parents et enseignants"], ["/question/", "Pose ta question"], ["/glossaire/", "Glossaire"]])}
 ${colonne("Agir", [["/bilan/", "Bilan en 10 questions"], ["/guides/", "Guides de vie"], ["/lettres/", "Lettres types"], ["/listes/", "Listes à cocher"], ["/verifier-une-offre/", "Vérifier une offre"], ["/aide/", "Trouver de l'aide"], ["/outils/", "Outils"]])}
 ${colonne("Suivre", [["/carrousels/", "Carrousels"], ["/dossiers/", "Dossiers"], ["/ce-qui-change/", "Ce qui change"], ["/chiffres-cles/", "Chiffres clés"], ["/courbes/", "Courbes des taux"], ["/calendrier/", "Calendrier"], ["/alertes/", "Alertes arnaques"]])}
-${colonne("Limpide", [["/a-propos/", "À propos"], ["/methode/", "Méthode et sources"], ["/newsletter/", "Newsletter"], ["/application/", "Application"], ["/contact/", "Contact"], ["/favoris/", "Mon espace"]])}
+${colonne("Limpide", [["/a-propos/", "À propos"], ["/methode/", "Méthode et sources"], ["/newsletter/", "Newsletter"], ["/application/", "Application"], ["/contact/", "Contact"], ["/favoris/", "Mon espace"], ...(site.compte ? [["/compte/", "Mon compte"]] : [])])}
 ${colonne("Informations", [["/mentions-legales/", "Mentions légales"], ["/confidentialite/", "Confidentialité"], ["/accessibilite/", "Accessibilité"], ["/plan-du-site/", "Plan du site"], ["/flux.xml", "Flux RSS"]])}
 </nav>
 <p class="pt">${T(`${site.mention} Voix de synthèse (elevenlabs.io) et images générées par IA. © ${new Date().getFullYear()} Limpide Finance.`)}</p>

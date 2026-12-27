@@ -1,5 +1,5 @@
 // Configuration Eleventy du site Limpide.
-// Le site est statique : aucune base de données, aucun serveur à maintenir.
+// Le site est statique : aucune base de données, aucun serveur à maintenir. Le compte facultatif vit à part, dans compte/.
 //   contenus/   textes du site, un fichier par notion
 //   lib/        données, composants et pages (JavaScript simple, sans langage de gabarit)
 //   src/        fichiers produits (pages.11ty.js, flux, plan…) et ressources (styles, scripts, images)
@@ -12,7 +12,7 @@ export default function (eleventyConfig) {
   if (site.mode === "production") {
     const validations = JSON.parse(readFileSync("./validations.json", "utf8"));
     const manques = [
-      ...["mentionsLegales", "confidentialite", "methode"].filter((c) => validations[c] !== true).map((c) => `validations.json : ${c}`),
+      ...["mentionsLegales", "confidentialite", "methode", ...(site.compte ? ["conditionsCompte"] : [])].filter((c) => validations[c] !== true).map((c) => `validations.json : ${c}`),
       ...(site.editeur.complet ? [] : ["coordonnées de l'éditeur (variables LIMPIDE_EDITEUR_*)"]),
       ...(site.hebergeur ? [] : ["hébergeur (LIMPIDE_HEBERGEUR)"]),
       ...(site.contact ? [] : ["adresse de contact (LIMPIDE_CONTACT_EMAIL)"]),

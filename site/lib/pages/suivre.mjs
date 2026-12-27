@@ -47,12 +47,12 @@ ${site.googlePlay ? '<a class="bt or debut" href="/application/telecharger/">Ins
 export function favoris() {
   const donnees = JSON.stringify(rubriques.map((r) => [r.nom, r.notions.map((n) => n.slug)]));
   return {
-    url: "/favoris/", actif: "", indexer: false, ariane: ["Mon espace"], scripts: ["favoris"], titre: "Mon espace | Limpide Finance", description: "Tes favoris, tes notions lues et tes badges, gardés sur cet appareil. Aucun compte, aucune donnée envoyée.",
-    corps: `${tetePage(["Mon espace"], "Mon espace", "Tes favoris et ta progression, sans compte. Tout reste dans ce navigateur et disparaît si tu effaces ses données.")}
+    url: "/favoris/", actif: "", indexer: false, ariane: ["Mon espace"], scripts: ["favoris"], titre: "Mon espace | Limpide Finance", description: site.compte ? "Tes favoris, tes notions lues et tes badges, gardés sur cet appareil. Un compte facultatif les retrouve partout." : "Tes favoris, tes notions lues et tes badges, gardés sur cet appareil. Aucun compte, aucune donnée envoyée.",
+    corps: `${tetePage(["Mon espace"], "Mon espace", site.compte ? "Tes favoris et ta progression sur cet appareil. Un compte gratuit les garde et les suit partout." : "Tes favoris et ta progression, sans compte. Tout reste dans ce navigateur et disparaît si tu effaces ses données.", site.compte ? '<a class="bt li debut" href="/compte/">Mon compte</a>' : "")}
 <section class="sec0"><div class="cad"><div class="boite pile g16" data-reception tabindex="-1" hidden></div></div></section>
 <section class="sec0"><div class="cad duo13 debut-grille"><h2 class="t2">Mes favoris</h2><div class="pile g32"><div class="rg" data-liste-favoris></div><div class="boite pile g16" data-aucun><h3 class="t3">Aucune page pour le moment</h3><p class="txt">${T("Sur une notion, un outil ou un carrousel, choisis « Ajouter aux favoris ».")}</p><a class="bt debut" href="/explorer/">Explorer les notions</a></div></div></div></section>
 <div data-espace='${donnees}' hidden><section class="sec pan"><div class="cad pile g48"><h2 class="t2">Ma progression</h2><dl class="trio" data-resume></dl><ul class="badges" data-badges></ul><p class="txt">${T("Une série compte des semaines, jamais des jours. Une pause ne coûte rien.")}</p></div></section>
-<section class="sec"><div class="cad duo13 debut-grille"><h2 class="t2">Changer d'appareil</h2><div class="pile g24"><p class="chapo">${T("Un lien ou un code à scanner emporte tes favoris et ta progression. Rien ne passe par un serveur.")}</p><button type="button" class="bt debut" data-transferer>Préparer le transfert</button><div class="boite pile g16" data-transfert hidden></div></div></div></section></div>`,
+<section class="sec"><div class="cad duo13 debut-grille"><h2 class="t2">${site.compte ? "Changer d'appareil, sans compte" : "Changer d'appareil"}</h2><div class="pile g24"><p class="chapo">${T("Un lien ou un code à scanner emporte tes favoris et ta progression. Rien ne passe par un serveur.")}</p><button type="button" class="bt debut" data-transferer>Préparer le transfert</button><div class="boite pile g16" data-transfert hidden></div></div></div></section></div>`,
   };
 }
 

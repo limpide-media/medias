@@ -54,6 +54,13 @@ if (googlePlay && !/^https:\/\/play\.google\.com\/store\/apps\/details\?id=[a-zA
 export const assistant = lire("LIMPIDE_ASSISTANT_URL") || null;
 if (assistant && !/^https:\/\/[a-z0-9.-]+\/[a-z0-9/-]*$/.test(assistant)) throw new Error("LIMPIDE_ASSISTANT_URL : adresse https attendue");
 
+// Compte facultatif (dossier compte/) : le service répond à la même adresse que le site, sous /api/compte/.
+// Sans cette variable, aucune trace du compte dans les pages : « Mon espace » reste sur l'appareil.
+const reponseCompte = lire("LIMPIDE_COMPTE").toLowerCase();
+if (reponseCompte && !["oui", "non"].includes(reponseCompte)) throw new Error("LIMPIDE_COMPTE : valeurs acceptées oui ou non");
+export const compte = reponseCompte === "oui" ? "/api/compte/" : null;
+if (compte && prefixe !== "/") throw new Error("LIMPIDE_COMPTE : le compte demande un site publié à la racine de son domaine");
+
 export const nom = "Limpide Finance";
 export const promesse = "L'argent, expliqué en moins d'une minute.";
 export const mention = "Information générale, pas un conseil en investissement.";

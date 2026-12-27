@@ -2,6 +2,7 @@ export default {
   rubrique: "impots",
   slug: "flat-tax",
   nom: "Flat tax",
+  outil: "flat-tax-ou-bareme",
   motCle: "flat tax",
   motsCles: ["flat tax 2026","flat tax 31,4","prélèvement forfaitaire unique","option barème"],
   titreSeo: "Flat tax 2026 : 31,4 % sur tes placements, le calcul",

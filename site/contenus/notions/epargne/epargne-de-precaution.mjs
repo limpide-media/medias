@@ -2,7 +2,7 @@ export default {
   rubrique: "epargne",
   slug: "epargne-de-precaution",
   nom: "Épargne de précaution",
-  outil: "budget-50-30-20",
+  outil: "epargne-de-precaution",
   motCle: "épargne de précaution",
   motsCles: ["montant épargne de précaution","combien mettre de côté","où placer son épargne de précaution"],
   titreSeo: "Épargne de précaution : combien mettre de côté ?",

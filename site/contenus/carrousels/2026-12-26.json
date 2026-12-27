@@ -1,0 +1,59 @@
+{
+ "titre": "2026 en 5 chiffres pour ton argent",
+ "notions": [
+  "inflation",
+  "taux-directeurs",
+  "indices-boursiers"
+ ],
+ "images": [
+  {
+   "surtitre": "Inflation",
+   "titre": "2,8 % : les prix ont augmenté de 2,8 % sur un an en novembre",
+   "texte": "L'inflation, c'est la hausse moyenne des prix. Chiffre définitif de l'Insee. En octobre, elle était de 3,4 %.",
+   "repere": "Exemple",
+   "exemple": "Ce qui coûtait 100 € en nov. 2025 coûte en moyenne 102,80 €. Livret A à 1,7 % : environ −1 point après inflation.",
+   "sources": "Insee (novembre 2026, définitif), calcul Limpide"
+  },
+  {
+   "surtitre": "BCE",
+   "titre": "2,75 % : la BCE a relevé son taux de dépôt 3 fois en 2026",
+   "texte": "C'est le taux payé aux banques sur l'argent placé à la Banque centrale européenne. Il passe de 2,00 % à 2,75 %.",
+   "repere": "Exemple",
+   "exemple": "Un crédit à taux fixe déjà signé ne change pas. À taux variable, la mensualité peut bouger selon ton contrat.",
+   "sources": "BCE (communiqué du 17 déc. 2026)"
+  },
+  {
+   "surtitre": "Taux",
+   "titre": "5,08 % : le taux à 10 ans de la France a dépassé 5 % en octobre",
+   "texte": "C'est le taux que l'État paie pour emprunter sur 10 ans. Le 22 oct., il a atteint 5,08 %, du jamais-vu depuis 2002.",
+   "repere": "Exemple",
+   "exemple": "Crédit immobilier : 3,37 % en octobre (chiffre provisoire de la Banque de France), contre 3,09 % un an plus tôt.",
+   "sources": "BFM Bourse, Zonebourse, Banque de France"
+  },
+  {
+   "surtitre": "CAC 40",
+   "titre": "+2,9 % : le CAC 40 gagne environ 2,9 % au 24 déc., bilan provisoire",
+   "texte": "Il regroupe 40 grandes sociétés cotées à Paris. 8 382,20 points le 24 déc., contre 8 149,50 fin 2025, hors dividendes.",
+   "repere": "Exemple",
+   "exemple": "Bilan provisoire : la Bourse ouvre encore les 28, 29, 30 et 31 déc. En 2025, l'indice avait gagné 10,42 %.",
+   "sources": "Moneyvox, BFM Bourse, Easybourse, calcul Limpide"
+  },
+  {
+   "surtitre": "Bitcoin",
+   "titre": "≈ −50 % : le bitcoin a perdu près de la moitié de sa valeur en 2026",
+   "texte": "Le bitcoin est une cryptomonnaie. Son prix peut monter ou baisser fortement en quelques heures. Une perte est possible.",
+   "repere": "Exemple",
+   "exemple": "1 000 € en bitcoin début 2026 : environ 500 € fin déc. Calcul simplifié, hors frais et effet de change.",
+   "sources": "Bloomberg, La Libre, calcul Limpide"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo à garder",
+   "points": [
+    "Bilan provisoire : Bourse ouverte jusqu'au 31 déc.",
+    "1er févr. 2027 : nouveau taux du Livret A",
+    "4 févr. 2027 : prochaine décision de la BCE"
+   ]
+  }
+ ]
+}

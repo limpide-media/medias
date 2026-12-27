@@ -7,6 +7,9 @@ export const entier = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))
 export const euros = (n) => `${n < 0 ? "−" : ""}${entier(Math.abs(n))}${INSEC}€`;
 export const pourcent = (n, d = 2) => `${String(Number(n.toFixed(d))).replace(".", ",")}${INSEC}%`;
 export const ans = (n) => `${n}${INSEC}${n > 1 ? "ans" : "an"}`;
+// Petits montants, au centime près
+export const centimes = (n) => (n >= 100 ? euros(n) : `${n.toFixed(2).replace(".", ",")}${INSEC}€`);
+export const duree = (m) => { const a = Math.floor(m / 12), r = m % 12; return [a ? ans(a) : "", r ? `${r}${INSEC}mois` : ""].filter(Boolean).join(" et ") || `0${INSEC}mois`; };
 const borne = (v, min, max) => Math.min(max, Math.max(min, v));
 
 // ---------- Graphiques (SVG sans style en ligne, dessinés par la page et par le serveur)
@@ -28,6 +31,12 @@ export function repartition(parts) {
   const total = parts.reduce((s, x) => s + x, 0) || 1; let x = 0;
   const r = parts.map((v, i) => { const l = (v / total) * 1000, d = `<rect class="g-${i}" x="${x.toFixed(1)}" y="0" width="${Math.max(0, l - 4).toFixed(1)}" height="28" rx="6"/>`; x += l; return v > 0 ? d : ""; }).join("");
   return `<svg class="ruban" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">${r}</svg>`;
+}
+
+// Deux barres horizontales comparées, chacune avec son nom et son montant
+export function comparaison(lignes) {
+  const max = Math.max(1, ...lignes.map(([, n]) => n));
+  return lignes.map(([nom, n], i) => `<div class="paire-barre"><span>${nom}</span><svg class="ruban" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="g-${i + 1}" x="0" y="0" width="${Math.max(4, (n / max) * 1000).toFixed(1)}" height="28" rx="6"/></svg><span>${euros(n)}</span></div>`).join("");
 }
 
 // ---------- Intérêts composés : versements en fin de mois, taux annuel converti en taux mensuel équivalent
@@ -129,6 +138,97 @@ export function acheterLouer({ prix, apport, taux, duree, loyer, frais, charges,
   return { emprunte, mens, charges: (prix * charges) / 1200, achat, location, croise };
 }
 
+// ---------- Objectif d'épargne : versement mensuel nécessaire pour atteindre une somme à une date
+export function objectif({ but, deja, mois, taux }) {
+  const r = Math.pow(1 + taux / 100, 1 / 12) - 1, f = Math.pow(1 + r, mois);
+  const manque = but - deja * f, versement = manque <= 0 ? 0 : r ? (manque * r) / (f - 1) : manque / mois;
+  const verse = versement * mois;
+  return { versement, verse, interets: Math.max(0, (manque <= 0 ? deja * f : but) - deja - verse), atteint: manque <= 0, final: manque <= 0 ? deja * f : but };
+}
+
+// ---------- Réserve de précaution : de 2 à 6 mois de revenus, selon la situation
+export function reserve({ revenu, variable, enfants, proprietaire, voiture, deja, versement }) {
+  const mois = Math.min(6, 2 + (variable ? 2 : 0) + (enfants > 0 ? 1 : 0) + (proprietaire ? 1 : 0) + (voiture ? 1 : 0));
+  const cible = revenu * mois, manque = Math.max(0, cible - deja);
+  return { mois, cible, manque, delai: manque === 0 ? 0 : versement > 0 ? Math.ceil(manque / versement) : null };
+}
+
+// ---------- Découvert et crédit renouvelable
+export function decouvert({ montant, jours, taux, operations, tauxCredit, mois }) {
+  const agios = (montant * taux * jours) / 36500, commissions = Math.min(80, operations * 8);
+  const mens = mensualiteHors(montant, tauxCredit, mois);
+  return { agios, commissions, total: agios + commissions, mens, credit: mens * mois - montant };
+}
+
+// ---------- Remboursement anticipé d'un crédit à taux fixe. Indemnité : six mois d'intérêts, 3 % du capital restant au plus.
+export function anticipe({ restant, taux, mois, somme, reduire, indemnite }) {
+  const t = taux / 1200, paye = Math.min(somme, restant), mens = mensualiteHors(restant, taux, mois);
+  const ira = indemnite ? Math.min((paye * t) * 6, restant * 0.03) : 0;
+  const avant = mens * mois - restant, reste = restant - paye;
+  let apres = 0, moisApres = mois, mensApres = mens;
+  if (reste <= 0) { moisApres = 0; mensApres = 0; }
+  else if (reduire === "duree") {
+    const n = t ? -Math.log(1 - (reste * t) / mens) / Math.log(1 + t) : reste / mens;
+    moisApres = Math.ceil(n - 1e-9); apres = mens * n - reste;
+  } else { mensApres = mensualiteHors(reste, taux, mois); apres = mensApres * mois - reste; }
+  return { paye, mens, mensApres, moisApres, gagnes: mois - moisApres, ira, economie: avant - apres, net: avant - apres - ira };
+}
+
+// ---------- Droits de donation et de succession (article 777 du Code général des impôts)
+const LIGNE_DIRECTE = [[8072, 5], [12109, 10], [15932, 15], [552324, 20], [902838, 30], [1805677, 40], [Infinity, 45]];
+const EPOUX = [[8072, 5], [15932, 10], [31865, 15], [552324, 20], [902838, 30], [1805677, 40], [Infinity, 45]];
+// Lien : [abattement donation, abattement succession, barème, don d'argent familial possible]
+export const LIENS = {
+  1: ["Enfant", 100000, 100000, LIGNE_DIRECTE, true],
+  2: ["Petit-enfant", 31865, 1594, LIGNE_DIRECTE, true],
+  3: ["Arrière-petit-enfant", 5310, 1594, LIGNE_DIRECTE, true],
+  4: ["Père ou mère", 100000, 100000, LIGNE_DIRECTE, false],
+  5: ["Époux, épouse ou partenaire de PACS", 80724, Infinity, EPOUX, false],
+  6: ["Frère ou sœur", 15932, 15932, [[24430, 35], [Infinity, 45]], false],
+  7: ["Neveu ou nièce", 7967, 7967, [[Infinity, 55]], false],
+  8: ["Autre personne, concubin compris", 0, 1594, [[Infinity, 60]], false],
+};
+export const droitsPar = (base, bareme) => { let bas = 0, t = 0; for (const [haut, taux] of bareme) { if (base > bas) t += ((Math.min(base, haut) - bas) * taux) / 100; bas = haut; } return t; };
+export function transmission({ mode, lien, montant, deja, argent, handicap }) {
+  const [, don, deces, bareme, argentPossible] = LIENS[lien], succession = mode === "succession";
+  if (succession && deces === Infinity) return { exonere: true, abattement: montant, imposable: 0, droits: 0, net: montant, marches: [] };
+  const plein = (succession ? deces : don) + (handicap ? 159325 : 0), familial = !succession && argent && argentPossible ? Math.min(montant, 31865) : 0;
+  const reste = Math.max(0, plein - deja), dejaTaxe = Math.max(0, deja - plein), part = montant - familial;
+  const abattement = Math.min(part, reste) + familial, imposable = Math.max(0, montant - abattement);
+  const droits = Math.round(droitsPar(dejaTaxe + imposable, bareme) - droitsPar(dejaTaxe, bareme));
+  let bas = 0; const marches = bareme.map(([haut, taux]) => { const m = Math.max(0, Math.min(dejaTaxe + imposable, haut) - Math.max(bas, dejaTaxe)); bas = haut; return { taux, montant: m, impot: (m * taux) / 100 }; }).filter((x) => x.montant > 0);
+  return { exonere: false, abattement, imposable, droits, net: montant - droits, marches };
+}
+
+// ---------- Flat tax ou barème, sur les revenus de placement d'une année
+export function placements({ dividendes, interets: i, plusvalues, tmi }) {
+  const total = dividendes + i + plusvalues, sociaux = total * 0.186;
+  const forfait = total * 0.128 + sociaux, bareme = ((dividendes * 0.6 + i + plusvalues) * tmi) / 100 + sociaux;
+  return { total, forfait, bareme, csg: (total * 0.068 * tmi) / 100, ecart: forfait - bareme };
+}
+
+// ---------- Versement sur un PER : impôt en moins à l'entrée, impôt à la sortie en capital
+export function versementPer({ versement, revenu, tmi, tmiRetraite, an, rendement }) {
+  const plafond = Math.min(37680, Math.max(4710, revenu * 0.1)), deduit = Math.min(versement, plafond), non = versement - deduit;
+  const final = versement * Math.pow(1 + rendement / 100, an), gains = final - versement, surGains = gains * 0.314;
+  const economie = (deduit * tmi) / 100, sortie = (deduit * tmiRetraite) / 100;
+  return { plafond, deduit, non, economie, effort: versement - economie, final, gains, impotSortie: sortie + surGains, net: final - sortie - surGains, sansDeduction: final - surGains, avantage: economie - sortie };
+}
+
+// ---------- Patrimoine net
+export function patrimoine({ comptes, assurance, bourse, logement, biens, creditLogement, autresCredits }) {
+  const placementsLongs = assurance + bourse, reel = logement + biens, brut = comptes + placementsLongs + reel, dettes = creditLogement + autresCredits;
+  return { brut, dettes, net: brut - dettes, parts: [comptes, placementsLongs, reel], mobilisable: brut > 0 ? (comptes / brut) * 100 : 0 };
+}
+
+// ---------- Deux offres d'épargne : l'effet des frais, à rendement identique
+export function offre({ cap, ver, an, rendement, entree, gestion, fixe }) {
+  const r = Math.pow((1 + rendement / 100) * (1 - gestion / 100), 1 / 12) - 1, serie = [cap * (1 - entree / 100)];
+  let c = serie[0];
+  for (let m = 1; m <= an * 12; m++) { c = c * (1 + r) + ver * (1 - entree / 100); if (m % 12 === 0) { c = Math.max(0, c - fixe); serie.push(c); } }
+  return { total: c, serie };
+}
+
 // ---------- Ce que chaque outil affiche. `html` : graphiques ; tout le reste est du texte.
 const v = (x, min, max, defaut) => (Number.isFinite(x) ? borne(x, min, max) : defaut);
 export const outils = {
@@ -168,5 +268,45 @@ export const outils = {
     const p = { prix: v(x.prix, 1000, 1e8, 220000), apport: v(x.apport, 0, 1e8, 30000), taux: v(x.taux, 0, 15, 3.7), duree: Math.round(v(x.duree, 5, 25, 20)), loyer: v(x.loyer, 0, 1e5, 850), frais: v(x.frais, 0, 15, 8), charges: v(x.charges, 0, 10, 1.5), evoPrix: v(x.evoPrix, -5, 10, 1), evoLoyer: v(x.evoLoyer, -5, 10, 1.5), rendement: v(x.rendement, 0, 10, 2) }, r = acheterLouer(p);
     const i = 10;
     return { texte: { croise: r.croise ? ans(r.croise) : "Plus de 30 ans", phrase: r.croise ? "Avec tes hypothèses, l’achat rejoint la location au bout de cette durée." : "Avec tes hypothèses, la location reste devant pendant 30 ans.", mens: `${euros(r.mens)} de crédit et ${euros(r.charges)} de charges par mois`, achat10: euros(r.achat[i]), location10: euros(r.location[i]) }, html: { graphe: courbes(r.achat, r.location) } };
+  },
+  "objectif-epargne": (x) => {
+    const p = { but: v(x.but, 0, 1e7, 5000), deja: v(x.deja, 0, 1e7, 500), mois: Math.round(v(x.mois, 1, 120, 24)), taux: v(x.taux, 0, 10, 1.7) }, r = objectif(p);
+    return { texte: { versement: euros(Math.ceil(r.versement - 1e-6)), phrase: r.atteint ? "Ta somme de départ suffit déjà." : `Chaque mois pendant ${p.mois}${INSEC}mois.`, semaine: euros((r.versement * 12) / 52), deja: euros(p.deja), verse: euros(r.verse), interets: euros(r.interets), final: euros(r.final) }, html: { graphe: repartition([p.deja, r.verse, r.interets]) } };
+  },
+  "epargne-de-precaution": (x) => {
+    const p = { revenu: v(x.revenu, 0, 1e6, 2000), variable: x.emploi === "variable", enfants: Math.round(v(x.enfants, 0, 10, 0)), proprietaire: x.logement === "proprietaire", voiture: Boolean(x.voiture), deja: v(x.deja, 0, 1e7, 0), versement: v(x.versement, 0, 1e6, 100) }, r = reserve(p);
+    return { texte: { cible: euros(r.cible), mois: `Soit ${r.mois}${INSEC}mois de revenus.`, bas: euros(p.revenu * 2), haut: euros(p.revenu * 6), manque: euros(r.manque), delai: r.delai === 0 ? "Objectif déjà atteint" : r.delai === null ? "Ajoute un versement" : r.delai > 600 ? "Plus de 50 ans" : duree(r.delai) } };
+  },
+  "cout-decouvert": (x) => {
+    const p = { montant: v(x.montant, 0, 1e6, 300), jours: Math.round(v(x.jours, 1, 90, 15)), taux: v(x.taux, 0, 30, 16), operations: Math.round(v(x.operations, 0, 20, 2)), tauxCredit: v(x.tauxCredit, 0, 30, 21), mois: Math.round(v(x.mois, 1, 36, 6)) }, r = decouvert(p);
+    return { texte: { total: centimes(r.total), phrase: `Pour ${euros(p.montant)} pendant ${p.jours}${INSEC}${p.jours > 1 ? "jours" : "jour"}.`, agios: centimes(r.agios), commissions: euros(r.commissions), credit: centimes(r.credit), creditDetail: `Crédit renouvelable remboursé en ${p.mois}${INSEC}mois, à ${pourcent(p.tauxCredit)}` }, html: { graphe: repartition([r.agios, r.commissions]) } };
+  },
+  "remboursement-anticipe": (x) => {
+    const p = { restant: v(x.restant, 1, 1e7, 150000), taux: v(x.taux, 0, 15, 3.5), mois: Math.round(v(x.an, 1, 30, 18)) * 12, somme: v(x.somme, 0, 1e7, 20000), reduire: x.reduire === "mensualite" ? "mensualite" : "duree", indemnite: x.indemnite === undefined ? true : Boolean(x.indemnite) }, livret = v(x.livret, 0, 10, 1.7), r = anticipe(p);
+    const place = r.paye * (Math.pow(1 + livret / 100, p.mois / 12) - 1);
+    return { texte: { net: euros(r.net), phrase: r.moisApres === 0 ? "Le crédit est soldé." : p.reduire === "duree" ? `Le crédit se termine ${duree(r.gagnes)} plus tôt.` : `La mensualité passe de ${euros(r.mens)} à ${euros(r.mensApres)}.`, economie: euros(r.economie), ira: euros(r.ira), mens: euros(r.mens), place: euros(place), placeDetail: `Intérêts si la somme reste placée à ${pourcent(livret)}` } };
+  },
+  "donation-succession": (x) => {
+    const p = { mode: x.mode === "succession" ? "succession" : "donation", lien: LIENS[x.lien] ? x.lien : 1, montant: v(x.montant, 0, 1e9, 150000), deja: v(x.deja, 0, 1e9, 0), argent: Boolean(x.argent), handicap: Boolean(x.handicap) }, r = transmission(p);
+    const lignes = r.marches.map((m) => `<li><span>${pourcent(m.taux)}</span><span>${euros(m.montant)}</span><span>${euros(m.impot)}</span></li>`).join("") || `<li><span>0${INSEC}%</span><span>${euros(p.montant)}</span><span>${euros(0)}</span></li>`;
+    return { texte: { droits: euros(r.droits), phrase: r.exonere ? "L’époux ou le partenaire de PACS ne paie aucun droit de succession." : r.droits === 0 ? "Le montant reste sous l’abattement." : `Soit ${pourcent((r.droits / p.montant) * 100, 1)} du total.`, abattement: euros(r.abattement), imposable: euros(r.imposable), net: euros(r.net) }, html: { marches: lignes } };
+  },
+  "flat-tax-ou-bareme": (x) => {
+    const p = { dividendes: v(x.dividendes, 0, 1e8, 1000), interets: v(x.interets, 0, 1e8, 0), plusvalues: v(x.plusvalues, 0, 1e8, 0), tmi: v(x.tmi, 0, 45, 11) }, r = placements(p), e = Math.round(r.ecart);
+    return { texte: { choix: e > 0 ? "Barème" : e < 0 ? "Flat tax" : "Égalité", phrase: e === 0 ? "Les deux calculs donnent le même montant." : `${euros(Math.abs(e))} d’écart sur l’année.`, forfait: euros(r.forfait), bareme: euros(r.bareme), csg: euros(r.csg) }, html: { graphe: comparaison([["Flat tax", r.forfait], ["Barème", r.bareme]]) } };
+  },
+  "versement-per": (x) => {
+    const p = { versement: v(x.versement, 0, 1e7, 2000), revenu: v(x.revenu, 0, 1e8, 35000), tmi: v(x.tmi, 0, 45, 30), tmiRetraite: v(x.tmiRetraite, 0, 45, 11), an: Math.round(v(x.an, 1, 50, 20)), rendement: v(x.rendement, 0, 10, 3) }, r = versementPer(p);
+    return { texte: { economie: euros(r.economie), effort: `Ton effort réel cette année : ${euros(r.effort)}.`, plafond: euros(r.plafond), deduit: r.non > 0 ? `${euros(r.deduit)} déduits, ${euros(r.non)} au-dessus du plafond` : `${euros(r.deduit)} déduits`, final: euros(r.final), impotSortie: euros(r.impotSortie), net: euros(r.net), sans: euros(r.sansDeduction), avantage: r.avantage >= 0 ? `+${euros(r.avantage)}` : euros(r.avantage) } };
+  },
+  "patrimoine-net": (x) => {
+    const n = (cle, d) => v(x[cle], 0, 1e9, d), p = { comptes: n("comptes", 8000), assurance: n("assurance", 5000), bourse: n("bourse", 2000), logement: n("logement", 0), biens: n("biens", 6000), creditLogement: n("creditLogement", 0), autresCredits: n("autresCredits", 3000) }, r = patrimoine(p);
+    return { texte: { net: euros(r.net), phrase: r.net < 0 ? "Tes dettes dépassent ce que tu possèdes. C’est fréquent en début de crédit." : `Après ${euros(r.dettes)} de dettes.`, brut: euros(r.brut), disponible: euros(r.parts[0]), places: euros(r.parts[1]), reel: euros(r.parts[2]), part: pourcent(r.mobilisable, 0) }, html: { graphe: repartition(r.parts) } };
+  },
+  "comparer-deux-offres": (x) => {
+    const p = { cap: v(x.cap, 0, 1e8, 5000), ver: v(x.ver, 0, 1e6, 100), an: Math.round(v(x.an, 1, 40, 15)), rendement: v(x.rendement, 0, 10, 4) };
+    const a = offre({ ...p, entree: v(x.entreeA, 0, 10, 3), gestion: v(x.gestionA, 0, 5, 1), fixe: v(x.fixeA, 0, 1000, 0) }), b = offre({ ...p, entree: v(x.entreeB, 0, 10, 0), gestion: v(x.gestionB, 0, 5, 0.6), fixe: v(x.fixeB, 0, 1000, 0) }), sans = offre({ ...p, entree: 0, gestion: 0, fixe: 0 }).total;
+    const e = Math.round(b.total - a.total);
+    return { texte: { ecart: euros(Math.abs(e)), phrase: e === 0 ? "Les deux offres arrivent au même montant." : `C’est ce que l’offre ${e > 0 ? "B" : "A"} laisse en plus, après ${ans(p.an)}.`, totalA: euros(a.total), totalB: euros(b.total), fraisA: euros(sans - a.total), fraisB: euros(sans - b.total) }, html: { graphe: courbes(b.serie, a.serie) } };
   },
 };

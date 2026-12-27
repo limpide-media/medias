@@ -1,0 +1,59 @@
+{
+ "titre": "Janvier 2027 : 5 changements pour ton argent",
+ "notions": [
+  "changements-2027",
+  "regle-50-30-20",
+  "loa-ou-lld"
+ ],
+ "images": [
+  {
+   "surtitre": "Gaz",
+   "titre": "+3,9 % : en janvier, le prix repère du gaz passe de 206,26 à 214,37 € TTC/MWh",
+   "texte": "Il sert de référence aux offres indexées. Il est revu chaque mois. Les offres à prix fixe ne sont pas concernées.",
+   "repere": "Exemple",
+   "exemple": "En offre indexée : environ 12 € TTC de plus en moyenne sur la facture de janvier. 1 MWh = 1 000 kWh.",
+   "sources": "Service-public.fr, CRE, AFP"
+  },
+  {
+   "surtitre": "Timbre",
+   "titre": "1,67 € : la lettre verte passe de 1,52 € à 1,67 €",
+   "texte": "Le recommandé passe de 6,11 € à 6,47 €. La hausse moyenne des tarifs de La Poste est de 6,73 %.",
+   "repere": "Exemple",
+   "exemple": "12 timbres lettre verte : 20,04 € au lieu de 18,24 €, soit 1,80 € de plus.",
+   "sources": "La Poste, service-public.fr, Moneyvox"
+  },
+  {
+   "surtitre": "Aide au logement",
+   "titre": "450 € : APL, impayé au-delà de 450 € de dette ou après 3 mois de retard",
+   "texte": "Pour les impayés signalés à partir du 1er janv. 2027. Avant : une dette égale à 2 fois le loyer charges comprises, aide déduite.",
+   "repere": "Exemple",
+   "exemple": "Un loyer de 600 € non payé : la dette dépasse 450 €. L'aide au logement est en principe maintenue.",
+   "sources": "Service-public.fr, Économie Matin"
+  },
+  {
+   "surtitre": "Assurance",
+   "titre": "8,50 € : la « taxe attentat » passe de 6,50 € à 8,50 € par contrat",
+   "texte": "Elle finance le fonds d'aide aux victimes (FGTI). Prélevée chaque année sur les assurances de biens, à partir de janvier 2027.",
+   "repere": "Exemple",
+   "exemple": "Une assurance habitation et une assurance auto : 17 € par an au lieu de 13 €.",
+   "sources": "Service-public.fr, Moneyvox"
+  },
+  {
+   "surtitre": "Voiture neuve",
+   "titre": "103 g : le malus démarre à 103 g de CO2 par km, contre 108 g en 2026",
+   "texte": "Taxe payée à la 1re immatriculation : c'est sa date qui compte, pas celle de la commande. Maximum : 90 000 €.",
+   "repere": "Exemple",
+   "exemple": "Voiture à 130 g : 1 504 € en 2027, contre 983 € en 2026. Barème inscrit dans la loi, à confirmer au Journal officiel.",
+   "sources": "Moneyvox, Mondial de l'Auto"
+  },
+  {
+   "surtitre": "Le mémo",
+   "titre": "Le mémo à garder",
+   "points": [
+    "Gaz indexé : 214,37 € TTC/MWh en janvier",
+    "Lettre verte : 1,67 € au lieu de 1,52 €",
+    "Taxe attentat : 8,50 € par contrat et par an"
+   ]
+  }
+ ]
+}

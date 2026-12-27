@@ -1,5 +1,5 @@
 // Recherche instantanée : la page Explorer filtre ses notions, l'accueil propose les premiers résultats.
-import { un, tous, montrer, net, creer, adresse, chargerIndex } from "./outillage.js";
+import { un, tous, montrer, net, creer, adresse, chargerIndex, corriger } from "./outillage.js";
 
 // Note d'une entrée : début de mot, mot entier, puis présence simple. Tous les mots cherchés doivent être là.
 export function noter(entree, mots) {
@@ -11,8 +11,10 @@ export function noter(entree, mots) {
   }
   return s + (entree.p || 0);
 }
-export const chercher = (index, q, max) => { const mots = net(q).split(" ").filter(Boolean); return mots.length ? index.map((e) => [noter(e, mots), e]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, max).map(([, e]) => e) : []; };
-const TYPES = { n: "Notion", o: "Outil", g: "Mot", c: "Carrousel", p: "Page" };
+let vocabulaire;
+export const motsConnus = (index) => (vocabulaire ??= new Set(index.flatMap((e) => `${e.c} ${net(e.n)}`.split(" "))));
+export const chercher = (index, q, max) => { let mots = net(q).split(" ").filter(Boolean); if (mots.length && !index.some((e) => noter(e, mots))) mots = mots.map((m) => corriger(m, motsConnus(index))); return mots.length ? index.map((e) => [noter(e, mots), e]).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, max).map(([, e]) => e) : []; };
+const TYPES = { n: "Notion", o: "Outil", g: "Mot", c: "Carrousel", p: "Page", l: "Lettre", v: "Guide", d: "Dossier" };
 
 const accueil = un("[data-recherche]");
 if (accueil) {
@@ -35,16 +37,19 @@ if (explorer) {
   let rubrique = "", tour = 0;
   montrer(filtres);
   const appliquer = async () => {
-    const mots = net(champ.value).split(" ").filter(Boolean), moi = ++tour; let n = 0;
+    const moi = ++tour, vide0 = (l) => !tous("li", un("[data-groupe]").parentElement).some((li) => l.every((m) => ` ${li.dataset.cherche}`.includes(m)));
+    let mots = net(champ.value).split(" ").filter(Boolean), n = 0, corrige = "";
+    // Aucune notion ne correspond : le mot connu le plus proche prend le relais, et la page le dit.
+    if (mots.join("").length > 3 && vide0(mots)) { try { const v = motsConnus((await chargerIndex()).entrees), c = mots.map((m) => corriger(m, v)); if (moi !== tour) return; if (c.join() !== mots.join()) { mots = c; corrige = c.join(" "); } } catch { /* hors ligne : pas de correction */ } }
     for (const g of groupes) {
       let k = 0;
       for (const li of tous("li", g)) { const t = ` ${li.dataset.cherche}`, ok = (!rubrique || g.dataset.groupe === rubrique) && mots.every((m) => t.includes(m)); montrer(li, ok); if (ok) k++; }
       montrer(g, k > 0); n += k;
     }
-    compte.textContent = `${n} ${n > 1 ? "notions" : "notion"}`;
+    compte.textContent = `${corrige ? `Résultats pour « ${corrige} » : ` : ""}${n} ${n > 1 ? "notions" : "notion"}`;
     let r = [];
-    if (mots.join("").length > 1 && !rubrique) { try { r = chercher((await chargerIndex()).entrees.filter((e) => e.t !== "n"), champ.value, 8); } catch { /* hors ligne : les notions suffisent */ } if (moi !== tour) return; }
-    autres.replaceChildren(...(r.length ? [creer("h2", { class: "t3" }, "Outils, mots et carrousels"), creer("div", { class: "rg" }, ...r.map((e) => creer("a", { class: "lnotion", href: adresse(e.u) }, creer("span", { class: "t4" }, e.n), creer("span", { class: "pt" }, TYPES[e.t]))))] : []));
+    if (mots.join("").length > 1 && !rubrique) { try { r = chercher((await chargerIndex()).entrees.filter((e) => e.t !== "n"), corrige || champ.value, 8); } catch { /* hors ligne : les notions suffisent */ } if (moi !== tour) return; }
+    autres.replaceChildren(...(r.length ? [creer("h2", { class: "t3" }, "Outils, guides, mots et carrousels"), creer("div", { class: "rg" }, ...r.map((e) => creer("a", { class: "lnotion", href: adresse(e.u) }, creer("span", { class: "t4" }, e.n), creer("span", { class: "pt" }, TYPES[e.t]))))] : []));
     montrer(autres, r.length > 0); montrer(vide, n + r.length === 0);
   };
   boutons.forEach((b) => b.addEventListener("click", () => { rubrique = b.dataset.r; boutons.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); appliquer(); }));

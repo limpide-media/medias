@@ -1,6 +1,7 @@
 // Glossaire, chiffres clés, calendrier et fichier d'agenda.
 import { T, tetePage, bandeLettre, inscription } from "../composants.mjs";
 import { slug, cherchable } from "../texte.mjs";
+import { motDuJour } from "./comprendre.mjs";
 import { parSlug, glossaire } from "../donnees.mjs";
 import { chiffres, enTete, attente, miseAJour } from "../../contenus/chiffres.mjs";
 import { annee, dates } from "../../contenus/calendrier.mjs";
@@ -11,12 +12,12 @@ export function pageGlossaire() {
   const lettres = {};
   for (const g of [...glossaire].sort((a, b) => a[0].localeCompare(b[0], "fr"))) (lettres[cherchable(g[0])[0].toUpperCase()] ??= []).push(g);
   return {
-    url: "/glossaire/", actif: "glossaire", ariane: ["Glossaire"], scripts: ["glossaire"],
+    url: "/glossaire/", actif: "glossaire", ariane: ["Glossaire"], scripts: ["glossaire", "mot"],
     titre: `Glossaire de la finance : ${glossaire.length} mots définis simplement`,
     description: "Assurance vie, ETF, TAEG, flat tax : chaque mot de la finance défini en une ou deux phrases, avec un lien vers l'explication complète.",
     donnees: [{ "@type": "DefinedTermSet", name: "Glossaire Limpide", url: `${site.url}/glossaire/`, inLanguage: "fr", hasDefinedTerm: glossaire.map(([m, d]) => ({ "@type": "DefinedTerm", name: m, description: d, url: `${site.url}/glossaire/#mot-${slug(m)}` })) }],
     corps: `${tetePage(["Glossaire"], "Les mots de la finance, traduits", "Une ou deux phrases par mot. Quand une notion a sa page, le lien t'y emmène.", `<div data-chercher-mot hidden><label class="vh" for="g">Chercher un mot</label><input id="g" class="ch rond m640" type="search" placeholder="TAEG, plus-value, HCSF…" autocomplete="off"></div>`)}
-<section class="sec0"><div class="cad pile g32"><nav aria-label="Lettres" class="rang g4">${Object.keys(lettres).map((l) => `<a href="#lettre-${l}" class="ic nue">${l}</a>`).join("")}</nav><p class="vh" role="status" data-compte></p>
+<section class="sec0"><div class="cad pile g32">${motDuJour()}<nav aria-label="Lettres" class="rang g4">${Object.keys(lettres).map((l) => `<a href="#lettre-${l}" class="ic nue">${l}</a>`).join("")}</nav><p class="vh" role="status" data-compte></p>
 ${Object.entries(lettres).map(([l, mots]) => `<section id="lettre-${l}" class="lettre"><h2 class="gros" aria-label="Lettre ${l}">${l}</h2><dl>${mots.map(([m, d, notion]) => `<div class="pile g4" id="mot-${slug(m)}" data-cherche="${cherchable(`${m} ${d}`)}"><dt class="t4">${T(m)}</dt><dd class="txt">${T(d)}</dd>${notion ? `<dd><a class="lien t16" href="${parSlug[notion].url}" aria-label="${T(`Lire la notion : ${parSlug[notion].nom}`)}">Lire la notion</a></dd>` : ""}</div>`).join("")}</dl></section>`).join("\n")}
 <div class="boite pile g16" data-vide hidden><h2 class="t3">Ce mot manque</h2><p class="txt">${T("Propose-le : il sera ajouté après vérification.")}</p><a class="bt debut" href="/contact/#sujet">Proposer un mot</a></div></div></section>${bandeLettre()}`,
   };

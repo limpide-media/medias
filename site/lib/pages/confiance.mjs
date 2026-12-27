@@ -5,6 +5,11 @@ import { corrections } from "../../contenus/corrections.mjs";
 import { OUTILS } from "./outils.mjs";
 import { dateLongue } from "../dates.mjs";
 import * as site from "../site.mjs";
+import { guides } from "../../contenus/guides.mjs";
+import { lettresTypes } from "../../contenus/lettres-types.mjs";
+import { listes } from "../../contenus/listes.mjs";
+import { parcours } from "../../contenus/parcours.mjs";
+import { dossiers } from "../../contenus/dossiers.mjs";
 
 const apercu = site.mode !== "production";
 const objet = (k, alt, classe = "r20 r1079") => image(`/assets/img/objets/${k}.webp`, alt, { classe, l: 1080, h: 790 });
@@ -52,11 +57,11 @@ export function contact() {
 }
 
 // ---------- Textes légaux. Contenu à faire valider par un juriste avant la mise en ligne (validations.json).
-const texteLegal = ({ url, nom, titre, description, note, parties, scripts }) => ({
-  url, actif: "", ariane: [nom], titre, description, scripts,
-  corps: `<section class="sec tetp"><div class="cad pile g48"><div class="pile g16">${fil([["/", "Accueil"], nom])}<h1 class="t1b">${T(nom)}</h1><p class="pt">${T(note)}</p>${afaire("À valider par un juriste avant la mise en ligne.")}</div>
+export const texteLegal = ({ url, nom, titre, description, note, parties, scripts, ariane = [nom] }) => ({
+  url, actif: "", ariane, titre, description, scripts,
+  corps: `<section class="sec tetp"><div class="cad pile g48"><div class="pile g16">${fil([["/", "Accueil"], ...ariane])}<h1 class="t1b">${T(nom)}</h1><p class="pt">${T(note)}</p>${afaire("À valider par un juriste avant la mise en ligne.")}</div>
 <div class="duo13 debut-grille"><nav aria-label="Sommaire" class="pile sommaire"><h2 class="t4">Dans cette page</h2>${parties.map(([t], i) => `<a href="#partie-${i + 1}">${T(t)}</a>`).join("")}</nav>
-<div class="pile g48">${parties.map(([t, corps, plus = ""], i) => `<section id="partie-${i + 1}" class="pile g16"><h2 class="t3">${T(t)}</h2><div class="corps">${corps.startsWith("<") ? corps : md(corps)}</div>${plus}</section>`).join("\n")}<p class="pt">${T(site.mention)}</p></div></div></div></section>`,
+<div class="pile g48">${parties.map(([t, corps, plus = ""], i) => `<section id="partie-${i + 1}" class="pile g16"><h2 class="t3">${T(t)}</h2><div class="corps">${corps.startsWith("<") ? corps : md(corps).replaceAll('aria-label="Tableau"', `aria-label="Tableau : ${T(t)}"`)}</div>${plus}</section>`).join("\n")}<p class="pt">${T(site.mention)}</p></div></div></div></section>`,
 });
 const valeur = (v, variable) => (v ? echapper(v) : `<span class="afaire">À renseigner : variable ${variable}</span>`);
 const definitions = (lignes) => `<dl class="fiche">${lignes.map(([a, b]) => `<div><dt>${T(a)}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
@@ -82,11 +87,14 @@ export function confidentialite() {
     description: "Aucun cookie de suivi, une adresse e-mail pour la newsletter, des outils qui calculent dans ton navigateur : le détail des données et de tes droits.",
     note: "Mise à jour : décembre 2026",
     parties: [
-      ["En résumé", `Le site ne dépose aucun cookie de suivi. ${site.mesure ? "Il compte ses visites sans t'identifier, et tu peux refuser. " : ""}Il reçoit ton adresse e-mail seulement si tu t'inscris ou si tu écris. Les outils calculent dans ton navigateur.`],
+      ["En résumé", `Le site ne dépose aucun cookie de suivi. ${site.mesure ? "Il compte ses visites sans t'identifier, et tu peux refuser. " : ""}Il reçoit ton adresse e-mail seulement si tu t'inscris${site.compte ? ", si tu crées un compte" : ""} ou si tu écris. Les outils calculent dans ton navigateur.`],
       ["Qui traite tes données", `<p>${T("L'éditeur de Limpide, identifié dans les")} <a href="/mentions-legales/">mentions légales</a>.</p><p>${T("Pour toute question :")} ${lienContact}.</p>`],
-      ["Newsletter, application et rappels", "| Point | Réponse |\n| --- | --- |\n| Données | Adresse e-mail, dates d'inscription et de confirmation |\n| Raison | T'envoyer la lettre, les rappels, ou te prévenir de la sortie de l'application |\n| Base légale | Ton consentement, que tu retires quand tu veux |\n| Prestataire | Brevo (Sendinblue SAS, Paris) |\n| Durée, lettre et rappels | Jusqu'à ta désinscription, ou trois ans sans ouverture |\n| Durée, application | Jusqu'à l'annonce de la sortie, puis trois mois au plus |\n\nLes trois listes sont séparées. T'inscrire à l'une ne t'inscrit pas aux autres.\n\nBrevo mesure l'ouverture des e-mails et les clics sur leurs liens. Ces statistiques servent seulement à suivre la diffusion."],
+      ["Newsletter, application et rappels", "| Point | Réponse |\n| --- | --- |\n| Données | Adresse e-mail, dates d'inscription et de confirmation. Un code tiré au sort s'y ajoute si un proche t'a envoyé son lien |\n| Raison | T'envoyer la lettre, les rappels, ou te prévenir de la sortie de l'application |\n| Base légale | Ton consentement, que tu retires quand tu veux |\n| Prestataire | Brevo (Sendinblue SAS, Paris) |\n| Durée, lettre et rappels | Jusqu'à ta désinscription, ou trois ans sans ouverture |\n| Durée, application | Jusqu'à l'annonce de la sortie, puis trois mois au plus |\n\nLes trois listes sont séparées. T'inscrire à l'une ne t'inscrit pas aux autres.\n\nBrevo mesure l'ouverture des e-mails et les clics sur leurs liens. Ces statistiques servent seulement à suivre la diffusion."],
       ["Contact", "Le formulaire prépare un e-mail dans ton application de messagerie. Le site n'enregistre rien.\n\nTon adresse et ton message servent à te répondre. Ils sont supprimés après un an."],
-      ["Outils, question et favoris", "Les montants saisis restent dans ton navigateur. Un lien de calcul contient tes réglages : tu choisis à qui tu l'envoies.\n\nLa page « Pose ta question » cherche dans ton navigateur. Ta question ne part nulle part.\n\nLe thème, les favoris et la progression du parcours Débuter sont enregistrés sur ton appareil. Tu peux les effacer depuis les réglages du navigateur."],
+      ["Outils, lettres et question", "Les montants saisis restent dans ton navigateur. Un lien de calcul contient tes réglages : tu choisis à qui tu l'envoies.\n\nLa page « Pose ta question » cherche dans ton navigateur. Ta question ne part nulle part.\n\nLes lettres types se remplissent sur ton appareil. Elles disparaissent quand tu quittes la page."],
+      ["Mon espace", "Ces éléments restent sur ton appareil :\n\n- le thème et les réglages de lecture ;\n- les favoris, les notions lues et les badges ;\n- les cases cochées, et le bilan si tu choisis de le garder ;\n- ton code d'invitation.\n\nLe lien de transfert contient tes favoris et ta progression. Il se lit sans passer par un serveur de Limpide : garde-le pour toi.\n\nTu effaces tout depuis les réglages du navigateur."],
+      ...(site.compte ? [["Compte", "Le compte est facultatif. Il garde une copie de ton espace, pour la retrouver sur chaque appareil.\n\n| Point | Réponse |\n| --- | --- |\n| Données nécessaires | Ton adresse e-mail et tes dates de visite |\n| Données de ton choix | Prénom, thèmes, favoris, progression, listes cochées. Ton bilan, seulement si tu le demandes |\n| Raison | Te connecter et retrouver ton espace |\n| Base légale | Le service que tu demandes, décrit dans les conditions du compte |\n| Cookie | Un seul, nécessaire à la connexion. Il dure 90 jours |\n| Prestataires | Cloudflare, Inc. garde la base. Brevo (Sendinblue SAS, Paris) envoie les codes |\n| Durée | Jusqu'à la suppression du compte, ou deux ans sans visite |\n\nAucun mot de passe n'existe. Les codes et les connexions sont enregistrés sous forme de signatures illisibles.\n\nTon adresse IP sert à bloquer les demandes abusives. Sa signature est effacée en deux jours au plus.\n\nTu modifies, exportes ou supprimes tout depuis la page Mon compte."]] : []),
+      ...(site.assistant ? [["Assistant", "L'assistant est facultatif. Ta question part seulement après ton accord, avec des extraits des pages de Limpide.\n\n| Point | Réponse |\n| --- | --- |\n| Données | Le texte de ta question. N'y mets ni nom, ni numéro de compte |\n| Raison | Rédiger une réponse à partir des pages du site |\n| Base légale | Ton consentement |\n| Prestataires | Cloudflare, Inc. et Anthropic, PBC, aux États-Unis |\n| Ce que Limpide garde | Le nombre de questions du jour, sans leur texte |"]] : []),
       ["Lecture hors ligne", "Le site garde une copie des pages déjà lues, pour les afficher sans connexion. Cette copie reste sur ton appareil."],
       ["Mesure d'audience", site.mesure ? "| Point | Réponse |\n| --- | --- |\n| Ce qui est compté | Pages vues, site d'origine, pays, type d'appareil |\n| Raison | Savoir quelles pages sont utiles |\n| Cookie | Aucun |\n| Prestataire | Cloudflare, Inc. |\n\nCes statistiques servent à Limpide seulement. Elles ne contiennent ni nom, ni profil, et ne sont jamais revendues." : "Aucune mesure n'est active pour le moment. Si elle arrive, elle fonctionnera sans cookie, avec un bouton de refus sur cette page.", site.mesure ? '<div class="rang"><button type="button" class="bt li" data-mesure hidden>Refuser la mesure</button></div><p class="pt" aria-live="polite" data-mesure-note></p>' : afaire("À relier : variable LIMPIDE_MESURE_AUDIENCE. Le bouton de refus apparaît avec elle.")],
       ["Vidéos", "Une vidéo YouTube se charge seulement après ton clic. YouTube applique alors ses propres règles."],
@@ -119,7 +127,12 @@ export function plan(pages) {
     corps: `${tetePage(["Plan du site"], "Toutes les pages", `${pages} pages : ${notions.length} notions, ${OUTILS.length} outils, ${carrousels.length} carrousels et les pages pratiques.`)}<section class="sec0"><div class="cad colonnes">${[
       ...rubriques.map((r) => bloc(r.nom, r.url, r.notions.map((x) => [x.url, x.nom]))),
       bloc("Outils", "/outils/", OUTILS.map((o) => [`/outils/${o.slug}/`, o.nom])),
-      bloc("Repères", "/explorer/", [["/debuter/", "Débuter"], ["/question/", "Pose ta question"], ["/glossaire/", "Glossaire"], ["/chiffres-cles/", "Chiffres clés"], ["/calendrier/", "Calendrier"]]),
+      bloc("Guides", "/guides/", [...guides.map((g) => [`/guides/${g.slug}/`, g.nom]), ["/bilan/", "Bilan en 10 questions"], ["/verifier-une-offre/", "Vérifier une offre"], ["/aide/", "Où trouver de l'aide"], ["/alertes/", "Alertes arnaques"], ["/parler-d-argent/", "Parler d'argent"]]),
+      bloc("Lettres types", "/lettres/", lettresTypes.map((l) => [`/lettres/${l.slug}/`, l.nom])),
+      bloc("Listes à cocher", "/listes/", listes.map((l) => [`/listes/${l.slug}/`, l.nom])),
+      bloc("Parcours", "/parcours/", [...parcours.map((x) => [`/parcours/${x.slug}/`, x.nom]), ["/debuter/", "Débuter"], ["/quiz/", "Quiz de niveau"], ["/portefeuille-fictif/", "Portefeuille fictif"], ["/parents/", "Parents et enseignants"]]),
+      bloc("Dossiers", "/dossiers/", dossiers.map((d) => [`/dossiers/${d.slug}/`, d.nom])),
+      bloc("Repères", "/explorer/", [["/question/", "Pose ta question"], ["/glossaire/", "Glossaire"], ["/chiffres-cles/", "Chiffres clés"], ["/courbes/", "Courbes des taux"], ["/ce-qui-change/", "Ce qui change"], ["/calendrier/", "Calendrier"]]),
       bloc("Regarder", "/episodes/", [["/episodes/", `Les ${episodes.length} épisodes`], ["/carrousels/", "Tous les carrousels"], ...carrousels.map((c) => [c.page, c.titre])]),
       bloc("Limpide", "/a-propos/", [["/a-propos/", "À propos"], ["/methode/", "Méthode et sources"], ["/newsletter/", "Newsletter"], ["/application/", "Application"], ["/contact/", "Contact"]]),
       bloc("Informations", "/mentions-legales/", [["/mentions-legales/", "Mentions légales"], ["/confidentialite/", "Confidentialité"], ["/accessibilite/", "Accessibilité"], ["/flux.xml", "Flux RSS"]]),

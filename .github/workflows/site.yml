@@ -89,11 +89,20 @@ jobs:
           LIMPIDE_FORMULAIRE_RAPPELS: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_FORMULAIRE_RAPPELS || '' }}
           LIMPIDE_MESURE_AUDIENCE: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_MESURE_AUDIENCE || '' }}
           LIMPIDE_HEBERGEUR: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_HEBERGEUR || '' }}
+          LIMPIDE_GOOGLE_PLAY: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_GOOGLE_PLAY || '' }}
+          LIMPIDE_ASSISTANT_URL: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_ASSISTANT_URL || '' }}
+          LIMPIDE_COMPTE: ${{ github.event_name != 'pull_request' && vars.LIMPIDE_COMPTE || '' }}
         run: |
           npm run donnees -- --local ..
           npm run images
           npm run construire
           npm run verifier
+
+      - name: Signaler les contenus à relire (sans bloquer)
+        if: always()
+        continue-on-error: true
+        working-directory: site
+        run: npm run fraicheur --silent
 
       - name: Préparer l'envoi vers GitHub Pages
         if: vars.LIMPIDE_SITE_EN_LIGNE == 'oui' && github.event_name != 'pull_request'

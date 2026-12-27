@@ -2,6 +2,7 @@ export default {
   rubrique: "impots",
   slug: "donation",
   nom: "Donation",
+  outil: "donation-succession",
   motCle: "donation sans impôt",
   motsCles: ["donation enfant 100 000","don d'argent 31 865","abattement donation 15 ans"],
   titreSeo: "Donation à un enfant : combien donner sans impôt ?",
@@ -36,7 +37,7 @@ Le don d'argent de 31 865 € demande que le parent ait moins de 80 ans et que l
     ["Un don d'argent sans impôt à payer n'a pas à être déclaré.", false, "La déclaration est obligatoire. Elle fait démarrer le délai de 15 ans."],
     ["Un cadeau d'anniversaire proportionné compte comme une donation.", false, "C'est un cadeau d'usage. Il sort du calcul."],
   ],
-  liees: ["tranche-marginale","assurance-vie","changements-2027"],
+  liees: ["succession","assurance-vie","changements-2027"],
   sources: "Service-public, impots.gouv.fr",
   verifie: "octobre 2026",
 };

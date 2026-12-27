@@ -3,3 +3,9 @@ _site/
 src/_data/generees/
 src/assets/publications/
 src/assets/partage/
+src/assets/resumes/
+_lettres/
+
+# Réglage du service du compte : il contient l identifiant de la base
+compte/wrangler.jsonc
+.wrangler/

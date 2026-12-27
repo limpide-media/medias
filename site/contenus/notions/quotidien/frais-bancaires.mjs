@@ -2,6 +2,7 @@ export default {
   rubrique: "quotidien",
   slug: "frais-bancaires",
   nom: "Frais bancaires",
+  outil: "cout-decouvert",
   motCle: "frais bancaires",
   motsCles: ["commission d'intervention plafond","frais de rejet de prélèvement","comparer les frais bancaires","changer de banque"],
   titreSeo: "Frais bancaires : les repérer et les réduire",

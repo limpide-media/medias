@@ -1,5 +1,6 @@
 // Archive de la lettre du dimanche. Une entrée par numéro envoyé, la plus récente en premier.
-// { date: "AAAA-MM-JJ", titre: "…", faits: [["Titre", "Ce que ça change", "/adresse/"]], retenir: "…" }
+// { date: "AAAA-MM-JJ", type: "dimanche" ou "speciale", titre: "…", faits: [["Titre", "Ce que ça change", "/adresse/"]], retenir: "…" }
+// Le script `npm run lettre` transforme la première entrée en e-mail prêt pour Brevo.
 export const lettres = [];
 
 // Numéro type affiché sur la page d'inscription, composé avec les publications de la semaine du 14 au 20 décembre 2026.

@@ -1,6 +1,8 @@
 {
-  "luLe": "2026-12-25T12:35:45+01:00",
+  "luLe": "2026-12-26T20:14:40+01:00",
   "publications": [
+    {"plateforme": "youtube", "format": "short", "id": "Dq-nh8zRug8", "titre": "Crédit renouvelable : 5 idées reçues, vrai ou faux ?", "date": "2026-12-26T17:09:00+00:00"},
+    {"plateforme": "instagram", "format": "carrousel", "id": "DhaP_2QkTdS", "titre": "2026 en 5 chiffres pour ton argent", "date": "2026-12-26", "themes": ["bourse", "taux"]},
     {"plateforme": "instagram", "format": "carrousel", "id": "DhXrQ7XlaOW", "titre": "La Bourse de Paris gagne 2,79 % avant Noël", "date": "2026-12-25", "themes": ["bourse", "impots", "taux"]},
     {"plateforme": "youtube", "format": "short", "id": "hKYxHCQEyq0", "titre": "LEP : le livret mieux payé que le Livret A, si tu y as droit", "date": "2026-12-24T17:08:42+00:00"},
     {"plateforme": "instagram", "format": "carrousel", "id": "DhVGhQVkcJI", "titre": "60 % de certains crédits d'impôt versés mi-janvier", "date": "2026-12-24", "themes": ["impots"]},
@@ -38,7 +40,6 @@
     {"plateforme": "youtube", "format": "short", "id": "PPW9jvc7Bjw", "titre": "Indépendance financière : combien faut-il pour vivre sans salaire ?", "date": "2026-11-28T17:07:00+00:00"},
     {"plateforme": "youtube", "format": "short", "id": "M4M_QVz0zXc", "titre": "Inflation : ton Livret A contre les prix, qui gagne ?", "date": "2026-11-26T17:08:40+00:00"},
     {"plateforme": "youtube", "format": "short", "id": "GYPpcpHZb1g", "titre": "Intérêts composés : 10 ans d'avance, deux fois plus à 60 ans", "date": "2026-11-24T17:07:58+00:00"},
-    {"plateforme": "youtube", "format": "short", "id": "Qa5nJgnVeGA", "titre": "ETF : 3 choses à savoir avant d'investir", "date": "2026-11-21T17:05:05+00:00"},
-    {"plateforme": "youtube", "format": "short", "id": "9hWnSGPTjbY", "titre": "PER : 1 000 € versés peuvent te rendre 300 € d'impôt, ou 0 €", "date": "2026-11-19T17:05:18+00:00"}
+    {"plateforme": "youtube", "format": "short", "id": "Qa5nJgnVeGA", "titre": "ETF : 3 choses à savoir avant d'investir", "date": "2026-11-21T17:05:05+00:00"}
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "luLe": "2026-12-28T12:35:52+01:00",
+  "luLe": "2026-12-29T12:38:13+01:00",
   "publications": [
     {
       "plateforme": "youtube",
@@ -401,6 +401,17 @@
       "themes": [
         "enveloppes",
         "bourse"
+      ]
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "Dhh-tmvlUJL",
+      "titre": "400 € par mois : épargne d'abord, dépense ensuite",
+      "date": "2026-12-29",
+      "themes": [
+        "budget",
+        "matelas"
       ]
     }
   ]

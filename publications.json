@@ -1,6 +1,7 @@
 {
-  "luLe": "2026-12-29T20:15:00+01:00",
+  "luLe": "2026-12-30T12:35:54+01:00",
   "publications": [
+    {"plateforme": "instagram", "format": "carrousel", "id": "DhkjJ5ym6yX", "titre": "Indemnités, Smic, Bourse : ce qui bouge", "date": "2026-12-30", "themes": ["impots", "bourse"]},
     {"plateforme": "instagram", "format": "carrousel", "id": "Dhh-tmvlUJL", "titre": "400 € par mois : épargne d'abord, dépense ensuite", "date": "2026-12-29", "themes": ["budget", "matelas"]},
     {"plateforme": "instagram", "format": "carrousel", "id": "DhfZxv9ILkt", "titre": "PEL, virements, Bourse : ce qui bouge", "date": "2026-12-28", "themes": ["enveloppes", "bourse"]},
     {"plateforme": "instagram", "format": "carrousel", "id": "Dhc0xxKIB8T", "titre": "Janvier 2027 : 5 changements pour ton argent", "date": "2026-12-27", "themes": ["budget", "immobilier"]},

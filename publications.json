@@ -1,6 +1,17 @@
 {
-  "luLe": "2026-12-31T12:36:05+01:00",
+  "luLe": "2027-01-01T12:36:03+01:00",
   "publications": [
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "Dhps_swiNON",
+      "titre": "Budget validé, pétrole en hausse : le bilan 2026",
+      "date": "2027-01-01",
+      "themes": [
+        "bourse",
+        "impots"
+      ]
+    },
     {
       "plateforme": "instagram",
       "format": "carrousel",

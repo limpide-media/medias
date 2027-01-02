@@ -1,5 +1,5 @@
 {
-  "luLe": "2027-01-01T12:36:03+01:00",
+  "luLe": "2027-01-02T12:35:59+01:00",
   "publications": [
     {
       "plateforme": "instagram",
@@ -445,6 +445,16 @@
       "id": "Qa5nJgnVeGA",
       "titre": "ETF : 3 choses à savoir avant d'investir",
       "date": "2026-11-21T17:05:05+00:00"
+    },
+    {
+      "plateforme": "instagram",
+      "format": "carrousel",
+      "id": "DhsRx4UiOBj",
+      "titre": "Diversifier : ce que montre l'année 2026",
+      "date": "2027-01-02",
+      "themes": [
+        "bourse"
+      ]
     }
   ]
 }
